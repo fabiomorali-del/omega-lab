@@ -1,0 +1,36 @@
+{
+  "level": "confirm",
+  "noises": [
+    0.0,
+    0.01
+  ],
+  "n_runs": 2,
+  "n_recovered": 0,
+  "note": "Nivel confirm com 100 iteracoes / 16 populacoes / 1000 individuos. NAO supera o screening: produz impostor de Pareto com loss 2.27e-06 e shape_dev 4.60. Comparar com H16, que resolve o mesmo caso em 8 s com shape_dev 5e-13.",
+  "results": [
+    {
+      "noise": 0.0,
+      "elapsed_s": 1805.3,
+      "verdict": "NO_MATCH",
+      "loss": 2.27e-06,
+      "shape_dev": 4.6,
+      "rel_err_vs_truth": 107.0,
+      "complexity": 22,
+      "best": "-6*sin(16*sin(20*x/61)/3)*sin(305*sin(187*sin(0.16195226*x)/59)/59)/19 + 0.2854123",
+      "vs_h16_shape_dev": 5.18e-13,
+      "vs_h16_elapsed_s": 8.1
+    },
+    {
+      "noise": 0.01,
+      "elapsed_s": 1634.6,
+      "verdict": "NO_MATCH",
+      "loss": 3.46e-06,
+      "shape_dev": 3.05,
+      "rel_err_vs_truth": 88.5,
+      "complexity": 22,
+      "best": "(0.1744172 - 0.032843977*cos(72*x/59))*(cos(x*(29*cos(22*x/41)/20 + 65/21)) + 0.99646753)",
+      "vs_h16_shape_dev": 0.0176,
+      "vs_h16_elapsed_s": 10.2
+    }
+  ]
+}

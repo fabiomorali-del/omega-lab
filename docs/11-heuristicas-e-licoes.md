@@ -201,18 +201,33 @@ de família.
 
 Este é o único caso em que a resposta certa **não** foi dar mais poder de busca.
 
-**Limite medido do PySR.** A densidade do oscilador harmônico é
-`H_n(x)²exp(-x²)` — polinômio vezes gaussiana. Nos quatro níveis de ruído, o
-PySR nunca a recuperou, em nenhum dos dois níveis de orçamento:
+**Limite medido do PySR — e o resultado contra-intuitivo.** A densidade do
+oscilador harmônico é `H_n(x)²exp(-x²)` — polinômio vezes gaussiana.
 
-| nível | iterações | populações | tamanho | tempo/dataset | resultado |
+| nível | iterações | populações | tempo (ruído 0%) | tempo (ruído 1%) | resultado |
 |---|---|---|---|---|---|
-| screening | 30 | 8 | 200 | 8–30 s | `NO_MATCH` |
-| confirm | 100 | 16 | 1000 | > 10 min | `NO_MATCH` |
+| screening | 30 | 8 | 8 s | 10 s | `NO_MATCH` |
+| confirm | 100 | 16 | **1805 s** | **1635 s** | `NO_MATCH` (pior) |
 
-Aumentar o orçamento em ~20x não comprou nada. O custo é estrutural: o PySR tem
-que construir a fatoração por busca evolutiva, e `x²` aparece *dentro* e *fora*
-do expoente ao mesmo tempo.
+Aumentar o orçamento em ~200x (8 s → 1805 s, 57 min para os dois níveis) não só
+falhou: **produziu ajuste pior**. O melhor candidato em `confirm` foi
+
+```
+-6·sin(16·sin(20x/61)/3)·sin(305·sin(187·sin(0.16x)/59)/59)/19 + 0.285
+```
+
+com `loss = 2.27e-06` — dez mil vezes menor que o do screening — e
+`shape_dev = 4.60`. É o caso mais limpo de impostor de Pareto que este projeto
+produziu: complexidade 22, erro relativo 113, e a loss dizendo "quase perfeito".
+
+O diagnóstico que a loss esconde: senos aninhados ajustam qualquer oscilação
+local sem representar estrutura algébrica nenhuma. Comparar com a resposta certa
+(`shape_dev = 5e-13` pelo caminho H16) mostra que o problema nunca foi
+orçamento de busca.
+
+O custo é estrutural: o PySR tem que construir a fatoração por busca evolutiva,
+e `x²` aparece *dentro* e *fora* do expoente ao mesmo tempo. Mais gerações dão
+mais liberdade para sobreajustar por um caminho que não é o da física.
 
 **A redução.** Para `a` fixo em `y = P(x)·exp(-a·x²)`, o modelo é **linear nos
 coeficientes**:
@@ -225,7 +240,8 @@ Os `c_k` saem de mínimos quadrados (exato). Só `a` — **um** parâmetro — p
 de busca. Busca combinatória vira busca 1D mais um solve linear.
 
 **Resultado.** QHO passa de `NO_MATCH` em todos os níveis para
-`EXACT / SHAPE / SHAPE / NO_MATCH`. A estrutura recuperada em todos os níveis
+`EXACT / SHAPE / SHAPE / NO_MATCH` — em **8 segundos**, contra os 1805 s que o
+PySR gastava para errar mais. A estrutura recuperada em todos os níveis
 chega ao mesmo lugar:
 
 | ruído | `a` | grau | `c₂` | `c₄` |
@@ -282,6 +298,15 @@ atrás dele**:
 4. Construir H16 expôs **quatro** camadas dentro de si: envelope degenerado,
    poda por magnitude, poda por erro padrão e, por fim, a ordem poda↔refino mais
    o critério de aceitação (teste F, não "RSS não piora").
+
+### A lição que o `confirm` comprou por 57 minutos
+
+Antes de otimizar o buscador, verificar se o problema é **busca** ou
+**representação**. Se a família de funções tem forma fechada em parte dos
+parâmetros, nenhuma quantidade de CPU compensa não explorar isso — e pior, o
+buscador genérico usa a liberdade extra para sobreajustar (`loss 2.27e-06`,
+`rel_err 113`). O sinal de que é representação: a loss cai enquanto a
+generalização piora.
 
 Cada camada de acerto expõe a próxima camada de erro. O placar só é
 interpretável depois que as camadas de cima param de mentir. Um `0/5` relatado
