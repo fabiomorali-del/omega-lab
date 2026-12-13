@@ -8,6 +8,7 @@
     "shape_recall": 0.98,
     "family_hit_rate": 0.672,
     "h20_recall": 0.8360655737704918,
+    "h2021_recall": 0.816,
     "n_extrap": 244
   },
   "out_library": {
@@ -15,6 +16,7 @@
     "false_explain_rate": 0.68,
     "false_discovery_rate": 0.228,
     "h20_false_rate": 0.0784313725490196,
+    "h2021_false_rate": 0.024,
     "n_extrap": 153
   },
   "failures_in_sample": [

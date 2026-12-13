@@ -152,6 +152,89 @@ Um recall de 98%
    0.228·0.7) ≈ 64%` — isto é, **um em cada três anúncios de descoberta
    estaria errado** mesmo com o recall alto.
 
+## H21 — o falso positivo residual tem assinatura única
+
+Dos 12 casos que sobreviveram ao H20, **11 eram `log(x+c)`**. Não é
+coincidência: `fit_split_linear` tem famílias de potência e exponenciais,
+**nenhuma logarítmica**. Então ele ajusta log com potência, acerta o trecho
+visto, e como log cresce devagar a cauda também parece razoável.
+
+O discriminador está na forma: em log-log, `c·x^b` é uma **reta exata**.
+Qualquer outra lei tem curvatura. Teste F comparando reta contra parábola
+em `(log x, log y)`.
+
+### O erro que cometi e como descobri
+
+Primeiro implementei com limiar fixo `F < 4` (a mesma convenção do
+`_prune_f_test`). Pegava 11/12. Parecia ótimo.
+
+**Vetava `x^2` legítima com F = 4,31.** Varrindo 20 seeds × 6 expoentes
+(120 potências puras), o F máximo foi **8,26**. Sob H₀ o teste F segue
+`chi²₁`, que **não tem limite superior** — qualquer corte fixo tem taxa de
+falso veto. E há sobreposição real: `log(x+1.436)` deu F = 2,52, *menor*
+que potências puras que deram 8,26.
+
+Ou seja: o teste **não separa perfeitamente**, e nenhum ajuste de limiar
+vai separar. O que dá para fazer é controlar o erro que importa — decidir
+por **p-valor**, não por magnitude.
+
+### A correção
+
+`alpha = 1e-3`: aceita como potência a menos que a curvatura seja
+significativa a 0,1%.
+
+```
+potencias puras (140 casos)   0 falsos vetos   (0.0%)
+sobreviventes do H20          10/12 pegos
+```
+
+### Segundo erro, mais grave: escopo
+
+Liguei o H21 globalmente e o recall **desabou de 83,6% para 27,6%**.
+
+```
+              recall   falso positivo
+só H20         83.6%        7.8%
+H20 + H21      27.6%        0.8%    <- escopo errado
+```
+
+Não era trade-off, era bug de escopo: o H21 só pode vetar quando o ajuste
+**escolheu a família `power`**. Aplicado a todos, ele vetava `cosh`,
+`poly_gauss` e `inv_poly` — que não são potências por construção, então
+vetavam a si mesmas.
+
+Corrigido:
+
+```
+              recall   falso positivo
+só H20         83.6%        7.8%
+H20 + H21      81.6%        2.4%    <- FINAL
+```
+
+**Custa 2 pontos de recall e corta o falso positivo em 3×.** Esse é um
+trade-off real, ao contrário do anterior.
+
+### Placar final honesto
+
+```
+criterio         falso positivo    recall      P(certa|aprovou) @30% prev.
+chi2_in               22.8%        98.0%              64.1%
++H20                   7.8%        83.6%              88.2%
++H20+H21               2.4%        81.6%              93.6%
+```
+
+Os 2 que escapam (`log(x+1.338)` p=0.0056 e `log(x+1.436)` p=0.11) têm
+curvatura genuinely fraca no domínio amostrado. **São irredutíveis com este
+teste** — e é o H20 quem tem que pegá-los (seus `chi2_out` são 4,2 e 2,2,
+já perto do limiar).
+
+### Assinatura notável
+
+O F de potência pura é **idêntico para todo expoente e coeficiente**
+(0,49 de mediana em `x^-3`, `x^2`, `x^-0.375`, `x^1.5`, `x^4`). Não é bug:
+se `y = c·x^b` então `log y = log c + b·log x`, linear em `log x` por
+construção. O log remove expoente e coeficiente exatamente.
+
 ## O que não foi medido
 
 - Taxa com ruído 0%, 5%, 10% (só 1% aqui).

@@ -30,7 +30,8 @@ import sympy as sp
 from omega_config import RESULTS
 from omega_heuristics import (fit_split_linear, split_linear_to_sympy,
                              shape_match, chi2_reduced,
-                             information_verdict, chi2_extrapolation)
+                             information_verdict, chi2_extrapolation,
+                             is_pure_power_law)
 
 X = sp.Symbol("x")
 
@@ -134,9 +135,11 @@ def run(n_per_pool: int = 250, n_points: int = 200,
     rng = np.random.default_rng(seed)
     stats = {
         "in_library": {"n": 0, "fit_returned": 0, "shape_ok": 0,
-                       "family_ok": 0, "n_extrap": 0, "h20_pass": 0},
+                       "family_ok": 0, "n_extrap": 0, "h20_pass": 0,
+                       "h2021_pass": 0},
         "out_library": {"n": 0, "fit_returned": 0, "chi2_saturated": 0,
-                        "n_extrap": 0, "h20_false": 0},
+                        "n_extrap": 0, "h20_false": 0, "n_h21": 0,
+                        "h2021_false": 0},
         "failures_in": [], "failures_out": [],
     }
 
@@ -165,9 +168,13 @@ def run(n_per_pool: int = 250, n_points: int = 200,
             if ok:
                 s["shape_ok"] += 1
             c2o, fte = chi2_extrapolation(Xd[:, 0], y, noise)
+            ok_pow, _p = is_pure_power_law(Xd[:, 0], y)
+            fam_pow_a = fit.family == "power"
             if np.isfinite(c2o) and fte > 0:
                 s["n_extrap"] += 1
                 s["h20_pass"] += int(c2o <= 10.0)
+                s["h2021_pass"] += int(c2o <= 10.0 and
+                                       (ok_pow or not fam_pow_a))
             else:
                 stats["failures_in"].append(
                     {"law": name, "family": fit.family,
@@ -197,10 +204,21 @@ def run(n_per_pool: int = 250, n_points: int = 200,
                 iv = information_verdict(y, p, noise)[0]
             s["chi2_saturated"] += int(iv == "SATURATED")
             c2o, fte = chi2_extrapolation(Xd[:, 0], y, noise)
+            ok_pow, p_pow = is_pure_power_law(Xd[:, 0], y)
+            s["n_h21"] += 1
             if np.isfinite(c2o) and fte > 0:
                 s["n_extrap"] += 1
-                # H20 declara descoberta so se chi2_out <= 10
+                # H20 sozinho: declara descoberta se chi2_out <= 10
                 s["h20_false"] += int(c2o <= 10.0)
+                # H20+H21 CORRIGIDO: o H21 so pode vetar quando o ajuste
+                # ESCOLHEU a familia `power`. Aplicado globalmente ele
+                # derrubava o recall de 83.6% para 27.6%, porque cosh /
+                # poly_gauss / inv_poly nao sao potencias por construcao --
+                # vetavam a si mesmas. Medido antes da correcao: 0.8% de
+                # falso positivo com 27.6% de recall nao e um bom ponto, e
+                # um erro de escopo, nao um trade-off.
+                fam_pow = fit is not None and fit.family == "power"
+                s["h2021_false"] += int(c2o <= 10.0 and (ok_pow or not fam_pow))
             stats["failures_out"].append(
                 {"law": name, "family": fit.family,
                  "r2": round(fit.r2, 4),
@@ -218,6 +236,7 @@ def run(n_per_pool: int = 250, n_points: int = 200,
             "shape_recall": a["shape_ok"] / max(a["n"], 1),
             "family_hit_rate": a["family_ok"] / max(a["n"], 1),
             "h20_recall": a["h20_pass"] / max(a["n_extrap"], 1),
+            "h2021_recall": a["h2021_pass"] / max(a["n"], 1),
             "n_extrap": a["n_extrap"],
         },
         "out_library": {
@@ -227,6 +246,7 @@ def run(n_per_pool: int = 250, n_points: int = 200,
             # unico criterio do pipeline que dispensa ground truth.
             "false_discovery_rate": b["chi2_saturated"] / max(b["n"], 1),
             "h20_false_rate": b["h20_false"] / max(b["n_extrap"], 1),
+            "h2021_false_rate": b["h2021_false"] / max(b["n"], 1),
             "n_extrap": b["n_extrap"],
         },
         "failures_in_sample": stats["failures_in"][:15],

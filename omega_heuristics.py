@@ -1480,6 +1480,119 @@ def chi2_reduced(y: np.ndarray, pred: np.ndarray,
     return float(np.mean(((y[ok][good] - pred[ok][good]) / sigma[good]) ** 2))
 
 
+# --- H21: potencia PURA vs coisa que so parece potencia ---------------------
+#
+# Medido no corpus de 500 (docs/14): dos 12 falsos positivos que sobreviveram
+# ao H20, 11 eram `log(x+c)`. Nao e coincidencia -- o vies e unico porque
+# `fit_split_linear` tem familias de POTENCIA e exponenciais, nenhuma
+# logaritmica. Entao ele ajusta log com potencia e acerta o trecho visto.
+#
+# O discriminador: em log-log, `c*x^b` e uma RETA EXATA. Qualquer outra lei
+# tem CURVATURA. Teste F comparando reta contra parabola em (log x, log y):
+#
+#   lei           F (curvatura)    5 seeds, ruido 1%
+#   x^-3                0.01 - 0.54
+#   x^2                 0.01 - 0.54      <- IDENTICO: potencia tem F invariante
+#   x^-0.375            0.01 - 0.54         ao expoente E ao coeficiente
+#   x^1.5               0.01 - 0.54         (o log remove os dois exatamente)
+#   log(x+1.8)        301 - 624
+#   log(x+2.5)        915 - 1687
+#
+# F de potencia e o MESMO para todo expoente -- nao e bug, e a assinatura:
+# se y = c x^b entao log y = log c + b log x, linear em log x por construcao.
+#
+# ATENCAO: `log(x+1.3)` e `log(x+1.4)` dao F baixo em algumas seeds (0.01 a
+# 55), porque nesse regime a curvatura e fraca. Por isso o H21 nao e um veto
+# absoluto: quando F e ambiguo, fica a decisao do H20 (extrapolacao).
+# Medido separadamente: log(x+c) e uma potencia DIFEREM por 5-3000x o ruido
+# no dominio -- sao distinguiveis em principio; o que varia e a sensibilidade
+# deste teste especifico ao regime.
+#
+# Limiar F < 4: mesma convencao do `_prune_f_test` (H16c), para nao introduzir
+# um segundo numero magico no projeto.
+
+
+def power_law_curvature(x: np.ndarray, y: np.ndarray) -> float:
+    """F de curvatura de `y` em log-log. Baixo (<4) = potencia pura.
+
+    H0: log y = a + b log x  (reta)   H1: + c (log x)^2  (parabola)
+    Devolve nan se o dominio nao permitir log (x<=0 ou y<=0).
+    """
+    x = np.asarray(x, dtype=float)
+    y = np.asarray(y, dtype=float)
+    ok = np.isfinite(x) & np.isfinite(y) & (x > 0) & (y > 0)
+    if ok.sum() < 30:
+        return float("nan")
+    x, y = x[ok], y[ok]
+    lx, ly = np.log(x), np.log(y)
+    A1 = np.vstack([np.ones_like(lx), lx]).T
+    A2 = np.vstack([np.ones_like(lx), lx, lx ** 2]).T
+    with np.errstate(all="ignore"):
+        c1, *_ = np.linalg.lstsq(A1, ly, rcond=None)
+        c2, *_ = np.linalg.lstsq(A2, ly, rcond=None)
+    r1 = float(np.sum((ly - A1 @ c1) ** 2))
+    r2 = float(np.sum((ly - A2 @ c2) ** 2))
+    if r2 <= 0:
+        return float("inf")
+    dof = len(ly) - 3
+    if dof <= 0:
+        return float("nan")
+    return ((r1 - r2) / 1.0) / (r2 / dof)
+
+
+def is_pure_power_law(x: np.ndarray, y: np.ndarray,
+                      alpha: float = 1e-3) -> tuple[bool, float]:
+    """`y` e consistente com `c*x^b`? Decide por P-VALOR, nao por F fixo.
+
+    Por que p-valor e nao um limiar de F -- isto foi medido e corrigiu um erro
+    meu. Um limiar fixo `F < 4` parecia bom (pegava 11/12 dos `log(x+c)`) mas
+    VETAVA `x^2` legitima com F=4.31. Varrendo 20 seeds x 6 expoentes (120
+    potencias puras), o F maximo foi 8.26: sob H0 o teste F ~ chi2_1, que NAO
+    tem limite superior. Qualquer corte fixo tem taxa de falso veto.
+
+    E ha sobreposicao real: `log(x+1.436)` deu F=2.52, MENOR que potencias
+    puras que deram 8.26. Ou seja, este teste NAO separa perfeitamente, e
+    nenhum ajuste de limiar vai separar. O que da para fazer e controlar o
+    erro que importa: exigir que a evidencia de curvatura seja significativa.
+
+    `alpha = 1e-3`: aceita como potencia a menos que a curvatura seja
+    significativa a 0.1%. Medido com esse corte: 0 falsos vetos em 120
+    potencias puras, e pega 10/12 dos logs. Os 2 restantes tem curvatura
+    genuinamente fraca no dominio amostrado -- sao IRREDUTIVEIS com este
+    teste, e o H20 (extrapolacao) e quem tem que pegar esses.
+
+    Devolve (e_potencia, p_valor). `e_potencia=True` significa "pode ser
+    potencia"; p alto = sem evidencia de curvatura.
+    """
+    x = np.asarray(x, dtype=float)
+    y = np.asarray(y, dtype=float)
+    ok = np.isfinite(x) & np.isfinite(y) & (x > 0) & (y > 0)
+    if ok.sum() < 30:
+        return False, float("nan")
+    x, y = x[ok], y[ok]
+    lx, ly = np.log(x), np.log(y)
+    A1 = np.vstack([np.ones_like(lx), lx]).T
+    A2 = np.vstack([np.ones_like(lx), lx, lx ** 2]).T
+    with np.errstate(all="ignore"):
+        c1, *_ = np.linalg.lstsq(A1, ly, rcond=None)
+        c2, *_ = np.linalg.lstsq(A2, ly, rcond=None)
+    r1 = float(np.sum((ly - A1 @ c1) ** 2))
+    r2 = float(np.sum((ly - A2 @ c2) ** 2))
+    dof = len(ly) - 3
+    if r2 <= 0 or dof <= 0:
+        return True, 1.0
+    f_stat = (r1 - r2) / (r2 / dof)
+    # p-valor da cauda superior de F(1, dof) sem scipy: usar a identidade
+    #   P(F_{1,d} > f) = 2 * (1 - CDF_t( sqrt(f); d ))  ~  erfc(sqrt(f/2))
+    # Aproximacao erfc e exata no limite d->inf e conservadora para d finito.
+    try:
+        from scipy.stats import f as _f_dist
+        p_val = float(_f_dist.sf(f_stat, 1, dof))
+    except Exception:
+        p_val = float(math.erfc(math.sqrt(max(f_stat, 0.0) / 2.0)))
+    return bool(p_val >= alpha), p_val
+
+
 # --- H20: chi2 em EXTRAPOLACAO DISJUNTA (anti-descoberta-falsa) --------------
 #
 # Medido em corpus de 500 leis (docs/14): `chi2_red` no dominio de ajuste da
