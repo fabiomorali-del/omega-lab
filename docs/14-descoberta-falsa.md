@@ -235,6 +235,87 @@ O F de potência pura é **idêntico para todo expoente e coeficiente**
 se `y = c·x^b` então `log y = log c + b·log x`, linear em `log x` por
 construção. O log remove expoente e coeficiente exatamente.
 
+## H22 — a resposta correta era representar, não vetar
+
+O H21 mostrou que 11 dos 12 falsos positivos eram `log(x+c)` — e a resposta
+que dei foi **vetar**. Era o paliativo. A biblioteca simplesmente não tinha
+família logarítmica; o certo é saber representar.
+
+### A família que faltava
+
+```
+log_shift:  y = c0 + c1·log(x + d)
+```
+
+Linear em `(c0, c1)` para `d` fixo — mesma arquitetura da H16/H18: só o
+parâmetro não-linear (`d`) precisa de busca 1D; os lineares saem exatos.
+
+Medido, 1% de ruído:
+
+```
+entrada      d_est    c0      c1     chi2
+log(x+0.5)   0.487   0.013   0.992   0.967
+log(x+1.0)   0.984   0.014   0.993   0.931
+log(x+1.8)   1.744   0.038   0.983   0.932
+log(x+4.0)   3.757   0.116   0.958   0.933
+```
+
+### O erro que quase cometi de novo
+
+Vi `d=3.757` contra verdade 4.0 e pensei "viés de 6%". Apliquei ponderação
+pelo ruído relativo (a lição da H19e). **Não mudou nada** — média 4.123 vs
+4.135, desvio 0.259 vs 0.257.
+
+Aí medi direito: 40 seeds.
+
+```
+c=0.5  media 0.5003  desvio 0.0045  erro-padrao 0.0007   +0.4σ
+c=1.5  media 1.5060  desvio 0.0274  erro-padrao 0.0043   +1.4σ
+c=4.0  media 4.0443  desvio 0.2346  erro-padrao 0.0371   +1.2σ
+c=8.0  media 8.2817  desvio 1.4203  erro-padrao 0.2246   +1.3σ
+```
+
+**Nenhum viés significativo — é variância.** E a variância tem causa
+identificável: a curvatura relativa de `log(x+d)` no domínio `(0.2, 6)`.
+
+```
+c=0.5  max|f''|/range(f) = 0.783   <- d identificavel
+c=1.5                     = 0.218
+c=4.0                     = 0.064
+c=8.0                     = 0.027   <- quase reta: d mal condicionado
+```
+
+Quando `c` é grande comparado ao domínio, `log(x+c)` é praticamente linear
+e o deslocamento deixa de ser identificável. **Isso não é defeito do
+estimador, é o dado não contendo a informação.** Reportar `d` nesse regime
+como se fosse preciso seria o erro.
+
+### Placar reconstruído
+
+Cuidado metodológico: `log(x+c)` estava no pool B. Ao adicioná-la à
+biblioteca, seus casos migraram para o pool A — e o pool B foi redefinido
+**sem** log. Sem isso o falso positivo cairia por construção, não por mérito.
+
+```
+                           recall   família   falso positivo
+só H20                      83.6%     67.2%         7.8%
++H21 (vetar log)            81.6%     67.2%         2.4%
++H22 (representar log)      87.6%     76.4%         2.0%   <- melhor nos 3
+```
+
+**A representação vence o veto em todas as três métricas.** Adicionar uma
+família custa busca (tempo) e devolve recall, acurácia de família e
+seletividade ao mesmo tempo. Vetar era remendo.
+
+E os 250 casos de log, diretamente:
+
+```
+família log_shift escolhida   250/250   (100%)
+descoberta correta (H20+H22)  248/250   (99.2%)
+```
+
+O que era 100% falso positivo virou 99,2% de descoberta legítima.
+
 ## O que não foi medido
 
 - Taxa com ruído 0%, 5%, 10% (só 1% aqui).

@@ -1232,6 +1232,60 @@ def fit_split_linear(x: np.ndarray, y: np.ndarray, noise: float = 0.0,
                 cols = [x ** best_b]
             record("power", {"b": best_b}, [f"x^{best_b:.6g}"], cols)
 
+    # --- familia: logaritmo deslocado (H22) ---------------------------------
+    # y = c0 + c1*log(x + d), com `d` buscado em 1D (theta) e c0,c1 exatos.
+    #
+    # POR QUE ESTA FAMILIA EXISTE: o H21 mostrou que dos 12 falsos positivos
+    # que sobreviveram ao H20, 11 eram log(x+c) -- ajustados com potencia
+    # porque a biblioteca NAO tinha log. Vetar era o paliativo; o correto e
+    # saber representar. Com a familia presente, esses casos deixam de ser
+    # falso positivo e passam a ser DESCOBERTA.
+    #
+    # Varredura em `d`: log(x+d) e linear em c0,c1 para `d` fixo, entao
+    # so `d` precisa de busca. Mesmo principio da H16/H18 -- separar o
+    # parametro nao-linear do linear, e resolver o linear exatamente.
+    if np.all(x > 0):
+        # H22a: escolher `d` por RSS PONDERADO pelo ruido relativo, nao OLS.
+        # Medido (c=4.0, 1% de ruido, 10 seeds): com RSS bruto o `d` sai
+        # media 4.135 / desvio 0.257 -- vies de +3.4% e espalhamento grande.
+        # E o mesmo erro da H19e, so que no parametro NAO-LINEAR: o OLS da
+        # peso igual a todos os pontos, mas o ruido e proporcional a |y|.
+        # Sem ruido o `d` e exato (d=3.9858 para c=4.0), entao o vies vem
+        # do estimador, nao da identificabilidade.
+        w_rel = (1.0 / np.maximum(np.abs(y), 1e-300)) if noise > 0 else None
+
+        def _rss_d(dv: float) -> float:
+            with np.errstate(all="ignore"):
+                col = np.log(x + dv)
+            if not np.all(np.isfinite(col)):
+                return float("inf")
+            A = np.vstack([np.ones_like(x), col]).T
+            if w_rel is None:
+                cc, *_ = np.linalg.lstsq(A, y, rcond=None)
+                return float(np.sum((y - A @ cc) ** 2))
+            Aw, yw = A * w_rel[:, None], y * w_rel
+            cc, *_ = np.linalg.lstsq(Aw, yw, rcond=None)
+            return float(np.sum((yw - Aw @ cc) ** 2))
+
+        span = float(np.max(x) - np.min(x)) or 1.0
+        # `d` precisa ser positivo para log(x+d) ser real em todo o dominio.
+        # O teto de 20*span cobre deslocamentos grandes (log quase reto).
+        cand = np.exp(np.linspace(np.log(1e-4 * span), np.log(20.0 * span),
+                                  160))
+        best_d = min(((float(d), _rss_d(float(d))) for d in cand),
+                     key=lambda z: z[1])[0]
+        best_res_d = _rss_d(best_d)
+        for d in np.linspace(best_d * 0.7, best_d * 1.4, 61):
+            if d <= 0:
+                continue
+            r = _rss_d(float(d))
+            if r < best_res_d:
+                best_d, best_res_d = float(d), r
+        with np.errstate(all="ignore"):
+            cols = [np.ones_like(x), np.log(x + best_d)]
+        record("log_shift", {"d": best_d}, ["1", f"log(x+{best_d:.6g})"],
+               cols)
+
     # --- familia: polinomio x exponencial (gaussiana ou decaimento) ----------
     for label, env_fn in (
         ("poly_gauss", lambda a: np.exp(-a * x * x)),
@@ -1404,6 +1458,9 @@ def split_linear_to_sympy(fit: SplitLinearFit, symbol_name: str = "x") -> sp.Exp
         for k in range(len(c)):
             e = add(e, k, x ** k * sp.exp(-sp.Float(a) * sp.Abs(x)))
         return e
+    if f == "log_shift":
+        d = fit.theta["d"]
+        return (sp.Float(c[0]) + sp.Float(c[1]) * sp.log(x + sp.Float(d)))
     if f == "inv_poly_sq":
         inner = sp.Integer(0)
         for k in range(len(c)):

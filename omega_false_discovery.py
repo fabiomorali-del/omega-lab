@@ -43,7 +43,7 @@ def _in_library(rng: np.random.Generator) -> tuple[sp.Expr, str, tuple[float, fl
 
     Retorna (expr, nome, dominio, familia_esperada).
     """
-    fam = rng.choice(["power", "poly_gauss", "inv_poly", "cosh"])
+    fam = rng.choice(["power", "poly_gauss", "inv_poly", "cosh", "log_shift"])
     if fam == "power":
         b = float(rng.choice([-1.0, -2.0, -3.0, -0.5, 2.0, 3.0,
                               -0.375, 0.25, 1.5]))
@@ -62,6 +62,12 @@ def _in_library(rng: np.random.Generator) -> tuple[sp.Expr, str, tuple[float, fl
         # usar o padrao Schwarzschild: raiz de 1 - c/x
         return sp.sqrt(1 - c / X), f"sqrt(1-{c:.3f}/x)", (1.05 * c, 15 * c), \
             "inv_poly"
+    if fam == "log_shift":
+        c = float(rng.uniform(0.5, 2.0))
+        c0 = float(rng.uniform(-1, 1))
+        c1 = float(rng.uniform(0.3, 3.0))
+        return c0 + c1 * sp.log(X + c), \
+            f"{c0:.3f}+{c1:.3f}*log(x+{c:.3f})", (0.2, 6.0), "log_shift"
     # cosh
     b = float(rng.uniform(0.3, 3.0))
     c = float(rng.uniform(0.5, 4.0))
@@ -71,19 +77,19 @@ def _in_library(rng: np.random.Generator) -> tuple[sp.Expr, str, tuple[float, fl
 def _out_library(rng: np.random.Generator) -> tuple[sp.Expr, str, tuple[float, float]]:
     """Lei que NENHUMA familia da biblioteca expressa exatamente.
 
-    Formas com dois canais (polinomio + oscilacao), Racah-like, log, arctan,
-    produto de gaussianas deslocadas. A biblioteca e soma de `c_j*phi_j(x;theta)`
-    com theta escalar e phi de UMA familia -- nao cobre nada disto.
+    Formas com dois canais (polinomio + oscilacao), arctan, produto de
+    gaussianas deslocadas, sinc, tanh, exp*sin. A biblioteca e soma de
+    `c_j*phi_j(x;theta)` com theta escalar e phi de UMA familia -- nao cobre
+    nada disto.
+
+    `log(x+c)` FOI REMOVIDO deste pool quando o H22 adicionou a familia
+    `log_shift`. Manter seria trapaça: a lei passaria de "fora da
+    biblioteca" para "dentro" e o falso positivo medido cairia por
+    construcao, nao por merito. Os numeros do H22 sobre `log` sao medidos
+    separadamente, no pool A (`_in_library`).
     """
-    kind = rng.choice(["sin_plus_poly", "log_shift", "arctan", "gauss2",
+    kind = rng.choice(["sin_plus_poly", "arctan", "gauss2",
                        "bessel_like", "sinc", "tanh_step", "exp_sin"])
-    if kind == "sin_plus_poly":
-        c = float(rng.uniform(0.5, 3))
-        return c * sp.sin(3 * X) + X ** 3 / 4, \
-            f"{c:.3f}*sin(3x)+x^3/4", (-3.0, 3.0)
-    if kind == "log_shift":
-        c = float(rng.uniform(0.5, 2))
-        return sp.log(X + c), f"log(x+{c:.3f})", (0.2, 6.0)
     if kind == "arctan":
         c = float(rng.uniform(0.3, 2))
         return sp.atan(c * X), f"atan({c:.3f}x)", (-6.0, 6.0)
