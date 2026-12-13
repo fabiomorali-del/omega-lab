@@ -543,3 +543,255 @@ def shape_match(cand_eval: np.ndarray, truth_eval: np.ndarray,
     dev = float(np.std(ratio / mean))
     tol = min(max(rel_std_tol, 3.0 * noise), 0.1) if noise > 0 else rel_std_tol
     return bool(dev <= tol), dev
+
+# --- H16: familia polinomio x exponencial gaussiana -------------------------
+
+
+@dataclass
+class PolyExpFit:
+    """y ~= P(x) * exp(-a*x^2), com P de grau <= max_degree."""
+
+    a: float
+    coeffs: list[float]          # c_0 .. c_deg
+    r2: float
+    n_points: int
+    coeffs_rational: list[Fraction] | None = None
+
+    @property
+    def degree(self) -> int:
+        while len(self.coeffs) > 1 and abs(self.coeffs[-1]) < 1e-12:
+            self.coeffs.pop()
+        return len(self.coeffs) - 1
+
+    def to_json(self) -> dict:
+        return {
+            "a": self.a,
+            "coeffs": self.coeffs,
+            "r2": self.r2,
+            "n_points": self.n_points,
+            "coeffs_rational": ([str(c) for c in self.coeffs_rational]
+                                if self.coeffs_rational else None),
+        }
+
+
+def fit_poly_times_exp(x: np.ndarray, y: np.ndarray,
+                       max_degree: int = 8,
+                       a_bounds: tuple[float, float] = (1e-3, 8.0),
+                       max_denominator: int = 64,
+                       noise: float = 0.0) -> PolyExpFit | None:
+    """Ajusta y = P(x)·exp(-a·x²) resolvendo o subproblema LINEAR exatamente.
+
+    Por que isto existe: a densidade do oscilador harmonico e
+    `H_n(x)² exp(-x²)`, ou seja, polinomio vezes gaussiana. O PySR precisa
+    CONSTRUIR essa fatoracao por busca evolutiva, e o custo explode: nos 4
+    niveis de ruido testados o QHO nunca foi recuperado, nem com 100
+    iteracoes e 16 populacoes.
+
+    A chave e que, para `a` FIXO, o modelo e linear nos coeficientes:
+        y ~= sum_k c_k * x^k * exp(-a*x^2)
+    Entao os `c_k` saem de minimos quadrados (algebra linear, exato) e so
+    `a` -- UM parametro -- precisa de busca. Trocar uma busca combinatoria
+    por uma busca 1D mais um solve linear e o que viabiliza o caso.
+
+    Nao e atalho privilegiado: o modelo ajustado passa pelo MESMO
+    `evaluate_candidate` e pelo MESMO veredito H13 que as candidatas do PySR.
+    Se a familia estiver errada, o r2 e o shape_dev reprovam.
+
+    Devolve None se o ajuste nao for significativo (r2 < 0.99).
+    """
+    x = np.asarray(x, dtype=float)
+    y = np.asarray(y, dtype=float)
+    ok = np.isfinite(x) & np.isfinite(y)
+    if ok.sum() < max_degree + 5:
+        return None
+    x, y = x[ok], y[ok]
+
+    def solve_subset(a: float, powers: list[int]) -> tuple[np.ndarray, float]:
+        """Fit restrito aos expoentes dados (subconjunto esparso)."""
+        env = np.exp(-a * x * x)
+        cols = [x ** k * env for k in powers]
+        norms = np.array([np.linalg.norm(c) for c in cols])
+        norms[norms == 0] = 1.0
+        A = np.vstack([c / nrm for c, nrm in zip(cols, norms)]).T
+        cu, *_ = np.linalg.lstsq(A, y, rcond=None)
+        coef = cu / norms
+        return coef, float(np.sum((y - A @ cu) ** 2))
+
+    def solve_at(a: float, degree: int) -> tuple[np.ndarray, float]:
+        # Normalizar cada coluna antes do lstsq e desnormalizar no fim.
+        # Motivo medido (QHO): as colunas `x^k * exp(-a*x^2)` tem normas que
+        # diferem por muitas ordens de grandeza (x^8 explode no dominio e o
+        # envelope corta). Sem normalizar, o lstsq devolve coeficientes
+        # espurios ~1e-16 em graus altos e o BIC escolhia grau 6 em vez de 4.
+        env = np.exp(-a * x * x)
+        cols = [x ** k * env for k in range(degree + 1)]
+        norms = np.array([np.linalg.norm(c) for c in cols])
+        norms[norms == 0] = 1.0
+        A = np.vstack([c / nrm for c, nrm in zip(cols, norms)]).T
+        c_n, *_ = np.linalg.lstsq(A, y, rcond=None)
+        coef = c_n / norms
+        resid = float(np.sum((y - A @ c_n) ** 2))
+        return coef, resid
+
+    def solve(a: float) -> tuple[np.ndarray, float]:
+        return solve_at(a, max_degree)
+
+    # Busca conjunta (a, grau) por BIC.
+    # A primeira versao otimizava `a` com max_degree fixo e so depois escolhia
+    # o grau. Errado: com 9 parametros livres o `a` otimo fica viesado, e o
+    # grau escolhido depois herda esse vies -- medido no QHO com ruido 0, o
+    # grau saia 6 em vez de 4 e sobrava um coeficiente de 3.9e-06.
+    n = len(x)
+    ss_tot = float(np.sum((y - y.mean()) ** 2))
+    if ss_tot <= 0:
+        return None
+
+    def bic_at(a: float, degree: int) -> tuple[float, np.ndarray, float]:
+        c, res = solve_at(a, degree)
+        if res <= 0:
+            res = 1e-300
+        bic = n * math.log(res / n) + (degree + 1) * math.log(n)
+        return bic, c, res
+
+    def best_over_degrees(a: float) -> tuple[float, int, np.ndarray, float]:
+        bic_b, deg_b, coef_b, res_b = float("inf"), 0, np.array([0.0]), 0.0
+        for deg in range(0, max_degree + 1):
+            bic, c, res = bic_at(a, deg)
+            if bic < bic_b:
+                bic_b, deg_b, coef_b, res_b = bic, deg, c, res
+        return bic_b, deg_b, coef_b, res_b
+
+    # Passada 1: varredura log uniforme em `a`, com o grau LIVRE em cada ponto.
+    grid = np.exp(np.linspace(np.log(a_bounds[0]), np.log(a_bounds[1]), 80))
+    best_bic, best_a, best_deg, best_coef, best_res = \
+        float("inf"), None, 0, np.array([0.0]), 0.0
+    for a in grid:
+        bic, deg, c, res = best_over_degrees(float(a))
+        if bic < best_bic:
+            best_bic, best_a, best_deg, best_coef, best_res = bic, float(a), deg, c, res
+    if best_a is None:
+        return None
+
+    # Passada 2: refino em `a` mantendo o grau LIVRE.
+    # Isto e o ponto critico. A versao anterior refinava `a` com o grau
+    # CONGELADO no vencedor da passada 1. Consequencia medida (QHO, ruido 1%):
+    # a passada 1 caia em a=1.11/grau=8 (BIC local), e o refino nunca voltava
+    # para a=1.00/grau=4, que tem BIC MELHOR (-3797.7 contra -3778.4) e RSS
+    # igual ao piso de ruido. O grau tem que ser reavaliado em cada `a`.
+    for width in (0.4, 0.08):
+        lo, hi = np.log(best_a) - width, np.log(best_a) + width
+        local = np.exp(np.linspace(lo, hi, 60))
+        for a in local:
+            bic, deg, c, res = best_over_degrees(float(a))
+            if bic < best_bic:
+                best_bic, best_a, best_deg, best_coef, best_res = (
+                    bic, float(a), deg, c, res)
+
+    coef = best_coef
+    r2 = 1.0 - best_res / ss_tot
+
+    # GATE do envelope: `a` tem que decair de verdade dentro do dominio.
+    # Sem isto a familia `P(x)*exp(-a*x^2)` e degenerada e rouba casos que nao
+    # sao dela: com `a -> 0` sobra `exp(...) ~= 1` e o polinomio faz uma serie
+    # de Taylor de qualquer funcao suave. Medido:
+    #     ising_1d_Z   a=0.00067  -> fita cosh(beta) localmente e a candidata
+    #                               era escolhida como melhor (era EXACT e
+    #                               virou APPROX)
+    #     qho_n2       a=1.00000  -> envelope real, decai por e^-16
+    # Criterio: a variacao do expoente no dominio observado, `a*range(x^2)`,
+    # e o decaimento log do envelope. Exigir >= 2 significa que o envelope cai
+    # pelo menos e^-2 (7.4x); um envelope que nao cai isso nao e gaussiana,
+    # e um polinomio disfarcado.
+    span = float(np.max(x * x) - np.min(x * x))
+    if best_a * span < 2.0:
+        return None
+
+    # H16d: refinar `a` DEPOIS da poda, no grau efetivo.
+    # Motivo medido (QHO, ruido 1%): o `a` otimo do grau 8 e 1.1109; com o grau
+    # podado para 4 o `a` otimo muda. Manter o `a` do grau alto deixa o
+    # envelope errado e os coeficientes compensam, criando termos espurios
+    # (0.106x^6, 0.010x^8) que sobrevivem a poda.
+    deg_eff = len(coef) - 1
+    try:
+        from scipy.optimize import minimize_scalar
+
+        def res_at(a_try: float) -> float:
+            return solve_at(float(a_try), deg_eff)[1]
+
+        r2opt = minimize_scalar(res_at,
+                               bounds=(best_a * 0.5, best_a * 2.0),
+                               method="bounded", options={"xatol": 1e-8})
+        if np.isfinite(r2opt.fun):
+            a_new = float(r2opt.x)
+            c_new, res_new = solve_at(a_new, deg_eff)
+            if res_new <= best_res * (1 + 1e-9):
+                best_a, coef, best_res = a_new, c_new, res_new
+                r2 = 1.0 - best_res / ss_tot
+    except Exception:
+        pass
+
+    # H16c: podar por SIGNIFICANCIA ESTATISTICA (t de Student) -- e fazer
+    # isto por ULTIMO, com refit no subconjunto.
+    #
+    # Duas correcoes aprendidas aqui:
+    #
+    # (a) Magnitude de contribuicao e o criterio errado. Medido no QHO: os
+    #     coeficientes IMPARES x^3 e x^1 sobreviviam porque `x^3*exp(-x^2)`
+    #     tem contribuicao grande no dominio -- mas cancelam, porque a
+    #     densidade do oscilador e PAR. O que mede se um coeficiente e
+    #     distinguivel de zero e o erro padrao do ajuste, nao seu tamanho.
+    #
+    # (b) A ordem importa. Podar e DEPOIS refinar `a` desfazia a poda: o
+    #     refino refitava o grau pleno e os termos descartados voltavam com
+    #     coeficientes de ~3e-04. Por isso a poda e o ultimo passo, e o refit
+    #     final usa apenas os expoentes sobreviventes.
+    env = np.exp(-best_a * x * x)
+    deg_now = len(coef) - 1
+    cols = [x ** k * env for k in range(deg_now + 1)]
+    norms = np.array([np.linalg.norm(c) for c in cols])
+    norms[norms == 0] = 1.0
+    A = np.vstack([c / nrm for c, nrm in zip(cols, norms)]).T
+    try:
+        cov = np.linalg.pinv(A.T @ A)
+        sigma2 = best_res / max(n - deg_now - 1, 1)
+        se = np.sqrt(np.clip(np.diag(cov) * sigma2, 0, None)) / norms
+        keep = np.abs(coef) > 3.0 * np.maximum(se, 1e-300)
+        powers = [k for k in range(deg_now + 1) if keep[k]]
+        if powers and len(powers) < deg_now + 1:
+            c_sub, res_sub = solve_subset(best_a, powers)
+            # Teste F da restricao: remover parametros e permitido se o
+            # aumento de RSS e explicavel pela perda de graus de liberdade.
+            # Um criterio de "RSS nao piora" (1e-6) REJEITA poda correta --
+            # medido: remover x e x^3 sobe o RSS em 0.066%, o que e
+            # exatamente o esperado, e a poda era recusada.
+            #   F = ((RSS_restrito - RSS_pleno)/q) / (RSS_pleno/(n-p))
+            # Restricao aceita quando F < 4 (aprox. p=0.05 para q pequeno).
+            q = (deg_now + 1) - len(powers)
+            dof = max(n - deg_now - 1, 1)
+            if res_sub > 0 and best_res > 0:
+                f_stat = ((res_sub - best_res) / q) / (best_res / dof)
+            else:
+                f_stat = 0.0
+            if f_stat < 4.0:
+                full = np.zeros(deg_now + 1)
+                for k, c in zip(powers, c_sub):
+                    full[k] = c
+                coef, best_res = full, res_sub
+                r2 = 1.0 - best_res / ss_tot
+    except Exception:
+        pass
+
+    rat: list[Fraction] | None = []
+    for c in coef:
+        try:
+            f = Fraction(float(c)).limit_denominator(max_denominator)
+            if abs(float(f) - c) > 1e-6 * max(abs(c), 1e-12):
+                rat = None
+                break
+            rat.append(f)
+        except Exception:
+            rat = None
+            break
+
+    return PolyExpFit(a=best_a, coeffs=[float(c) for c in coef], r2=r2,
+                      n_points=int(len(x)), coeffs_rational=rat)

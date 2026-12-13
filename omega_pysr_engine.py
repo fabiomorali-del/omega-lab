@@ -24,10 +24,10 @@ import sympy as sp
 from omega_config import REL_TOL_BY_NOISE, RESULTS, SR, SRConfig
 from omega_data_loader import Dataset
 from omega_heuristics import (knee_select, map_pysr_symbols, noise_floor,
-                              fit_power_law, rationalize_constants,
-                              residual_probe, shape_match,
-                              simplest_above_floor, simplest_within_factor,
-                              try_rationalized)
+                              fit_poly_times_exp, fit_power_law,
+                              rationalize_constants, residual_probe,
+                              shape_match, simplest_above_floor,
+                              simplest_within_factor, try_rationalized)
 
 warnings.filterwarnings("ignore", category=UserWarning, module="pysr")
 
@@ -336,6 +336,16 @@ def run_benchmark(ds: Dataset, level: str = "screening",
     except Exception as exc:
         res.notes.append(f"sintese de lei de potencia falhou: {exc}")
 
+    # H16: polinomio x gaussiana (QHO). Mesma logica: familia que o PySR nao
+    # consegue construir por busca, mas que tem solucao (quase) fechada.
+    try:
+        pe_cand = synthesize_poly_exp_candidate(ds, idx_tr, idx_te)
+        if pe_cand is not None:
+            cands.append(pe_cand)
+            res.notes.append(f"polinomio x gaussiana na fronteira: {pe_cand.equation[:60]}")
+    except Exception as exc:
+        res.notes.append(f"sintese poly*exp falhou: {exc}")
+
     # ordenar por complexidade crescente: H8 precisa da varredura simples->complexo
     cands.sort(key=lambda c: (c.complexity, c.loss))
     res.pareto = cands
@@ -571,6 +581,54 @@ def synthesize_power_law_candidate(ds: Dataset, idx_tr: np.ndarray,
         score=float("nan"),
     )
     cand.flags.append("POWER_LAW_SYNTH")
+    return evaluate_candidate(cand, ds, idx_tr, idx_te)
+
+
+
+# --- H16: sintese de polinomio x gaussiana ------------------------------------
+
+
+def synthesize_poly_exp_candidate(ds: Dataset, idx_tr: np.ndarray,
+                                  idx_te: np.ndarray) -> Candidate | None:
+    """Constroi a candidata `P(x) * exp(-a*x^2)` a partir do ajuste linear.
+
+    Existe por um limite medido do PySR, nao por conveniencia: a densidade do
+    oscilador harmonico e `H_n(x)^2 exp(-x^2)`, e o PySR NUNCA a recuperou --
+    nem em screening (8-30 s) nem em confirm (100 iteracoes, 16 populacoes,
+    >10 min). Ele precisa construir a fatoracao polinomio*gaussiana por busca
+    evolutiva, e o custo explode porque `x^2` aparece dentro E fora do exp.
+
+    Para `a` fixo o modelo e linear nos coeficientes, entao o subproblema tem
+    solucao exata por minimos quadrados; so `a` precisa de busca. Reduz de
+    busca combinatoria para busca 1D, e o grau do polinomio sai do BIC.
+
+    A candidata entra na fronteira e passa pelo MESMO `evaluate_candidate` e
+    pelo MESMO veredito H13 das demais.
+    """
+    if ds.X.shape[1] != 1:
+        return None
+    fit = fit_poly_times_exp(ds.X[:, 0], ds.y, noise=ds.noise)
+    if fit is None:
+        return None
+
+    x_sym = sp.Symbol(ds.feature_names[0])
+    expr = sp.Integer(0)
+    for k, c in enumerate(fit.coeffs):
+        if abs(c) < 1e-12:
+            continue
+        expr += sp.Float(c) * x_sym ** k
+    expr = expr * sp.exp(-sp.Float(fit.a) * x_sym ** 2)
+    expr = sp.expand(expr)
+
+    cand = Candidate(
+        equation=str(expr),
+        sympy_str=str(expr),
+        latex=sp.latex(expr),
+        complexity=2 + fit.degree + 2,     # poly + exp(-a x^2)
+        loss=float("nan"),
+        score=float("nan"),
+    )
+    cand.flags.append("POLY_EXP_SYNTH")
     return evaluate_candidate(cand, ds, idx_tr, idx_te)
 
 

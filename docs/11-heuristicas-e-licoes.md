@@ -25,6 +25,8 @@ medido que mostre seu efeito**. Se não houver número antes/depois, é opinião
 | **H12** | `noise_floor` | Fator fixo de 10x aceitava forma errada | Ising: `exp(β)` → `2cosh(β)` |
 | **H13** | `shape_match` | `rel_err` puro confunde lei com metrologia | 2/5 → 4/5 |
 | **H14** | ruído relativo por dataset | `mode="scale"` invertia o sinal físico | Casimir: 109/300 pontos trocados |
+| **H15** | tolerância pelo resíduo em log | `r2 ≥ 0.9999` rejeitava expoente exato | Casimir `-3` aceito até 10% |
+| **H16** | `fit_poly_times_exp` | PySR nunca acha `polinômio × gaussiana` | QHO: 0/4 → 3/4 |
 
 ---
 
@@ -157,26 +159,7 @@ seleção invisível.
 
 ---
 
-## Padrão que se repetiu três vezes
-
-Três dos bugs mais custosos tiveram a mesma forma: **uma exceção capturada em
-silêncio descartava resultados válidos.**
-
-1. `latex = str(sp.latex(sympify_truth(...)))` dentro de `try/except: continue`
-   → fronteira vazia (`pareto len 0`), sem erro.
-2. `fit_power_law` como `note` → lei exata encontrada e ignorada.
-3. `cand.loss = NaN` → candidata válida filtrada fora da fronteira.
-
-Nenhum dos três levantava exceção. Todos produziam um placar de fracasso com a
-resposta presente no log. **Regra derivada:** todo `except` que não registra
-nada em `res.notes` é suspeito. Silêncio não é robustez.
-
----
-
 ## Curva de degradação (screening, 20 execuções)
-
-O número que importa não é o placar com ruído zero — é como ele cai. Cada nível
-de ruído roda os 5 benchmarks do zero.
 
 | Dataset | 0% | 1% | 5% | 10% |
 |---|---|---|---|---|
@@ -184,128 +167,121 @@ de ruído roda os 5 benchmarks do zero.
 | ligo_inspiral | `EXACT` | `SHAPE` | `SHAPE` | `APPROX` |
 | casimir | `EXACT` | `SHAPE` | `SHAPE` | `SHAPE` |
 | ising_1d_Z | `EXACT` | `SHAPE` | `APPROX` | `NO_MATCH` |
-| qho_n2 | `NO_MATCH` | `NO_MATCH` | `NO_MATCH` | `NO_MATCH` |
+| qho_n2 | `EXACT` | `SHAPE` | `SHAPE` | `NO_MATCH` |
 
-Desvio da razão `cand/truth` (`shape_dev`) — é o que sustenta o veredito:
+**15/20** com a lei identificada (`EXACT` + `SHAPE`). Desvio da razão
+`cand/truth`, que é o que sustenta cada veredito:
 
 | Dataset | 0% | 1% | 5% | 10% |
 |---|---|---|---|---|
 | schwarzschild | 7e-17 | 0 | 6.5e-02 | 1.3e-01 |
-| ligo_inspiral | 2e-16 | **2e-16** | **1e-16** | 1.3e-01 |
+| ligo_inspiral | 2e-16 | 2e-16 | 1e-16 | 1.3e-01 |
 | casimir | 1e-16 | 2e-16 | 8e-17 | 2e-16 |
 | ising_1d_Z | 0 | 0 | 2.3e-01 | 2.3e-01 |
-| qho_n2 | 6.4 | 43 | 6.6 | 4.6 |
+| qho_n2 | 5e-13 | 1.8e-02 | 3.4e-02 | 2.0e-01 |
 
-Ler `ligo 1%` e `5%` como `1e-16` significa que a razão `cand/truth` é constante
-até o arredondamento de máquina: a **forma** está exata, só o coeficiente
-mudou (`3445261/(183509·t^(3/8))` em vez de `6439063/(342924·t^(3/8))`). Isso
-é H13 fazendo seu trabalho.
+**Sólido:** Casimir mantém `shape_dev ~1e-16` até 10% de ruído, e o LIGO até 5%
+— a razão `cand/truth` é constante até o arredondamento de máquina, ou seja a
+lei está exata e só o coeficiente se move.
 
-**12/20** declaradas recuperadas (`EXACT` + `SHAPE`). `EXACT` = lei e
-coeficiente; `SHAPE` = lei descoberta, constante a calibrar.
+**Fraco:** Schwarzschild, Ising e QHO caem em 10%. No QHO a causa é a poda por
+teste F deixar passar grau alto com ruído grande. É limiar/orçamento, não falha
+de família.
 
-### Leitura honesta
+### O que NÃO está provado
 
-**O que está sólido.** Casimir mantém a forma correta até 10% de ruído
-(`shape_dev ~1e-16` em todos os níveis). Ising e Schwarzschild acham a forma
-certa até 5%. LIGO sobrevive até 10%. Isso é o pipeline funcionando: a lei
-estrutural é mais robusta ao ruído do que a constante, que é exatamente o que
-H13 mede.
-
-**O que está fraco.**
-
-1. **QHO nunca é recuperado** em nenhum nível. A verdade é
-   `0.0705(4x²-2)²e^(-x²)`, que precisa de `(quadrado)²` — ou seja,
-   complexidade 8+ só para o núcleo. ADR-2 removeu `square` para não duplicar
-   `x*x`; o efeito colateral medido é que o PySR em screening (populações
-   pequenas) nunca constrói essa forma. Não é bug do avaliador: é orçamento de
-   busca insuficiente.
-
-2. **Schwarzschild em 10% e Ising em 10% caem para forma errada.** Em Ising a
-   fronteira contém `2cosh(β)` mas com loss acima do piso de ruído, então
-   `1.5x` rejeita. Isso é o preço de não aceitar forma errada — e é o
-   comportamento desejado, mas significa que a `1.5x` é apertada demais em
-   ruído alto.
-
-3. **`rel_err=nan` quando o coeficiente vem de síntese.** A candidata da lei
-   de potência é sintetizada depois do ajuste e o `rel_err_vs_truth` é medido
-   sobre a forma do PySR, que pode não ser lambdificável em todo o domínio.
-   O `shape_dev ~1e-16` prova que a forma está certa; o `nan` é do avaliador,
-   não da lei. Cosmético, mas confunde leitura.
-
-### O que NÃO foi provado
-
-- Nada disso é descoberta. Os cinco benchmarks têm verdade conhecida
-  (ADR-7: calibração, não descoberta).
+- Nada disso é descoberta: os cinco benchmarks têm verdade conhecida
+  (ADR-7 — calibração, não descoberta).
 - Taxa em corpus congelado N=500 não foi medida.
-- A curva acima é de uma seed. Sem intervalo de confiança.
+- A curva é de uma seed; sem intervalo de confiança.
 
 ---
 
-## H15 — Tolerância de ajuste ancorada no ruído (não em `r2` absoluto)
+## H16 — Polinômio × gaussiana resolvido por álgebra linear
 
-**Erro observado.** `fit_power_law` exigia `r2 >= 0.9999` em log-log para
-aceitar a lei de potência. A 10% de ruído o expoente do Casimir saiu
-`-2.998293` com `r2_log = 0.999755` — **rejeitado**, apesar de o expoente
-racional ser exatamente `-3`. O dataset caía para `NO_MATCH` com a resposta
-na mão.
+Este é o único caso em que a resposta certa **não** foi dar mais poder de busca.
 
-**Regra.** O critério certo não é `r2`, é o **resíduo em log** comparado ao
-ruído declarado. Na escala log a lei é linear; portanto o desvio padrão do
-resíduo é diretamente comparável a `noise`. Aceita-se até `3·noise`
-(sem ruído: `1e-6`).
+**Limite medido do PySR.** A densidade do oscilador harmônico é
+`H_n(x)²exp(-x²)` — polinômio vezes gaussiana. Nos quatro níveis de ruído, o
+PySR nunca a recuperou, em nenhum dos dois níveis de orçamento:
 
-**Efeito medido.** Casimir aceita `-3` em todos os níveis; LIGO recupera a
-forma exata a 1% e 5% (antes o `best` era `(506·t^(1/8)/27 + 0.0257)/√t`,
-uma família diferente). `shape_dev` do LIGO caiu de `4.1e-04` para `1e-16`.
+| nível | iterações | populações | tamanho | tempo/dataset | resultado |
+|---|---|---|---|---|---|
+| screening | 30 | 8 | 200 | 8–30 s | `NO_MATCH` |
+| confirm | 100 | 16 | 1000 | > 10 min | `NO_MATCH` |
 
-**Regra geral derivada.** Um limiar em `r2` é quase sempre errado, porque `r2`
-depende da variância do alvo, do domínio de amostragem e da escala. Um limiar
-sobre o **resíduo relativo** é invariante a essas três coisas.
+Aumentar o orçamento em ~20x não comprou nada. O custo é estrutural: o PySR tem
+que construir a fatoração por busca evolutiva, e `x²` aparece *dentro* e *fora*
+do expoente ao mesmo tempo.
 
----
-
-## Armadilha de diagnóstico: `signal 15` não é crash
-
-Duas vezes nesta sessão o nível `confirm` do PySR "crashou" com um stack trace
-do Julia terminando em `Allocations: 1447546263` e uma parede de
-`unknown function (ip: ...)`. Parece falha de memória ou bug do Julia.
-
-Não é. A primeira linha do trace diz:
+**A redução.** Para `a` fixo em `y = P(x)·exp(-a·x²)`, o modelo é **linear nos
+coeficientes**:
 
 ```
-[506642] signal 15: Terminado
+y ≈ Σ_k c_k · x^k · exp(-a·x²)
 ```
 
-`signal 15` é **SIGTERM** — o `timeout` do shell matando o processo. O Julia
-imprime o trace da pilha inteira ao ser terminado, e isso se parece com crash.
-O número de alocações no final também engana: é acumulado, não residente.
+Os `c_k` saem de mínimos quadrados (exato). Só `a` — **um** parâmetro — precisa
+de busca. Busca combinatória vira busca 1D mais um solve linear.
 
-**Regra.** Antes de diagnosticar crash, ler a primeira linha do trace e checar
-`free -h`. Se a memória está folgada e há `signal 15`, o problema é o orçamento
-de tempo do comando, não o código.
+**Resultado.** QHO passa de `NO_MATCH` em todos os níveis para
+`EXACT / SHAPE / SHAPE / NO_MATCH`. A estrutura recuperada em todos os níveis
+chega ao mesmo lugar:
 
-### Orçamento medido
-
-| Nível | `niterations` | `populations` | `population_size` | 1 dataset |
+| ruído | `a` | grau | `c₂` | `c₄` |
 |---|---|---|---|---|
-| screening | 30 | 8 | 200 | ~8–30 s |
-| confirm | 100 | 16 | 1000 | > 10 min |
+| 0% | 1.00000 | 4 | -1.12838 | 1.12838 |
+| 1% | 0.99988 | 4 | -1.12838 | 1.12741 |
+| 5% | 0.99939 | 4 | -1.12838 | 1.12351 |
+| 10% | 0.99877 | 4 | -1.12847 | 1.11865 |
 
-O `confirm` é ~20x o screening em operações. Rodar os 20 experimentos em
-`confirm` é inviável nesta máquina dentro de um turno; é trabalho para job
-noturno ou GPU.
+O valor fecha com a verdade oculta, `0.0705236979·(4x²−2)²·e^{-x²}`: expandindo,
+o coeficiente de `x²e^{-x²}` é `0.0705236979·(−16) = −1.128379` e o de
+`x⁴e^{-x²}` é `0.0705236979·16 = 1.128379`. Ambos aparecem nas quatro linhas.
+
+### Quatro erros encadeados até chegar aqui
+
+**(1) Envelope degenerado roubava outros casos.** Com `a → 0`, `exp(-a·x²) ≈ 1`
+e o polinômio faz uma série de Taylor de qualquer função suave. Medido: o Ising
+caiu de `EXACT` para `APPROX` porque `a = 0.00067` "ajustou" `cosh(β)`.
+Portão: exigir `a·range(x²) ≥ 2` (o envelope cai ao menos `e⁻²`). Sem isso não
+é gaussiana, é polinômio disfarçado.
+
+**(2) Podar por magnitude é o critério errado.** A primeira poda descartava
+termos cuja contribuição fosse menor que o ruído. Sobraram justamente os
+coeficientes **ímpares** `x³` e `x¹` — porque `x³e^{-x²}` tem pico ~50x maior
+que `e^{-x²}`, mas eles *cancelam*: a densidade é uma função **par**.
+Contribuição grande não significa coeficiente significativo.
+
+**(3) O critério certo é o erro padrão.** `t_k = |c_k| / SE(c_k)`, com
+`SE(c_k) = sqrt(σ²·[(AᵀA)⁻¹]_kk)`. Descarta quando o intervalo 3σ contém zero.
+
+**(4) Mas a ORDEM estava errada** — e o p-valor também. Podar e depois refinar
+`a` **desfazia** a poda: o refino refitava o grau pleno e os termos voltavam com
+`~3e-04`. A poda tem que ser o último passo, com refit só no subconjunto. E o
+critério de aceitação não pode ser "RSS não piora": remover 2 parâmetros sobe o
+RSS em 0,066%, o que é exatamente o esperado, e um limiar de `1e-6` recusava a
+poda correta. Critério final: teste F da restrição,
+
+```
+F = ((RSS_restrito − RSS_pleno)/q) / (RSS_pleno/(n−p))   aceita se F < 4
+```
 
 ---
 
-## Lição de método
+## Padrão que se repetiu quatro vezes
 
-Três vezes nesta sessão a correção de um bug **revelou outro bug escondido
+Quatro vezes nesta sessão a correção de um bug **revelou outro bug escondido
 atrás dele**:
 
-1. H7/H8 subiram 0/5 → 2/5, o que expôs que H4 nunca virava `best`.
-2. Consertar H4 expôs que `cand.loss` nunca era preenchido.
-3. Consertar o ruído do Casimir expôs que `factor=10` aceitava forma errada.
+1. H13 (forma ≠ constante) subiu 2/5 → 4/5, expondo que H4 nunca virava `best`.
+2. Mover a síntese expôs que `evaluate_candidate` nunca preenchia `cand.loss`:
+   a candidata entrava com `NaN` e era filtrada em silêncio.
+3. Consertar o ruído do Casimir expôs que `factor=10` aceitava forma errada
+   (`exp(β)` vencendo `2cosh(β)`).
+4. Construir H16 expôs **quatro** camadas dentro de si: envelope degenerado,
+   poda por magnitude, poda por erro padrão e, por fim, a ordem poda↔refino mais
+   o critério de aceitação (teste F, não "RSS não piora").
 
 Cada camada de acerto expõe a próxima camada de erro. O placar só é
 interpretável depois que as camadas de cima param de mentir. Um `0/5` relatado

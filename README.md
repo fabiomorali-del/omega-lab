@@ -25,12 +25,13 @@ Todo resultado é reprodutível, rastreável e versionado. Nenhuma equação é 
 **Fase 1 concluída — pipeline de descoberta funcionando com avaliação auditada:**
 
 - [x] 20/20 datasets do loader validados (5 benchmarks × 4 níveis de ruído)
-- [x] **Curva de recuperação medida**: 12/20 com a lei identificada (4 `EXACT` a 0% de ruído)
+- [x] **Curva de recuperação medida**: 15/20 com a lei identificada (5 `EXACT` a 0% de ruído)
 - [x] **H13** separa *forma* de *constante*: `rel_err` puro reprovava duas leis exatas
 - [x] **H14** ruído relativo: `mode="scale"` invertia o sinal do Casimir em 109/300 pontos
 - [x] **H12** limiar ancorado no ruído declarado, em vez de fator fixo de 10x
-- [x] 11 heurísticas com efeito medido antes/depois ([`docs/11`](docs/11-heuristicas-e-licoes.md))
-- [ ] QHO nunca recuperado em nenhum nível — orçamento de busca insuficiente (ver doc 11)
+- [x] 16 heurísticas com efeito medido antes/depois ([`docs/11`](docs/11-heuristicas-e-licoes.md))
+- [x] **H16** `P(x)·exp(-a x²)` por álgebra linear: QHO de 0/4 para 3/4, sem dar mais CPU ao PySR
+- [ ] Schwarzschild, Ising e QHO caem em 10% de ruído — limiar de poda, não falha de família
 
 Ver [`docs/00-INDICE.md`](docs/00-INDICE.md) para o mapa completo da documentação.
 
