@@ -1,0 +1,236 @@
+# NOTA PARA O CANVAS — descobertas inovadoras (colar como nota no Maestri)
+
+## Título: O r² era um teto falso — 5 quebras medidas
+
+---
+
+### 1. QUEBRA: o "teto de r² com ruído" não existe
+
+**A observação que engana.** Com 10% de ruído relativo, tudo satura em
+`r2 ≈ 0.80` no Schwarzschild. Parece um limite físico: "acima disso a lei
+deixa de ser recuperável". Nenhuma família passa. Quatro níveis testados.
+
+**O teste que derruba.** Medindo o MODELO VERDADEIRO nos mesmos dados:
+
+| dataset | ruído | r² do modelo VERDADEIRO | chi²_red |
+|---|---|---|---|
+| schwarzschild | 10% | **0.7996** | 1.167 |
+| ligo_inspiral | 10% | 0.9719 | 1.167 |
+| ising_1d_Z | 10% | 0.9931 | 1.158 |
+
+O r² do modelo **verdadeiro** é 0.7996. Não há teto a quebrar. r² é uma
+fração de variância; 10% de ruído relativo *define* essa fração. Quem lê
+r² como "descobri ou não" declara fracasso com a lei exata na mão.
+
+**A métrica que não satura.** `chi2_red = mean(((y-pred)/(noise*|y|))²)`.
+Se o modelo capturou toda a estrutura, o resíduo É o ruído injetado, e
+chi2 ≈ 1. Razão entre ajuste e modelo verdadeiro:
+
+| dataset | 1% | 5% | 10% |
+|---|---|---|---|
+| schwarzschild | 0.999 | 1.003 | **1.018** |
+| ligo_inspiral | 1.001 | 1.004 | **0.986** |
+| ising_1d_Z | 1.015 | 1.021 | **1.030** |
+| casimir | 5.44 | 5.54 | 4.85 |
+| qho_n2 | 10.74 | 4.56 | 166.15 |
+
+3 datasets em 0.986–1.030 = o ajuste exaure exatamente a informação que a
+lei verdadeira exaure. Com r²=0.80. **Descoberta confirmada por chi².**
+
+E o chi² denuncia o que o r² escondia: Casimir e QHO em 4.5–166 são
+sobreajuste real com r²=0.9999 parecendo perfeito.
+
+---
+
+### 2. QUEBRA: 223x mais CPU = 8.9·10¹² x mais erro
+
+O QHO resistia a tudo. A resposta intuitiva: mais orçamento de busca.
+
+| estratégia | tempo | shape_dev |
+|---|---|---|
+| técnica algébrica (H16) | **8.1 s** | **5.2e-13** |
+| PySR confirm (100 iter, 16 pop, 1000 ind) | 1805.3 s | 4.60 |
+
+O confirm não só falhou — produziu o pior impostor de Pareto do projeto:
+
+```
+-6·sin(16·sin(20x/61)/3)·sin(305·sin(187·sin(0.16x)/59)/59)/19 + 0.285
+```
+
+complexidade 22, erro relativo **113**, com `loss = 2.27e-06` dizendo
+"quase perfeito". Dez mil vezes melhor que o screening, e infinitamente
+pior como lei.
+
+**Diagnóstico:** o teto não era de recurso, era de REPRESENTAÇÃO. O PySR
+tem que construir `x²` dentro e fora de um expoente por mutação cega. Mais
+gerações só compram mais liberdade para sobreajustar.
+
+**Sinal de alerta:** quando a loss cai e a generalização piora, o problema
+é representação, não orçamento.
+
+---
+
+### 3. TÉCNICA NOVA: SPLIT-LINEAR (H18)
+
+Todas as leis recuperadas têm a mesma anatomia:
+
+```
+y = Σ_j c_j · φ_j(x; θ)      θ = poucos parâmetros NÃO-lineares
+```
+
+Os `c_j` saem **exatos** de mínimos quadrados. Só `θ` precisa de busca — e
+em todos os casos `θ` é **unidimensional**.
+
+| heurística | φ_j | θ |
+|---|---|---|
+| H4 | x^j | expoente b |
+| H16 | x^j·e^(−a x²) | a |
+| H17 | 1/x^j, e^(±bx) | b |
+| **H18** | todas | qualquer uma |
+
+O PySR falha porque busca `c_j` e `θ` no **mesmo espaço**: paga
+complexidade por coeficientes que teriam solução fechada.
+
+**Resultado: 20/20 famílias identificadas** nos 4 níveis de ruído, com θ
+convergindo aos valores exatos:
+
+| dataset | família | θ achado | θ verdadeiro |
+|---|---|---|---|
+| ligo_inspiral | power | **−0.375** | −3/8 |
+| casimir | power | **−3.000** | −3 |
+| ising_1d_Z | cosh | **1.000** | 1 |
+| qho_n2 | poly_gauss | **1.015** | 1 |
+
+---
+
+### 4. QUEBRA: ruído aditivo de escala fixa é fisicamente impossível
+
+O Casimir era o único benchmark com ruído `sigma = level*std(y)`. Com 1%
+de ruído, **109 de 300 pontos trocaram de sinal** — energia de Casimir
+positiva é impossível.
+
+Causa: `y ∝ d^-3` varia por 3 ordens de grandeza no domínio. `std(y)` é
+dominado pelos maiores |y|, então o sigma é enorme comparado aos menores.
+
+Correção: ruído relativo (`sigma = level*|y|` ponto a ponto). Expoente
+`−3` ficou estável até 10% de ruído (era `None` em qualquer ruído > 0).
+
+**Regra:** grandeza positiva que varia por mais de ~1 ordem de grandeza
+exige ruído relativo. Vale para densidades, energias, taxas.
+
+---
+
+### 5. PADRÃO: três `except` silenciosos custaram mais que qualquer bug
+
+Três vezes nesta sessão uma exceção capturada sem registro descartou
+resultados válidos, sem erro nenhum:
+
+1. `latex = sympify_truth(...)` em `try/except: continue` → fronteira
+   vazia (`pareto len 0`), sem aviso.
+2. `fit_power_law` gravado só em `notes` → lei exata do Casimir
+   (`x^-3.000000`, r2_log=1.000000) encontrada e **ignorada**.
+3. `cand.loss = NaN` → candidata válida filtrada em silêncio.
+
+Ainda: um `except: return` com `NameError` interno fez `fit_split_linear`
+devolver `None` para *todos* os datasets.
+
+**Regra derivada:** todo `except` que não registra em `res.notes` é
+suspeito. Silêncio não é robustez.
+
+---
+
+### 6. LENTE: antes de otimizar o buscador, separar busca de representação
+
+Se a família tem forma fechada em parte dos parâmetros, nenhuma quantidade
+de CPU compensa não explorar isso — e pior, o buscador genérico usa a
+liberdade extra para sobreajustar.
+
+Ordem correta de investigação:
+1. O modelo verdadeiro pode fazer melhor? (medir, não supor)
+2. A família é linear em alguma parametrização? (→ álgebra exata)
+3. O critério de aceitação está ancorado numa grandeza física?
+4. Só então: mais orçamento de busca.
+
+---
+
+### 4. QUEBRA: `r2_extrapolation` mede o domínio, não a lei
+
+O filtro exigia `r2_extrapolation > 0.9` — "tem que generalizar fora da
+amostra". Parece rigor. É teto falso.
+
+Schwarzschild a 10% de ruído, candidata `sqrt(1.0081 − 2.0147/r)` (a lei,
+1% nos coeficientes):
+
+```
+r2_train         = 0.818
+r2_extrapolation = 0.0017    <- reprovada
+chi2_red         = 1.188     (modelo verdadeiro: 1.167)
+```
+
+O `0.0017` não é defeito da equação. O conjunto de teste é o **extremo** do
+domínio (`r` até 59), onde `sqrt(1−2/r)` é quase tangente a 1 e a variância
+do alvo é minúscula — qualquer ruído relativo domina ali, inclusive no
+modelo verdadeiro.
+
+**Um benchmark que testa extrapolação e ruído ao mesmo tempo testa duas
+coisas e não separa nenhuma.**
+
+---
+
+### 5. QUEBRA: OLS não é MLE quando há zero de alta multiplicidade
+
+O QHO tem `(4x²−2)²`, com raiz dupla em `x = 1/√2`. Ali o erro relativo
+explode onde a função é pequena, e mínimos quadrados ordinários **não é o
+estimador certo** para ruído relativo.
+
+Medido a 1% de ruído:
+
+```
+                     a          c₀        c₂        c₄        chi2_red
+OLS (a fixo)      0.999878   0.282382  -1.128379  1.127405     3.713
+MLE conjunto      0.999985   0.281999  -1.127965  1.127945     0.937
+VERDADE           1.000000   0.282095  -1.128379  1.128379     0.949
+```
+
+Um desvio de **0.1% em c₀** custava 73% do chi² — porque o zero duplo
+amplifica. Não se conserta com mais iterações de busca: conserta-se usando
+o estimador correto (MLE ponderado pelo ruído relativo, refinando `a` e os
+coeficientes **juntos**).
+
+**Regra:** quando o modelo tem zero de multiplicidade > 1, o estimador de
+mínimos quadrados não é consistente o bastante. O critério de aceitação
+precisa ser o mesmo modelo de ruído usado na verificação.
+
+---
+
+### 6. ORDEM DE SELEÇÃO: duas ordenações competindo = a segunda ganha
+
+O chi² colocou a lei exata em primeiro (`cx=9 chi2=1.165`), e o
+reordenamento por `SIMPLEST_OK` promoveu `exp(-97/(61r))` (chi2=2.61) para
+`best`. A primeira ordenação virava decoração.
+
+**Regra:** um pipeline com dois critérios de ordenação tem que declarar
+qual é autoritativo. Com ruído declarado é o chi²; sem ruído, a
+complexidade.
+
+---
+
+### Placar final medido (20 execuções)
+
+```
+dataset           0%     1%     5%    10%
+schwarzschild    EXACT  SHAPE  SHAPE  SHAPE
+ligo_inspiral    EXACT  SHAPE  SHAPE  APPROX
+casimir          EXACT  SHAPE  SHAPE  SHAPE
+ising_1d_Z       EXACT  SHAPE  APPROX NO_MATCH
+qho_n2           EXACT  SHAPE  SHAPE  NO_MATCH
+```
+
+16/20 com a lei identificada. 5 `CONSTANT_EXACT` com ruído zero.
+
+**Aberto:** Casimir e QHO têm chi² 4.5–166 (pipeline sobreajusta mesmo com
+a família certa). Curva de uma seed, sem intervalo de confiança. Nada
+disto é descoberta — 5 benchmarks com verdade conhecida (ADR-7).
+
+Repo: https://github.com/fabiomorali-del/omega-lab
+Docs: docs/11-heuristicas-e-licoes.md (H1–H19), docs/12-quebra-de-tetos.md

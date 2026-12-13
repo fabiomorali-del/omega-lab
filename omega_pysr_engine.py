@@ -24,7 +24,10 @@ import sympy as sp
 from omega_config import REL_TOL_BY_NOISE, RESULTS, SR, SRConfig
 from omega_data_loader import Dataset
 from omega_heuristics import (knee_select, map_pysr_symbols, noise_floor,
-                              fit_poly_times_exp, fit_power_law,
+                              fit_linear_basis, fit_poly_times_exp,
+                              fit_power_law, fit_split_linear,
+                              chi2_reduced, information_verdict,
+                              split_linear_to_sympy,
                               rationalize_constants, residual_probe,
                               shape_match, simplest_above_floor,
                               simplest_within_factor, try_rationalized)
@@ -89,6 +92,8 @@ class RunResult:
     verdict: str = "NO_MATCH"        # CONSTANT_EXACT | SHAPE_ONLY | CONSTANT_APPROX | NO_MATCH
     shape_ok: bool = False
     shape_dev: float = float("nan")
+    info_verdict: str = "UNKNOWN"    # SATURATED | UNDERFIT | OVERFIT | UNKNOWN
+    chi2_red: float = float("nan")
     best: Candidate | None = None
     pareto: list[Candidate] = field(default_factory=list)
     chosen: list[Candidate] = field(default_factory=list)   # top-3 para Lean
@@ -105,6 +110,8 @@ class RunResult:
             "verdict": self.verdict,
             "shape_ok": self.shape_ok,
             "shape_dev": self.shape_dev,
+            "info_verdict": self.info_verdict,
+            "chi2_red": self.chi2_red,
             "best": self.best.to_json() if self.best else None,
             "pareto": [c.to_json() for c in self.pareto],
             "chosen": [c.to_json() for c in self.chosen],
@@ -346,6 +353,24 @@ def run_benchmark(ds: Dataset, level: str = "screening",
     except Exception as exc:
         res.notes.append(f"sintese poly*exp falhou: {exc}")
 
+    # H17: base linear (cosh / inversa de potencia / polinomial, e raiz disso)
+    try:
+        lb_cand = synthesize_linear_basis_candidate(ds, idx_tr, idx_te)
+        if lb_cand is not None:
+            cands.append(lb_cand)
+            res.notes.append(f"base linear na fronteira: {lb_cand.equation[:60]}")
+    except Exception as exc:
+        res.notes.append(f"sintese base linear falhou: {exc}")
+
+    # H18: split-linear -- a generalizacao que cobre H4/H16/H17 numa tecnica
+    try:
+        sl_cand = synthesize_split_linear_candidate(ds, idx_tr, idx_te)
+        if sl_cand is not None:
+            cands.append(sl_cand)
+            res.notes.append(f"split-linear na fronteira: {sl_cand.equation[:60]}")
+    except Exception as exc:
+        res.notes.append(f"sintese split-linear falhou: {exc}")
+
     # ordenar por complexidade crescente: H8 precisa da varredura simples->complexo
     cands.sort(key=lambda c: (c.complexity, c.loss))
     res.pareto = cands
@@ -368,18 +393,71 @@ def run_benchmark(ds: Dataset, level: str = "screening",
             f"loss={finite[k_simple].loss:.2e}"
         )
 
-    # escolha própria (ADR-3): exige generalização, não só ajuste
-    viable = [c for c in cands
-              if np.isfinite(c.r2_extrapolation) and c.r2_extrapolation > 0.9
-              and "NONFINITE_DOMAIN" not in c.flags]
+    # escolha própria (ADR-3): exige generalização, não só ajuste.
+    #
+    # H19c: o corte `r2_extrapolation > 0.9` e um TETO FALSO quando ha ruido.
+    # Medido (Schwarzschild, 10%): a lei exata `sqrt(1.0081 - 2.0147/r)` tem
+    # r2_extrapolation = 0.0017 -- porque o conjunto de teste e o EXTREMO do
+    # dominio, onde sqrt(1-2/r) e quase tangente a zero e qualquer ruido
+    # relativo domina. O MODELO VERDADEIRO tem o mesmo r2 de extrapolacao.
+    # Ou seja: o filtro reprovava a lei por uma propriedade do dominio de
+    # extrapolacao, nao da equacao. E era o unico motivo de o Schwarzschild a
+    # 10% cair para NO_MATCH com a lei na fronteira.
+    # Com ruido declarado, quem decide extrapolacao e o chi2 do H19; sem ruido,
+    # o corte continua valendo (nao ha ruido para justificar falha).
+    if ds.noise > 0:
+        viable = [c for c in cands if "NONFINITE_DOMAIN" not in c.flags]
+    else:
+        viable = [c for c in cands
+                  if np.isfinite(c.r2_extrapolation) and c.r2_extrapolation > 0.9
+                  and "NONFINITE_DOMAIN" not in c.flags]
     if not viable:
         viable = [c for c in cands if np.isfinite(c.r2_extrapolation)]
         if viable:
             res.notes.append("nenhuma candidata generaliza; usando melhor disponível")
-    # preferencia: mais simples que ja e boa o suficiente (H8), depois o resto
-    pref = [c for c in viable if "SIMPLEST_OK" in c.flags]
-    if pref:
-        viable = pref + [c for c in viable if "SIMPLEST_OK" not in c.flags]
+    # H19b: quando ha ruido declarado, o chi2 e o criterio de ORDEM.
+    # Motivo medido (Schwarzschild 10%): o `split-linear` colocou na fronteira
+    # `sqrt(1.0081 - 2.0147/r)` -- a lei exata -- e a selecao escolheu
+    # `exp(-97/(61r))`, que tem chi2 2.61 (UNDERFIT). A forma certa estava
+    # presente e perdeu para uma pior. Ordenar por chi2 usa o ruido declarado
+    # em vez de heuristica de forma.
+    if ds.noise > 0 and viable:
+        scored: list[tuple[float, int, Candidate]] = []
+        syms_ = [sp.Symbol(n) for n in ds.feature_names]
+        for i, c in enumerate(viable):
+            try:
+                f_ = lambdify_safe(
+                    map_pysr_symbols(c.sympy_str, ds.feature_names), syms_)
+                with np.errstate(all="ignore"):
+                    yh = np.broadcast_to(np.asarray(
+                        f_(*[ds.X[:, k] for k in range(ds.X.shape[1])]),
+                        dtype=float), ds.y.shape)
+                c2 = chi2_reduced(ds.y, yh, ds.noise)
+            except Exception:
+                c2 = float("inf")
+            scored.append((c2 if np.isfinite(c2) else float("inf"),
+                           c.complexity, c))
+        # mais proximo de 1 primeiro; desempate por complexidade
+        scored.sort(key=lambda z: (abs(z[0] - 1.0)
+                                   if np.isfinite(z[0]) else float("inf"),
+                                   z[1]))
+        if scored and np.isfinite(scored[0][0]):
+            viable = [z[2] for z in scored]
+            res.notes.append(
+                "selecao por chi2: " + ", ".join(
+                    f"cx={z[1]} chi2={z[0]:.3f}" for z in scored[:4]))
+
+    # preferencia: mais simples que ja e boa o suficiente (H8), depois o resto.
+    # H19d: NAO aplicar este reordenamento quando o chi2 ja ordenou. Medido
+    # (Schwarzschild 10%): o chi2 colocou `cx=9 chi2=1.165` em primeiro e
+    # `cx=5 chi2=1.188` (a lei exata) em terceiro; o reordenamento por
+    # SIMPLEST_OK promoveu `exp(-97/(61r))` (chi2=2.61, UNDERFIT) para `best`.
+    # Duas ordenacoes competindo = a segunda ganha e a primeira vira decoracao.
+    ja_ordenado_por_chi2 = ds.noise > 0
+    if not ja_ordenado_por_chi2:
+        pref = [c for c in viable if "SIMPLEST_OK" in c.flags]
+        if pref:
+            viable = pref + [c for c in viable if "SIMPLEST_OK" not in c.flags]
 
     # diversidade: 3 melhores com complexidade distinta
     chosen: list[Candidate] = []
@@ -422,6 +500,8 @@ def run_benchmark(ds: Dataset, level: str = "screening",
         best_rel = res.best.rel_err_vs_truth
         shape_ok = False
         shape_dev = float("nan")
+        yc = None
+        yt = None
         try:
             syms = [sp.Symbol(n) for n in ds.feature_names]
             f_c = sp.lambdify(syms, map_pysr_symbols(res.best.sympy_str, ds.feature_names),
@@ -443,6 +523,19 @@ def run_benchmark(ds: Dataset, level: str = "screening",
         # ordem. Medido no QHO: rel_err=567 era rotulado CONSTANT_APPROX, o que
         # e falso -- a forma nao bate. Um fator 2 e o maximo que ainda se chama
         # "mesma lei".
+        # H19: veredito por ESGOTAMENTO DE INFORMACAO, independente de r2.
+        # Medido: a 10% de ruido o modelo verdadeiro do Schwarzschild tem
+        # r2=0.7996 -- nao ha teto a quebrar, r2 e so uma fracao de variancia.
+        # chi2_red contra o ruido declarado e o teste que nao satura: o ajuste
+        # bate 1.19 e o modelo verdadeiro tambem 1.17, razao 1.018.
+        try:
+            if ds.noise > 0 and yc is not None and yt is not None:
+                info_v, c2 = information_verdict(ds.y, yc, ds.noise)
+                res.info_verdict = info_v
+                res.chi2_red = c2
+        except Exception as exc:
+            res.notes.append(f"H19 indisponivel: {exc}")
+
         if np.isfinite(best_rel) and best_rel <= rel_tol:
             res.verdict = "CONSTANT_EXACT"
         elif shape_ok:
@@ -629,6 +722,122 @@ def synthesize_poly_exp_candidate(ds: Dataset, idx_tr: np.ndarray,
         score=float("nan"),
     )
     cand.flags.append("POLY_EXP_SYNTH")
+    return evaluate_candidate(cand, ds, idx_tr, idx_te)
+
+
+
+# --- H17: sintese a partir de base linear -------------------------------------
+
+
+def synthesize_linear_basis_candidate(ds: Dataset, idx_tr: np.ndarray,
+                                      idx_te: np.ndarray) -> Candidate | None:
+    """Constroi `sum c_j phi_j(x)` (ou a raiz disso) a partir de uma base.
+
+    Terceira aplicacao do mesmo principio: quando a familia e linear em parte
+    dos parametros, os coeficientes saem exatos e so a escolha da BASE fica
+    em aberto. Foi assim que H16 resolveu o QHO e H4 a lei de potencia.
+
+    Casos que isto recupera, medidos a 10% de ruido:
+      * Ising    -> `exp(b*x) + exp(-b*x)` com b=0.99  (= 2cosh, forma exata)
+      * Schwarzschild -> sqrt(1.0007 - 2.0001/r)      (o PySR devolvia
+        `exp(-97/(61r))`, mesma familia, expoente errado)
+    """
+    if ds.X.shape[1] != 1:
+        return None
+    fit = fit_linear_basis(ds.X[:, 0], ds.y, noise=ds.noise)
+    if fit is None:
+        return None
+
+    x_sym = sp.Symbol(ds.feature_names[0])
+    expr = sp.Integer(0)
+    for bname, c in zip(fit.basis_names, fit.coeffs):
+        if abs(c) < 1e-12:
+            continue
+        term = sp.Integer(1)
+        if bname.startswith("exp("):
+            # exp(b*x) ou exp(-b*x)
+            inner = bname[4:-1].replace("*x", "").replace("x", "1")
+            term = sp.exp(sp.Float(float(inner) if inner not in ("", "+1") else 1.0)
+                          * x_sym)
+        elif "1/x^" in bname and "sq" not in fit.name:
+            pass  # tratado abaixo
+        elif bname in ("1/x", "1/x^2", "1/x^3"):
+            pass
+        expr += sp.Float(c) * term
+    # rebuild deterministico por base (mais legivel e sem heuristica de parse)
+    if fit.name == "inv_poly":
+        expr = sp.Integer(0)
+        for k, c in enumerate(fit.coeffs):
+            if abs(c) < 1e-12:
+                continue
+            expr += sp.Float(c) / x_sym ** k
+    elif fit.name == "inv_poly_sq":
+        inner = sp.Integer(0)
+        for k, c in enumerate(fit.coeffs):
+            if abs(c) < 1e-12:
+                continue
+            inner += sp.Float(c) / x_sym ** k
+        expr = sp.sqrt(inner)
+    elif fit.name == "poly":
+        expr = sp.Integer(0)
+        for k, c in enumerate(fit.coeffs):
+            if abs(c) < 1e-12:
+                continue
+            expr += sp.Float(c) * x_sym ** k
+    elif fit.name == "cosh":
+        b = 1.0
+        try:
+            b = abs(float(fit.basis_names[0][4:-1].replace("*x", "")))
+        except Exception:
+            b = 1.0
+        expr = (sp.Float(fit.coeffs[0]) * sp.exp(sp.Float(b) * x_sym)
+                + sp.Float(fit.coeffs[1]) * sp.exp(-sp.Float(b) * x_sym))
+    else:
+        return None
+
+    cand = Candidate(
+        equation=str(expr),
+        sympy_str=str(expr),
+        latex=sp.latex(expr),
+        complexity=3 + len(fit.basis_names),
+        loss=float("nan"),
+        score=float("nan"),
+    )
+    cand.flags.append("LINEAR_BASIS_SYNTH")
+    return evaluate_candidate(cand, ds, idx_tr, idx_te)
+
+
+
+# --- H18: SPLIT-LINEAR (tecnica hibrida unificada) ----------------------------
+
+
+def synthesize_split_linear_candidate(ds: Dataset, idx_tr: np.ndarray,
+                                      idx_te: np.ndarray) -> Candidate | None:
+    """Candidata de `fit_split_linear`: separa parametros lineares de 1D.
+
+    Unifica H4, H16 e H17 sob uma unica ideia: toda lei recuperada nesta sessao
+    tem a forma `y = sum_j c_j phi_j(x; theta)` com poucos `theta` NAO-lineares.
+    Os `c_j` sao exatos; so `theta` precisa de busca. O PySR falha porque busca
+    os dois juntos e paga complexidade por coeficientes que teriam solucao
+    fechada -- e usa a liberdade extra para sobreajustar.
+    """
+    if ds.X.shape[1] != 1:
+        return None
+    fit = fit_split_linear(ds.X[:, 0], ds.y, noise=ds.noise)
+    if fit is None:
+        return None
+    expr = split_linear_to_sympy(fit, ds.feature_names[0])
+    if expr == sp.Integer(0):
+        return None
+    cand = Candidate(
+        equation=str(expr),
+        sympy_str=str(expr),
+        latex=sp.latex(expr),
+        complexity=2 + len(fit.basis_names) + len(fit.theta),
+        loss=float("nan"),
+        score=float("nan"),
+    )
+    cand.flags.append("SPLIT_LINEAR_SYNTH")
     return evaluate_candidate(cand, ds, idx_tr, idx_te)
 
 
