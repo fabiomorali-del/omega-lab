@@ -1,0 +1,833 @@
+{
+ "A03_units": [
+  {
+   "id": "2405.08656",
+   "title": "Interpretable data-driven turbulence modeling for separated flows using symbolic regression with unit constraints",
+   "abs": "Machine learning techniques have been applied to enhance turbulence modeling in recent years. However, the \"black box\" nature of most machine learning techniques poses significant interpretability challenges in improving turbulence models. This paper introduces a novel unit-constrained turbulence modeling framework using symbolic",
+   "date": "21 August, 2025",
+   "authors": [
+    "Boqian Zhang",
+    "Juanmian Lei"
+   ]
+  },
+  {
+   "id": "2403.10320",
+   "title": "A universal crack tip correction algorithm discovered by physical deep symbolic regression",
+   "abs": "Digital image correlation is a widely used technique in the field of experimental mechanics. In fracture mechanics, determining the precise location of the crack tip is crucial. In this paper, we introduce a universal crack tip detection algorithm based on displacement and strain fields obtained by digital image correlation. Iterative crack tip correction formulas are discovered by applying deep symbolic",
+   "date": "15 March, 2024",
+   "authors": [
+    "David Melching",
+    "Florian Paysan",
+    "Tobias Strohmann",
+    "Eric Breitbarth"
+   ]
+  },
+  {
+   "id": "2312.03612",
+   "title": "Physical Symbolic Optimization",
+   "abs": "We present a framework for constraining the automatic sequential generation of equations to obey the rules of dimensional analysis by construction. Combining this approach with reinforcement learning, we built $\u03a6$-SO, a Physical Symbolic",
+   "date": "6 December, 2023",
+   "authors": [
+    "Wassim Tenachi",
+    "Rodrigo Ibata",
+    "Foivos I. Diakogiannis"
+   ]
+  },
+  {
+   "id": "2303.03192",
+   "title": "Deep symbolic regression for physics guided by units constraints: toward the automated discovery of physical laws",
+   "abs": "Symbolic",
+   "date": "9 October, 2023",
+   "authors": [
+    "Wassim Tenachi",
+    "Rodrigo Ibata",
+    "Foivos I. Diakogiannis"
+   ]
+  },
+  {
+   "id": "2004.12762",
+   "title": "Fitness Landscape Analysis of Dimensionally-Aware Genetic Programming Featuring Feynman Equations",
+   "abs": "Genetic programming is an often-used technique for symbolic",
+   "date": "27 April, 2020",
+   "authors": [
+    "Marko Durasevic",
+    "Domagoj Jakobovic",
+    "Marcella Scoczynski Ribeiro Martins",
+    "Stjepan Picek"
+   ]
+  }
+ ],
+ "A04_physsr": [
+  {
+   "id": "2612.04541",
+   "title": "Conditional latent factorisation for equation discovery: Discovering interpretable stellar mass equations from representations of galaxy spectra",
+   "abs": "Representations from self-supervised learning are increasingly used as low-dimensional",
+   "date": "2 December, 2026",
+   "authors": [
+    "Brian Rogers",
+    "Deaglan J. Bartlett",
+    "Chris J. Lintott",
+    "Peter Melchior"
+   ]
+  },
+  {
+   "id": "2611.07582",
+   "title": "Bayesian Kolmogorov-Arnold networks for trustworthy Reynolds-stress closures",
+   "abs": "Data-driven turbulence closures can improve Reynolds-averaged Navier-Stokes (RANS) predictions, but their use is limited by two issues: learned constitutive relations are often difficult to inspect, and predictions typically lack reliable uncertainty estimates. We develop a Bayesian tensor-basis Kolmogorov-Arnold network (BKAN) for Reynolds-stress anisotropy that ad ... [OUTPUT TRUNCATED - 41,474 chars omitted out of 91,401 total] ... ht-semibold\">originally announced",
+   "date": "",
+   "authors": [
+    "Ali Eidi",
+    "Kherlen Jigjid",
+    "Tyler Buchanan",
+    "Richard P. Dwight"
+   ]
+  },
+  {
+   "id": "2411.15919",
+   "title": "Enhancing Symbolic Regression and Universal Physics-Informed Neural Networks with Dimensional Analysis",
+   "abs": "In engineering and applied mathematics, developing accurate mathematical models to predict and understand real-world phenomena is of utmost importance. Symbolic",
+   "date": "19 June, 2026",
+   "authors": [
+    "Lena Podina",
+    "Diba Darooneh",
+    "Joshveer Grewal",
+    "Mohammad Kohandel"
+   ]
+  },
+  {
+   "id": "2408.11065",
+   "title": "Statistical Patterns in the Equations of Physics and the Emergence of a Meta-Law of Nature",
+   "abs": "Physics",
+   "date": "7 May, 2026",
+   "authors": [
+    "Andrei Constantin",
+    "Deaglan Bartlett",
+    "Harry Desmond",
+    "Pedro G. Ferreira"
+   ]
+  },
+  {
+   "id": "2404.17971",
+   "title": "Discovery of physically interpretable wave equations",
+   "abs": "Using symbolic",
+   "date": "27 April, 2024",
+   "authors": [
+    "Shijun Cheng",
+    "Tariq Alkhalifah"
+   ]
+  },
+  {
+   "id": "2010.00619",
+   "title": "The CAMELS project: Cosmology and Astrophysics with MachinE Learning Simulations",
+   "abs": "We present the Cosmology and Astrophysics with MachinE Learning Simulations --CAMELS-- project. CAMELS is a suite of 4,233 cosmological simulations of $(25~h^{-1}{\\rm Mpc})^3$ volume each: 2,184 state-of-the-art (magneto-)hydrodynamic simulations run with the AREPO and GIZMO codes, employing the same baryonic subgrid physics",
+   "date": "15 August, 2021",
+   "authors": [
+    "Francisco Villaescusa-Navarro",
+    "Daniel Angl\u00e9s-Alc\u00e1zar",
+    "Shy Genel",
+    "David N. Spergel"
+   ]
+  },
+  {
+   "id": "2004.12762",
+   "title": "Fitness Landscape Analysis of Dimensionally-Aware Genetic Programming Featuring Feynman Equations",
+   "abs": "Genetic programming is an often-used technique for symbolic",
+   "date": "27 April, 2020",
+   "authors": [
+    "Marko Durasevic",
+    "Domagoj Jakobovic",
+    "Marcella Scoczynski Ribeiro Martins",
+    "Stjepan Picek"
+   ]
+  }
+ ],
+ "A08_kan": [
+  {
+   "id": "2603.23854",
+   "title": "Symbolic--KAN: Kolmogorov-Arnold Networks with Discrete Symbolic Structure for Interpretable Learning",
+   "abs": "Symbolic",
+   "date": "24 March, 2026",
+   "authors": [
+    "Salah A Faroughi",
+    "Farinaz Mostajeran",
+    "Amirhossein Arzani",
+    "Shirko Faroughi"
+   ]
+  },
+  {
+   "id": "2601.01495",
+   "title": "Discovering the Gell-Mann-Okubo Formula with Kolmogorov-Arnold Networks",
+   "abs": "Uncovering physical laws",
+   "date": "16 June, 2026",
+   "authors": [
+    "Jian-Yao He",
+    "Xun Chen",
+    "Xiao-Yan Zhu",
+    "Wen Luo"
+   ]
+  },
+  {
+   "id": "2508.18173",
+   "title": "Discovering Generalizable Governing Equations for Graph Dynamical Systems with Interpretable Neural Networks",
+   "abs": "The discovery",
+   "date": "17 July, 2026",
+   "authors": [
+    "Riccardo Cappi",
+    "Paolo Frazzetto",
+    "Nicol\u00f2 Navarin",
+    "Alessandro Sperduti"
+   ]
+  }
+ ],
+ "A09_bench": [
+  {
+   "id": "2505.03977",
+   "title": "Call for Action: towards the next generation of symbolic regression benchmark",
+   "abs": "Symbolic",
+   "date": "6 May, 2025",
+   "authors": [
+    "Guilherme S. Imai Aldeia",
+    "Hengzhe Zhang",
+    "Geoffrey Bomarito",
+    "Miles Cranmer"
+   ]
+  }
+ ],
+ "B01_autoformal": [
+  {
+   "id": "2609.19814",
+   "title": "Long-horizon autoformalization of a core theorem underlying MIP* = RE",
+   "abs": "Landmark mathematical formalizations have taken specialist teams years to complete. We present FormalFlow, a system that coordinates AI proving agents under human supervision to address statement drift and proof composition in long-horizon formalization. Drawing on software-engineering principles and practices, it uses a shared blueprint to guide nested planning, proving, and review loops. Using FormalFlow, we completed a machine-checked Lean",
+   "date": "21 October, 2026",
+   "authors": [
+    "Sirui Lu",
+    "Ruixuan Deng",
+    "Yanqiao Zhu",
+    "Zhengfeng Ji"
+   ]
+  }
+ ],
+ "B02_leanphys": [
+  {
+   "id": "2612.16509",
+   "title": "Observation-Rooted Digital Twins: A Formal Theory of Privacy and Decoupling",
+   "abs": "As Digital Twins (DTs) evolve from virtual replicas of physical",
+   "date": "10 December, 2026",
+   "authors": [
+    "Kudakwashe Dube"
+   ]
+  },
+  {
+   "id": "2612.16502",
+   "title": "DTBrain: A Seven-Faculty Cognitive Substrate, Multi-Faculty Derivation, and Self-Model Architecture for Sovereign Digital Twins",
+   "abs": "A foundational result in constructive quantum field theory is the construction of the free bosonic quantum field theory in four-dimensional Euclidean spacetime and the proof that it satisfies the Glimm-Jaffe axioms, a variant of the Osterwalder-Schrader axioms. We present a formalization",
+   "date": "16 March, 2026",
+   "authors": [
+    "Kudakwashe Dube",
+    "Michael R. Douglas",
+    "Sarah Hoback",
+    "Anna Mei"
+   ]
+  },
+  {
+   "id": "2601.12032",
+   "title": "Speaking to Silicon: Neural Communication with Bitcoin Mining ASICs",
+   "abs": "This definitive research memoria presents a comprehensive, mathematically verified paradigm for neural communication with Bitcoin mining Application-Specific Integrated Circuits (ASICs), integrating five complementary frameworks: thermodynamic reservoir computing, hierarchical number system theory, algorithmic analysis, network latency optimization, and machine-checked mathematical formalization",
+   "date": "17 January, 2026",
+   "authors": [
+    "Francisco Angulo de Lafuente",
+    "Vladimir Veselov",
+    "Richard Goodman"
+   ]
+  },
+  {
+   "id": "2511.06701",
+   "title": "Structural Enforcement of Statistical Rigor in AI-Driven Discovery: A Functional Architecture",
+   "abs": "AI-Scientist systems risk manufacturing spurious discoveries through uncontrolled multiple testing. We present a functional architecture that enforces statistical rigor at two levels: a Haskell embedded domain-specific language (the Research monad) that makes it impossible to test a hypothesis without updating the error budget, and a declarative scaffold that fixes the data flow and the statistical test, together with an OS-level sandbox that makes validation data physically",
+   "date": "25 September, 2026",
+   "authors": [
+    "Karen Sargsyan"
+   ]
+  },
+  {
+   "id": "2509.13142",
+   "title": "Formalizing dimensional analysis using the Lean theorem prover",
+   "abs": "Dimensional analysis is fundamental to the formulation and validation of physical",
+   "date": "16 September, 2025",
+   "authors": [
+    "Maxwell P. Bobbin",
+    "Colin Jones",
+    "John Velkey",
+    "Tyler R. Josephson"
+   ]
+  },
+  {
+   "id": "2411.07667",
+   "title": "Formalization of physics index notation in Lean 4",
+   "abs": "The physics",
+   "date": "12 November, 2024",
+   "authors": [
+    "Joseph Tooby-Smith"
+   ]
+  },
+  {
+   "id": "2112.05881",
+   "title": "Optimal local laws and CLT for the circular Riesz gas",
+   "abs": "We study the circular Riesz gas, a one-dimensional system of particles with long-range power-law repulsion. We establish near-optimal rigidity estimates for the gaps at all scales. We then prove a quantitative central limit theorem",
+   "date": "23 October, 2026",
+   "authors": [
+    "Jeanne Boursier"
+   ]
+  }
+ ],
+ "C02_dtc": [
+  {
+   "id": "2611.41290",
+   "title": "Energy-Compatible Finite Elements for Stochastic Nematic Liquid Crystals with Geometric Stratonovich Noise",
+   "abs": "We develop and analyse a structure-preserving finite element approximation of the stochastic nematic liquid crystal",
+   "date": "30 November, 2026",
+   "authors": [
+    "Akash Ashirbad Panda"
+   ]
+  },
+  {
+   "id": "2611.38635",
+   "title": "Mesh-uniform residual convergence of ADMM for slope-selection epitaxy and the phase-field crystal equation",
+   "abs": "... [OUTPUT TRUNCATED - 204,671 chars omitted out of 254,596 total] ... ss=\"has-text-black-bis has-text-weight-semibold\">Submitted",
+   "date": "2 February, 2024",
+   "authors": [
+    "Peng Jiang",
+    "Tiao Lu"
+   ]
+  },
+  {
+   "id": "2401.06246",
+   "title": "Solid-state continuous time crystal with a built-in clock",
+   "abs": "Time",
+   "date": "11 January, 2024",
+   "authors": [
+    "I. Carraro Haddad",
+    "D. L. Chafatinos",
+    "A. S. Kuznetsov",
+    "I. A. Papuccio-Fern\u00e1ndez"
+   ]
+  },
+  {
+   "id": "2310.10524",
+   "title": "A second-order SO(3)-preserving and energy-stable scheme for orthonormal frame gradient flow model of biaxial nematic liquid crystals",
+   "abs": "In this paper, we present a novel second-order generalised rotational discrete",
+   "date": "16 October, 2023",
+   "authors": [
+    "Hanbin Wang",
+    "Jie Xu",
+    "Zhiguo Yang"
+   ]
+  },
+  {
+   "id": "2310.10506",
+   "title": "An efficient numerical method for the anisotropic phase field dendritic crystal growth model",
+   "abs": "In this paper, we propose and analyze an efficient numerical method for the anisotropic phase field dendritic crystal",
+   "date": "16 October, 2023",
+   "authors": [
+    "Yayu Guo",
+    "Mejdi Azaiez",
+    "Chuanju Xu"
+   ]
+  },
+  {
+   "id": "2309.02657",
+   "title": "Energy stable and maximum bound principle preserving schemes for the Q-tensor flow of liquid crystals",
+   "abs": "In this paper, we propose two efficient fully-discrete",
+   "date": "15 July, 2024",
+   "authors": [
+    "Dianming Hou",
+    "Xiaoli Li",
+    "Zhonghua Qiao",
+    "Nan Zheng"
+   ]
+  },
+  {
+   "id": "2307.11229",
+   "title": "A Convergent Finite Element Scheme for the Q-Tensor Model of Liquid Crystals Subjected to an Electric Field",
+   "abs": "We study the Landau-de Gennes Q-tensor model of liquid crystals",
+   "date": "14 October, 2025",
+   "authors": [
+    "Max Hirsch",
+    "Franziska Weber"
+   ]
+  },
+  {
+   "id": "2306.03927",
+   "title": "Floquet time-crystals as sensors of AC fields",
+   "abs": "The long range spatial and temporal ordering displayed by discrete",
+   "date": "29 May, 2024",
+   "authors": [
+    "Fernando Iemini",
+    "Rosario Fazio",
+    "Anna Sanpera"
+   ]
+  }
+ ],
+ "C04_diss_tc": [
+  {
+   "id": "2612.15413",
+   "title": "Sympathetic Cooling at an Exceptional Point",
+   "abs": "Coherent coupling to a damped auxiliary mode provides a common route to cooling and resetting oscillators, but excessive dissipation",
+   "date": "9 December, 2026",
+   "authors": [
+    "Duanyang Wang",
+    "Lu Qi",
+    "Kenneth R. Brown"
+   ]
+  },
+  {
+   "id": "2612.12397",
+   "title": "Two-Dimensional Nonequilibrium Spin Dynamics at Strong Spin-Orbit Bi/Bi2O3 Interfaces",
+   "abs": "Under forward and backward magnetic-field scans, thermally oxidized bismuth (Bi/Bi2O3) hopper crystals",
+   "date": "25 October, 2023",
+   "authors": [
+    "Roberteau D. Harris",
+    "Meghan A. Seibel",
+    "Rakhim R. Rakhimov"
+   ]
+  },
+  {
+   "id": "2310.04847",
+   "title": "Realization of an inherent time crystal in a dissipative many-body system",
+   "abs": "Time",
+   "date": "7 October, 2023",
+   "authors": [
+    "Yu-Hui Chen",
+    "Xiangdong Zhang"
+   ]
+  },
+  {
+   "id": "2308.12080",
+   "title": "Nonequilibrium transition between dissipative time crystals",
+   "abs": "We show a dissipative",
+   "date": "12 August, 2024",
+   "authors": [
+    "Albert Cabot",
+    "Gianluca Giorgi",
+    "Roberta Zambrini"
+   ]
+  },
+  {
+   "id": "2307.13277",
+   "title": "Continuous sensing and parameter estimation with the boundary time-crystal",
+   "abs": "A boundary time",
+   "date": "12 August, 2024",
+   "authors": [
+    "Albert Cabot",
+    "Federico Carollo",
+    "Igor Lesanovsky"
+   ]
+  },
+  {
+   "id": "2305.20070",
+   "title": "Dissipative time crystal in a strongly interacting Rydberg gas",
+   "abs": "The notion of spontaneous symmetry breaking has been well established to characterize classical and quantum phase transitions of matter, such as in condensation, crystallization",
+   "date": "4 July, 2024",
+   "authors": [
+    "Xiaoling Wu",
+    "Zhuqing Wang",
+    "Fan Yang",
+    "Ruochen Gao"
+   ]
+  },
+  {
+   "id": "2304.01231",
+   "title": "On a Super-Complete Mathematical Model of Ambipolar Processes of Cumulation and Dissipation in Self-Focusing Structures in Plasma of Planetary Atmospheres in plasma with current",
+   "abs": "4D mathematical models of structurally related (conjugated, entangled, dual) phenomena of dissipation",
+   "date": "2 April, 2023",
+   "authors": [
+    "Philipp I. Vysikaylo"
+   ]
+  }
+ ],
+ "C05_tc_exp": [
+  {
+   "id": "2612.12360",
+   "title": "Evidence for Size-Induced Ferroelectricity in Antiferroelectric DyScO3",
+   "abs": "Dielectric capacitors with ultrafast charge/discharge speed and high-power density have been widely utilized in electronic circuits, energy systems, and industrial equipment. However, the bottleneck issue of low energy storage density (Ue) for current material systems greatly impedes their integration in smart devices. Here, we report on observation",
+   "date": "7 December, 2026",
+   "authors": [
+    "Zhiyao Liang",
+    "Yi Wang",
+    "Hongwei Dai",
+    "Xue Ma"
+   ]
+  },
+  {
+   "id": "2612.07867",
+   "title": "The structure factor: a bridge between theory and experiments to study crystal nucleation",
+   "abs": "",
+   "date": "26 February, 2026",
+   "authors": [
+    "Timoth\u00e9e Devergne",
+    "Vladimir Kostic",
+    "Massimiliano Pontil"
+   ]
+  },
+  {
+   "id": "2602.16701",
+   "title": "Understanding the kinetics of static recrystallization in Mg-Zn-Ca alloys using an integrated PRISMS simulation framework",
+   "abs": "Recrystallization is a phenomenon in which a plastically deformed polycrystalline microstructure with a high dislocation density transforms into another that has low dislocation density. This evolution is driven by the stored energy in dislocations, rather than grain growth driven by grain boundary energy alone. One difficulty in quantitative modeling of recrystallization is the uncertainty in material parameters, which can be addressed by integration of experimental",
+   "date": "18 February, 2026",
+   "authors": [
+    "David Montiel",
+    "Philip Staublin",
+    "Supriyo Chakraborty",
+    "Tracy Berman"
+   ]
+  },
+  {
+   "id": "2602.12998",
+   "title": "Variational study of the magnetization plateaus in the spin-1/2 kagome Heisenberg antiferromagnet: An approach from vision transformer neural quantum states",
+   "abs": "We analyze the magnetization curve of the spin-1/2 kagome Heisenberg model in a magnetic field. Using state-of-the-art variational wave functions based on neural networks, we confirm the presence of robust magnetization plateaus at $m=1/3$, $5/9$ and $7/9$ of the saturation value, stabilized by a spontaneous symmetry breaking of lattice translations with a $\\sqrt{3}\\times \\sqrt{3}$",
+   "date": "30 September, 2026",
+   "authors": [
+    "Andreas Raikos",
+    "Sylvain Capponi",
+    "Fabien Alet"
+   ]
+  },
+  {
+   "id": "2602.11602",
+   "title": "Strain-Driven Altermagnetic Spin Splitting Effect in RuO$_2$",
+   "abs": "The non-relativistic spin-momentum locking in altermagnets gives rise to a time",
+   "date": "10 June, 2026",
+   "authors": [
+    "Seungjun Lee",
+    "Seung Gyo Jeong",
+    "Jian-Ping Wang",
+    "Bharat Jalan"
+   ]
+  },
+  {
+   "id": "2602.10087",
+   "title": "Theory for enzymatic degradation of semi-crystalline polymer particles",
+   "abs": "In enzymatic recycling or biodegradation of semi-crystalline plastic waste, crystalline spherulites embedded into an amorphous matrix hinder and slow down depolymerisation. When the enzymatic depolymerisation temperature exceeds the glass transition temperature, these spherulites tend to grow. The depolymerisation process is thus controlled by a competition between erosion of the amorphous matrix from the particle surface and the growth of recalcitrant spherulites within the particle bulk and at its surface. We present a geometric model that captures this competition, together with an algorithm to solve the equations numerically. Our algorithm introduces a new extension of Voronoi/Delaunay tessellation in space. We extract the parameters for the model from experimental",
+   "date": "10 February, 2026",
+   "authors": [
+    "Michael Schindler",
+    "Hernan Garate",
+    "Ludwik Leibler"
+   ]
+  },
+  {
+   "id": "2602.05475",
+   "title": "Spatiotemporal Topological Phase Transition in non-Hermitian Photonic System",
+   "abs": "While energy band topology in spatial photonic crystals",
+   "date": "5 February, 2026",
+   "authors": [
+    "Zimeng Zeng",
+    "Zhuoyang Li",
+    "Jiayao Liu",
+    "Zelong He"
+   ]
+  }
+ ],
+ "D02_info_eng": [
+  {
+   "id": "2612.07161",
+   "title": "Finite-time thermodynamics of an autonomous Maxwell refrigerator with sequential thermal contacts",
+   "abs": "We investigate a finite-time autonomous Maxwell refrigerator in which a two-state demon interacts sequentially with hot and cold reservoirs at temperatures $T_h$ and $T_c$, respectively, while processing a stream of bits. We optimize the cycle-time allocation between thermal contacts in both refrigerator and information",
+   "date": "4 December, 2026",
+   "authors": [
+    "Kiran Vijayakumar",
+    "Toby Joseph",
+    "Jong-Min Park"
+   ]
+  },
+  {
+   "id": "2611.40866",
+   "title": "Stochastic Thermodynamics of Black Hole Phase Transition in Extended Phase Space",
+   "abs": "Macroscopic cyclic heat engines",
+   "date": "30 September, 2022",
+   "authors": [
+    "Conghua Liu",
+    "Jin Wang"
+   ]
+  },
+  {
+   "id": "2111.09241",
+   "title": "Quantum technologies need a Quantum Energy Initiative",
+   "abs": "Quantum technologies are currently the object of high expectations from governments and private companies, as they hold the promise to shape safer and faster ways to extract, exchange and treat information",
+   "date": "6 April, 2022",
+   "authors": [
+    "A. Auff\u00e8ves"
+   ]
+  },
+  {
+   "id": "2110.04550",
+   "title": "Works with quantum resource of coherence",
+   "abs": "We study the modification of the second law of thermodynamics",
+   "date": "9 October, 2021",
+   "authors": [
+    "Yu-Han Ma",
+    "C. L. Liu",
+    "C. P. Sun"
+   ]
+  },
+  {
+   "id": "2108.13525",
+   "title": "Identifying optimal cycles in quantum thermal machines with reinforcement-learning",
+   "abs": "The optimal control of open quantum systems is a challenging task but has a key role in improving existing quantum information",
+   "date": "17 January, 2022",
+   "authors": [
+    "Paolo Andrea Erdman",
+    "Frank No\u00e9"
+   ]
+  },
+  {
+   "id": "2103.06554",
+   "title": "Higher-order Efficiency Bound and Its Application to Nonlinear Nano-thermoelectrics",
+   "abs": "Power and efficiency",
+   "date": "11 March, 2021",
+   "authors": [
+    "Takuya Kamijima",
+    "Shun Otsubo",
+    "Yuto Ashida",
+    "Takahiro Sagawa"
+   ]
+  },
+  {
+   "id": "2103.00503",
+   "title": "Geometrical aspects of entropy production in stochastic thermodynamics based on Wasserstein distance",
+   "abs": "We study a relationship between optimal transport theory and stochastic thermodynamics",
+   "date": "28 October, 2021",
+   "authors": [
+    "Muka Nakazato",
+    "Sosuke Ito"
+   ]
+  }
+ ],
+ "D05_szilard": [
+  {
+   "id": "2607.16186",
+   "title": "Nonequilibrium thermodynamics of feedback-control: a phase-space perspective",
+   "abs": "Maxwell demons can convert knowledge into thermodynamic advantage by using measurement-acquired information",
+   "date": "17 July, 2026",
+   "authors": [
+    "Jos\u00e9 A. Almanza-Marrero"
+   ]
+  },
+  {
+   "id": "2603.06160",
+   "title": "Extracting work from hidden degrees of freedom",
+   "abs": "Thermodynamics establishes that information",
+   "date": "5 August, 2013",
+   "authors": [
+    "Lokesh Muruga",
+    "Felix Ginot",
+    "Sarah A. M. Loos",
+    "Clemens Bechinger"
+   ]
+  },
+  {
+   "id": "1208.3985",
+   "title": "Revisiting the quantum Szilard engine with fully quantum considerations",
+   "abs": "By considering level shifting during the insertion process we revisit the quantum Szilard",
+   "date": "29 August, 2012",
+   "authors": [
+    "Hai Li",
+    "Jian Zou",
+    "Jun-Gang Li",
+    "Bin Shao"
+   ]
+  },
+  {
+   "id": "1203.0469",
+   "title": "Measurement and Particle Statistics in the Szilard Engine",
+   "abs": "A Szilard",
+   "date": "2 March, 2012",
+   "authors": [
+    "Martin Plesch",
+    "Oscar Dahlsten",
+    "John Goold",
+    "Vlatko Vedral"
+   ]
+  },
+  {
+   "id": "1112.0462",
+   "title": "The thermodynamic cost of measurements",
+   "abs": "The measurement of thermal fluctuations provides information",
+   "date": "2 December, 2011",
+   "authors": [
+    "L\u00e9o Granger",
+    "Holger Kantz"
+   ]
+  },
+  {
+   "id": "1110.6808",
+   "title": "Designing optimal discrete-feedback thermodynamic engines",
+   "abs": "Feedback can be utilized to convert information",
+   "date": "31 October, 2011",
+   "authors": [
+    "Jordan M. Horowitz",
+    "Juan M. R. Parrondo"
+   ]
+  },
+  {
+   "id": "1006.1471",
+   "title": "Quantum Szilard Engine",
+   "abs": "The Szilard",
+   "date": "7 January, 2011",
+   "authors": [
+    "Sang Wook Kim",
+    "Takahiro Sagawa",
+    "Simone De Liberato",
+    "Masahito Ueda"
+   ]
+  }
+ ],
+ "E03_entropic": [
+  {
+   "id": "2609.28331",
+   "title": "Entropy applications in cosmology: spacetime thermodynamics, holographic dark energy, entropic gravity and beyond - a review",
+   "abs": "Entropy has emerged",
+   "date": "23 September, 2026",
+   "authors": [
+    "Emmanuel N. Saridakis",
+    "Giuseppe Gaetano Luciano",
+    "Andreas Lymperis",
+    "Eirini C. Telali"
+   ]
+  },
+  {
+   "id": "2511.04613",
+   "title": "Effective matter sectors from modified entropies",
+   "abs": "",
+   "date": "12 January, 2021",
+   "authors": [
+    "Ankit Anand",
+    "Sahil Devdutt",
+    "Kimet Jusufi",
+    "Emmanuel N. Saridakis"
+   ]
+  },
+  {
+   "id": "1904.05149",
+   "title": "Off-diagonal cosmological solutions in emergent gravity theories and Grigory Perelman entropy for geometric flows",
+   "abs": "We develop an approach to the theory of relativistic geometric flows and emergent",
+   "date": "23 December, 2020",
+   "authors": [
+    "Sergiu I. Vacaru",
+    "El\u015fen Veli Veliev",
+    "Lauren\u0163iu Bubuianu"
+   ]
+  },
+  {
+   "id": "1807.06451",
+   "title": "On the nature of quantum gravity",
+   "abs": "It was recently advanced the argument that Unruh effect emerges",
+   "date": "5 December, 2018",
+   "authors": [
+    "Vasileios I. Kiosses"
+   ]
+  },
+  {
+   "id": "1010.5837",
+   "title": "Gravity and Nonequilibrium Thermodynamics of Classical Matter",
+   "abs": "Renewed interest in deriving gravity",
+   "date": "27 October, 2010",
+   "authors": [
+    "B. L. Hu"
+   ]
+  },
+  {
+   "id": "1005.2996",
+   "title": "Entropic force, noncommutative gravity and ungravity",
+   "abs": "After recalling the basic concepts of gravity",
+   "date": "13 August, 2010",
+   "authors": [
+    "Piero Nicolini"
+   ]
+  },
+  {
+   "id": "1002.2668",
+   "title": "Is Gravity an Entropic Force?",
+   "abs": "The remarkable connections between gravity",
+   "date": "16 July, 2011",
+   "authors": [
+    "Shan Gao"
+   ]
+  }
+ ],
+ "E06_ER=EPR": [
+  {
+   "id": "2510.04005",
+   "title": "Wormhole-Induced correlation: A Link Between Two Universes",
+   "abs": "Motivated by the profound connection between quantum mechanics and spacetime geometry, particularly the conjectured correspondence between wormholes",
+   "date": "4 January, 2026",
+   "authors": [
+    "Zhilong Liu",
+    "Wentao Liu",
+    "Xiaofang Liu",
+    "Jieci Wang"
+   ]
+  },
+  {
+   "id": "2507.05363",
+   "title": "Evaporating universes",
+   "abs": "Recent work by Headrick, Sasieta and myself provides an extension of the HRT formula for asymptotically flat spacetimes. I use this formula to construct a holographic model of black hole evaporation in four-dimensional asymptotically flat spacetimes using Brill-Lindquist (BL) wormholes",
+   "date": "27 April, 2021",
+   "authors": [
+    "Divij Gupta"
+   ]
+  },
+  {
+   "id": "2005.00021",
+   "title": "Non-local Entanglement and Fast Scrambling in De-Sitter Holography",
+   "abs": "We study holographic entanglement",
+   "date": "26 August, 2020",
+   "authors": [
+    "Hao Geng"
+   ]
+  },
+  {
+   "id": "1911.03402",
+   "title": "Information Flow in Black Hole Evaporation",
+   "abs": "Recently, new holographic models of black hole evaporation have given fresh insights into the information",
+   "date": "22 July, 2020",
+   "authors": [
+    "Hong Zhe Chen",
+    "Zachary Fisher",
+    "Juan Hernandez",
+    "Robert C. Myers"
+   ]
+  },
+  {
+   "id": "1707.04354",
+   "title": "Teleportation Through the Wormhole",
+   "abs": "ER",
+   "date": "13 July, 2017",
+   "authors": [
+    "Leonard Susskind",
+    "Ying Zhao"
+   ]
+  },
+  {
+   "id": "1606.08444",
+   "title": "Space from Hilbert Space: Recovering Geometry from Bulk Entanglement",
+   "abs": "We examine how to construct a spatial manifold and its geometry from the entanglement",
+   "date": "15 December, 2016",
+   "authors": [
+    "ChunJun Cao",
+    "Sean M. Carroll",
+    "Spyridon Michalakis"
+   ]
+  },
+  {
+   "id": "1308.0289",
+   "title": "Are entangled particles connected by wormholes? Support for the ER=EPR conjecture from entropy inequalities",
+   "abs": "If spacetime is built out of quantum bits, does the shape of space depend on how the bits are entangled",
+   "date": "1 August, 2013",
+   "authors": [
+    "Hrant Gharibyan",
+    "Robert F. Penna"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,182 @@
+{
+ "pysr": [
+  {
+   "t": "pysr · PyPI",
+   "u": "https://pypi.org/project/pysr/"
+  },
+  {
+   "t": "PySR: High-Performance Symbolic Regression in Python and Julia",
+   "u": "https://pypi.org/project/pysr/2.0.0b3/"
+  },
+  {
+   "t": "pysr 2.7.2",
+   "u": "https://pypi.org/project/pysr/2.7.2/"
+  },
+  {
+   "t": "pysr",
+   "u": "https://pypi.org/project/pysr/2.6.0/"
+  }
+ ],
+ "srbench": [
+  {
+   "t": "SRBench: A Living Benchmark for Symbolic Regression",
+   "u": "https://cavalab.org/srbench/"
+  },
+  {
+   "t": "Call for Action: towards the next generation of symbolic ...",
+   "u": "https://dl.acm.org/doi/10.1145/3712255.3734309"
+  },
+  {
+   "t": "Call for Action: Towards the Next Generation of Symbolic Regression Benchmark",
+   "u": "https://ar5iv.labs.arxiv.org/html/2505.03977"
+  },
+  {
+   "t": "Transformation-Interaction-Rational Representation for ...",
+   "u": "https://dl.acm.org/doi/full/10.1145/3597312"
+  }
+ ],
+ "pysindy": [
+  {
+   "t": "pysindy",
+   "u": "https://pypi.org/project/pysindy/"
+  },
+  {
+   "t": "PySINDy",
+   "u": "https://pysindy.readthedocs.io/en/latest/index.html"
+  },
+  {
+   "t": "PySINDy — pysindy 2.1.0 documentation",
+   "u": "https://pysindy.readthedocs.io/en/stable/"
+  },
+  {
+   "t": "PySINDy: A Python package for the sparse identification of nonlinear dynamical systems from data",
+   "u": "https://hal.science/hal-02648569/document"
+  }
+ ],
+ "operon": [
+  {
+   "t": "Contemporary Symbolic Regression Methods and their ... - PMC",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11074949/"
+  },
+  {
+   "t": "A Comparison of Recent Algorithms for Symbolic ...",
+   "u": "https://arxiv.org/html/2406.03585v1"
+  },
+  {
+   "t": "Recent Advances in Symbolic Regression | ACM Computing Surveys",
+   "u": "https://dl.acm.org/doi/10.1145/3735634"
+  },
+  {
+   "t": "Operon: Features, Pricing and Alternatives (2026)",
+   "u": "https://faun.dev/toolbox/operon/?page=21"
+  }
+ ],
+ "phypysr": [
+  {
+   "t": "LLM-SRBench: A New Benchmark for Scientific Equation Discovery ...",
+   "u": "https://arxiv.org/html/2504.10415v2"
+  },
+  {
+   "t": "Discovering physical laws with parallel symbolic enumeration",
+   "u": "https://www.nature.com/articles/s43588-025-00904-8"
+  },
+  {
+   "t": "[PDF] StruSR: Structure-Aware Symbolic Regression with Physics ... - arXiv",
+   "u": "https://arxiv.org/pdf/2510.06635"
+  },
+  {
+   "t": "LLM-SRBench: a new benchmark for scientific equation ...",
+   "u": "https://dl.acm.org/doi/10.5555/3780338.3782536"
+  }
+ ],
+ "aifeynman": [
+  {
+   "t": "AI Feynman 2.0: Pareto-optimal symbolic regression exploiting graph modularity",
+   "u": "https://proceedings.neurips.cc/paper/2020/file/33a854e247155d590883b93bca53848a-Paper.pdf"
+  },
+  {
+   "t": "AI Feynman 2.0: Pareto-optimal symbolic regression",
+   "u": "https://papers.nips.cc/paper/2020/file/33a854e247155d590883b93bca53848a-Paper.pdf"
+  },
+  {
+   "t": "AI Feynman 2.0: Pareto-optimal symbolic regression ...",
+   "u": "https://arxiv.org/html/2006.10782v2"
+  },
+  {
+   "t": "AI Feynman — Edgepedia",
+   "u": "https://www.edgepedia.org/ai-feynman"
+  }
+ ],
+ "eqgpt": [
+  {
+   "t": "LLM-SR: Scientific Equation Discovery via Programming with Large Language Models",
+   "u": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/28df8e730c054c5331855fd4d5403ba9-Abstract-Conference.html"
+  },
+  {
+   "t": "DrSR: LLM based Scientific Equation Discovery with Dual Reasoning from Data and Experience",
+   "u": "https://arxiv.org/pdf/2506.04282"
+  },
+  {
+   "t": "LLM-SR: SCIENTIFIC EQUATION DISCOVERY VIA PROGRAMMING WITH LARGE...",
+   "u": "https://proceedings.iclr.cc/paper_files/paper/2025/file/28df8e730c054c5331855fd4d5403ba9-Paper-Conference.pdf"
+  },
+  {
+   "t": "LLM-SR: Scientific Equation Discovery via Programming with Large Language Models",
+   "u": "https://www.iclr.cc/virtual/2025/oral/31782"
+  }
+ ],
+ "leaninteract": [
+  {
+   "t": "LeanInteract: A Python Interface for Lean 4",
+   "u": "https://github.com/augustepoiroux/LeanInteract"
+  },
+  {
+   "t": "lean-interact · PyPI",
+   "u": "https://pypi.org/project/lean-interact/"
+  },
+  {
+   "t": "LeanInteract¶",
+   "u": "https://augustepoiroux.github.io/LeanInteract/dev/"
+  },
+  {
+   "t": "lean-interact 0.3.0",
+   "u": "https://pypi.org/project/lean-interact/0.3.0/"
+  }
+ ],
+ "leandojo": [
+  {
+   "t": "LeanDojo: Theorem Proving with Retrieval-Augmented Language Models",
+   "u": "https://arxiv.org/html/2306.15626v1"
+  },
+  {
+   "t": "LeanDojo: theorem proving with retrieval-augmented language ...",
+   "u": "https://dl.acm.org/doi/abs/10.5555/3666122.3667066"
+  },
+  {
+   "t": "LeanDojo: Theorem Proving with Retrieval-Augmented ...",
+   "u": "https://inspirehep.net/literature/2951268"
+  },
+  {
+   "t": "LeanDojo-v2: A Comprehensive Library for AI-Assisted Theorem Proving in Lean",
+   "u": "https://leandojo.org/leandojo"
+  }
+ ],
+ "deepseekprover": [
+  {
+   "t": "[PDF] DeepSeek-Prover-V2: Advancing Formal Mathematical Reasoning ...",
+   "u": "https://arxiv.org/pdf/2504.21801?"
+  },
+  {
+   "t": "GitHub - deepseek-ai/DeepSeek-Prover-V2 · GitHub",
+   "u": "https://github.com/deepseek-ai/DeepSeek-Prover-V2"
+  },
+  {
+   "t": "DeepSeek-Prover-V2",
+   "u": "https://academy.dair.ai/papers/deepseek-prover-v2"
+  },
+  {
+   "t": "DeepSeek-Prover-V2 overview",
+   "u": "https://damek.github.io/random/deepseek-prover-v2-overview/"
+  }
+ ]
+}

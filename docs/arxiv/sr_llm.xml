@@ -1,0 +1,530 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/9kC7QsXTrJneWTxZATq0FuSuozE</id>
+  <title>arXiv Query: search_query=all:"symbolic regression" AND all:"large language model"&amp;id_list=&amp;start=0&amp;max_results=30</title>
+  <updated>2026-12-13T01:28:30Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22symbolic+regression%22+AND+all:%22large+language+model%22&amp;start=0&amp;max_results=30&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>30</opensearch:itemsPerPage>
+  <opensearch:totalResults>66</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2612.12021v1</id>
+    <title>Interpretable AI for Physics-Constrained Reduced Density Matrix Functional Discovery</title>
+    <updated>2026-12-07T20:11:35Z</updated>
+    <link href="https://arxiv.org/abs/2612.12021v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.12021v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Quantum simulations of molecules and materials are becoming increasingly important in chemistry, physics, and materials science. Cost-effective methods that accurately capture electronic correlation effects are essential for describing systems with industrial and technological applications, such as catalysts and functional materials. Recently, reduced density matrix functional theory (RDMFT) has emerged as a promising approach for treating correlated systems, especially within the natural orbital functional (NOF) approximation. However, despite recent developments, accurately capturing all the electronic correlation effects remains an open challenge. To address this, we leverage parametrizations of the two-body reduced density matrix (2-RDM) based on NO occupation numbers, and develop two interpretable AI approaches, namely, large language model guided program search with CORDEL and ii) a symbolic regression protocol, named SyNOF. Both approaches aim to learn expressions for selected channels of the spin-summed two-particle cumulant and allow physical constraints during the search. By applying this framework to simple benchmarks, we find expressions for the 2-RDM coinciding with previously developed NOF. We discuss the current state of both approaches and their limitations, as well as future developments in both areas.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-07T20:11:35Z</published>
+    <arxiv:comment>20 pages, 12 figures</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Alexandre de Camargo</name>
+    </author>
+    <author>
+      <name>Isaac L. Huidobro-Meezs</name>
+    </author>
+    <author>
+      <name>Eloy Ramos-Cordoba</name>
+    </author>
+    <author>
+      <name>Mauricio Rodríguez-Mayorga</name>
+    </author>
+    <author>
+      <name>Rodrigo A. Vargas-Hernández</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.19946v1</id>
+    <title>CoSyDelay: Cognitive Symbolic Regression for Traffic Delay Estimation</title>
+    <updated>2026-11-15T11:38:45Z</updated>
+    <link href="https://arxiv.org/abs/2611.19946v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.19946v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Trustworthy estimation of traffic delays at signalized intersections is critical for modern transportation systems, as it supports proactive traffic control for congestion mitigation. Existing analytical methods often rely on idealized assumptions that limit their accuracy under complex traffic conditions, whereas data-driven methods may achieve strong estimation performance but usually lack transparent structures, which reduces confidence in their practical application. To address these limitations, we propose CoSyDelay, a cognitive symbolic regression (SR) framework for automatically deriving explicit and physically consistent empirical delay estimation expressions (DEEs). Specifically, CoSyDelay decomposes intersection-level delay estimation into turning-movement-level subproblems, thereby reducing the complexity of the symbolic search. During DEE learning, CoSyDelay constructs domain-informed symbolic inputs from traffic variables. Large language models (LLMs) are employed as symbolic search operators to iteratively generate and refine candidate expression structures, whose movement-specific coefficients are subsequently calibrated using approach-level delay labels. A composite fitness function evaluates the learned DEEs jointly in terms of estimation accuracy and compliance with specified traffic-delay principles. Experimental results on multiple signalized intersections demonstrate that the resulting expressions achieve competitive estimation performance while maintaining physical consistency, thereby supporting trustworthy delay estimation. Source code and datasets are available at https://github.com/ForrestXie9/CoSyDelay.</summary>
+    <category term="cs.ET" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-15T11:38:45Z</published>
+    <arxiv:primary_category term="cs.ET"/>
+    <author>
+      <name>Lindong Xie</name>
+    </author>
+    <author>
+      <name>Xiexin Zou</name>
+    </author>
+    <author>
+      <name>Yang Zhang</name>
+    </author>
+    <author>
+      <name>Beiyu Song</name>
+    </author>
+    <author>
+      <name>Zeren Xing</name>
+    </author>
+    <author>
+      <name>Edward Chung</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.02634v1</id>
+    <title>Evolving Explanations: Complexity-Adaptive Refinement of Faithful Explanations for Symbolic Regression</title>
+    <updated>2026-11-02T06:59:09Z</updated>
+    <link href="https://arxiv.org/abs/2611.02634v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.02634v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Natural-language explanations generated by large language models (LLMs) for machine learning models often seem fluent but are not necessarily faithful to the underlying model. We formalize this mismatch as a faithfulness gap and propose a complexity-adaptive refinement framework for symbolic regression that iteratively generates and validates explanations until numerical agreement with the target expression is achieved. The approach follows a two-stage pipeline: an explainer LLM produces textual descriptions at increasing levels of detail, while an independent validator LLM extracts a symbolic expression that is compared against the original model. This process is framed as a discrete search over explanation space, where complexity is minimized subject to a faithfulness constraint. We evaluate the method on real-world and synthetic datasets, with a total of 250 runs across varying model complexities. The explanation refinement loop achieves an overall pass rate of 84.0%, with most explanations converging at low complexity levels and only a small fraction requiring detailed descriptions. Our results demonstrate that faithful explanations can be obtained with minimal necessary complexity by explicitly closing the explanation loop through symbolic validation.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-02T06:59:09Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Elisabeth Mayrhuber</name>
+    </author>
+    <author>
+      <name>Ting Hu</name>
+    </author>
+    <author>
+      <name>Stephan Winkler</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.42024v1</id>
+    <title>Know When the Equation Is Wrong: Structural Uncertainty for LLM-Guided Symbolic Regression under Extrapolation</title>
+    <updated>2026-10-30T16:54:16Z</updated>
+    <link href="https://arxiv.org/abs/2610.42024v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.42024v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language models (LLMs) can help discover mathematical equations from data, but most LLM-guided symbolic regression methods focus on a single best equation without quantifying uncertainty over alternative functional forms. This is challenging because distinct equations can fit the observed data similarly while producing substantially different extrapolations. Our experiments on the LLM-SRBench dataset show that standard conformal intervals achieve nominal in-distribution coverage but frequently fail under extrapolation. To tackle this challenge, we introduce LLM-SR-UQ, a framework that retains competing equation structures and uses their disagreement to characterize uncertainty about the underlying functional form. We extend the standard fixed-width conformal approach to quantify structural intervals, which measure disagreement among candidate equations and identify where prediction intervals should widen. Extensive experiments show our framework substantially improves coverage attainment by incorporating structural disagreement while preserving in-distribution coverage. Our approach also shows good generalizability when it is applied to other symbolic-regression methods.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-30T16:54:16Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Mostafa Cham</name>
+    </author>
+    <author>
+      <name>Bayu Adhi Tama</name>
+    </author>
+    <author>
+      <name>Jianwu Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.16966v3</id>
+    <title>Learning to Design SR Solvers: Harness Optimization for Symbolic Regression</title>
+    <updated>2026-12-03T12:15:29Z</updated>
+    <link href="https://arxiv.org/abs/2610.16966v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.16966v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Symbolic regression (SR) seeks explicit equations that explain observed data, and recent methods increasingly employ large language models (LLMs) and agents for equation discovery. However, these systems typically rely on manually designed workflows and prompts. We argue that the SR agent harness should itself be an optimization target: its design shapes search priors and how numerical feedback guides subsequent equation refinement. We therefore propose HarnessSR, a framework for jointly optimizing prompts and workflows to construct reusable SR agents. During both harness optimization and agent execution, HarnessSR supports either PySR or an LLM-based equation generator through tool-specific interfaces, allowing the framework to optimize search guidance for different equation-discovery mechanisms. HarnessSR first optimizes role prompts through equation-discovery feedback in basic workflows, then jointly searches prompt assignments and workflows with brief adaptation to align the two. Finally, it refines role instructions through reflection on residual patterns, candidate equation structures, and search outcomes, improving how these signals guide subsequent equation search. On LSR-Synth in LLM-SRBench, HarnessSR achieves a mean ID $\mathrm{Acc}_{0.01}$ of 61.33% across three backbones, a 45.0% relative improvement over the next-best baseline.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-12T15:33:21Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Qian Li</name>
+    </author>
+    <author>
+      <name>Yuxiao Hu</name>
+    </author>
+    <author>
+      <name>Qihao Duan</name>
+    </author>
+    <author>
+      <name>Jinyue Yan</name>
+    </author>
+    <author>
+      <name>Yuntian Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.16891v1</id>
+    <title>AI-Assisted Tumor-Growth Law Discovery from Sparse Data: Refitting and LLM-Based Ranking</title>
+    <updated>2026-10-12T14:47:40Z</updated>
+    <link href="https://arxiv.org/abs/2610.16891v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.16891v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Inferring tumor-growth laws from sparse, noisy observations requires more than accurate curve fitting. We study an AI-assisted workflow involving symbolic regression, mathematical admissibility checks, coefficient refitting, and large language model (LLM) ranking. Synthetic Gompertz data allow trajectory fit, forecasting, and recovery of the governing growth law to be assessed separately. A dense noiseless control recovers the generating family, but sparse noisy sampling frequently leads to alternative forms. Among retained candidates in the tested configurations, physics-informed neural network refitting often increases growth-law error, whereas classical nonlinear least squares usually reduces it. A separate exploratory analysis of archived LLM rankings shows no consistent improvement over selection by training error and identifies errors in mathematical reasoning. Plausible saturation, accurate trajectory fits, and convincing explanations can therefore coexist with incorrect growth laws. Mathematical validity and law recovery require evaluation alongside predictive performance.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-12T14:47:40Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Yitian Lu</name>
+    </author>
+    <author>
+      <name>Weinan Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.11387v1</id>
+    <title>RISR: Residual-Informed Scientific Equation Discovery with Large Language Models</title>
+    <updated>2026-10-08T07:17:41Z</updated>
+    <link href="https://arxiv.org/abs/2610.11387v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.11387v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Symbolic regression combines structural search with numerical fitting, but aggregate fit scores do not describe how the remaining error varies across inputs. We introduce RISR, a residual-informed method that uses these error patterns to guide formula discovery and learn which corrections are worth fitting. A residual encoder compresses aligned inputs, targets, current predictions, and residuals into continuous tokens that condition a language model to propose formulas. For subsequent refinement, a dual-view relational encoder uses additive and regularized multiplicative residuals to predict the post-fit utility of candidate corrections. We evaluate RISR on scientific tasks from the LLM-SRBench. RISR achieves 63.57% and 38.50% ID accuracy at the 1% and 0.1% pointwise relative-error tolerances, respectively. The corresponding OOD accuracies are 56.07% and 38.24%. RISR outperforms the reported baselines using the same backbone. The results show that our residual-informed approach can improve numerical equation recovery.</summary>
+    <category term="cs.SC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-08T07:17:41Z</published>
+    <arxiv:primary_category term="cs.SC"/>
+    <author>
+      <name>Haobo Li</name>
+    </author>
+    <author>
+      <name>Wenshuo Zhang</name>
+    </author>
+    <author>
+      <name>Wenxiao Zhao</name>
+    </author>
+    <author>
+      <name>Eunseo Jung</name>
+    </author>
+    <author>
+      <name>Rui Sheng</name>
+    </author>
+    <author>
+      <name>Yushi Sun</name>
+    </author>
+    <author>
+      <name>Peiqin Zhuang</name>
+    </author>
+    <author>
+      <name>Hao Chen</name>
+    </author>
+    <author>
+      <name>Fenghua Ling</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.36187v1</id>
+    <title>EvoMO-SR: Multiobjective LLM-based Evolution of Symbolic Expressions with substructure guidance</title>
+    <updated>2026-09-28T19:53:19Z</updated>
+    <link href="https://arxiv.org/abs/2609.36187v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.36187v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Symbolic Regression (SR) is a data-driven method for scientific discovery which searches for interpretable analytical relationships within data. Recently, Large Language Models (LLMs) have also had a significant impact on scientific discovery, enabling the automation of various stages of the process. For these reasons, the possibility of harnessing the embedded scientific knowledge and programming capabilities of LLMs to solve SR tasks has emerged, showing promising performance compared with traditional methods. We propose EvoMO-SR, a novel LLM-driven SR framework in which the LLM generates equation skeletons, with their coefficients fitted separately by an external optimizer. The framework includes a multi-objective survival selection which controls bloating by balancing accuracy and complexity, and a substructure guidance mechanism which mutates expressions with candidate reusable building blocks. EvoMO-SR achieves the best accuracy in seven of the eight in-domain and out-of-domain settings for LSR-Synth, using a small LLM model, i.e., Llama-3.1-8B-Instruct. We also evaluated structural recovery through two symbolic accuracy metrics based on canonicalized subtree overlap and term matching, showing that our method has a greater probability of recovering highly accurate symbolic structures.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-28T19:53:19Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Cristina Rossetti</name>
+    </author>
+    <author>
+      <name>Anna V. Kononova</name>
+    </author>
+    <author>
+      <name>Thomas Bäck</name>
+    </author>
+    <author>
+      <name>Fei Liu</name>
+    </author>
+    <author>
+      <name>Niki Van Stein</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.35501v2</id>
+    <title>SRHarness: A Harness for Agentic Symbolic Regression</title>
+    <updated>2026-10-24T13:20:10Z</updated>
+    <link href="https://arxiv.org/abs/2609.35501v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.35501v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent agentic symbolic regression approaches increasingly rely on large language models to analyze data, select scientific operations, and refine hypotheses over long search trajectories. In such systems, performance depends not only on the underlying model and search strategy, but also on the runtime infrastructure that supports scientific search. We introduce SRHarness, a domain-specific harness for agentic symbolic regression built around three mechanisms: composable scientific actions that provide a common interface over raw, transformed, and candidate-derived quantities; persistent scientific state that retains evaluated hypotheses and exposes compact model-facing views; and trajectory lifecycle management that coordinates continuation, branching, restart, and termination. On LLM-SRBench, SRHarness consistently improves both numerical generalization and symbolic recovery under matched LLM backbones. With DeepSeek-v4-flash-0731, it achieves 93.69% symbolic accuracy on LSR-Transform, compared with 62.16% for SR-Scientist, and retains 72.97% accuracy on an anonymized variant that removes scientific descriptions and variable semantics, versus 39.64% for SR-Sc
+
+... [OUTPUT TRUNCATED - 24,807 chars omitted out of 74,734 total] ...
+
+<summary>Parent selection significantly affects exploration, exploitation, and complexity control in genetic programming (GP) for symbolic regression. It is unclear whether large language models (LLMs) can synthesize effective operators in a zero-shot setting without iterative meta-evolution. Here, zero-shot means that the model receives only the task description, with no reference operators or iterative feedback. In this work, we benchmark zero-shot synthesis of parent-selection operators across eight LLMs within a standard GP framework for symbolic regression. Each model receives the same natural-language prompt to generate a parent-selection operator, which is then evaluated in a standard GP framework with only the parent-selection operator replaced, while all other components and the evolutionary-search budget are held constant. For each LLM, ten independent zero-shot operators are evaluated on twelve OpenML regression benchmarks and compared against automatic lexicase and tournament selection baselines. Claude Sonnet~4.6 and Gemini~3.1 Pro stand out for consistently strong performance on both training and held-out test $R^2$. The strongest operator in our benchmark---a Kimi~K2.5 zero-shot synthesis---surpasses the automatic lexicase and tournament baselines in search effectiveness. These results suggest that zero-shot LLM synthesis is a viable approach to generating competitive GP selection operators. Analysis shows that many generated operators use semantics to guide selection, suggesting that LLMs can produce non-trivial search heuristics from the task description alone. We also examine the relationship between public LLM leaderboard rankings and GP performance. Widely used benchmarks, such as Humanity's Last Exam and SWE-bench Verified, strongly correlate with training $R^2$, while their relationship to held-out test $R^2$ is weaker and less clear.</summary>
+    <category term="cs.NE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-26T07:12:12Z</published>
+    <arxiv:comment>Accepted at PPSN 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.NE"/>
+    <author>
+      <name>Hengzhe Zhang</name>
+    </author>
+    <author>
+      <name>Qi Chen</name>
+    </author>
+    <author>
+      <name>Bing Xue</name>
+    </author>
+    <author>
+      <name>Wolfgang Banzhaf</name>
+    </author>
+    <author>
+      <name>Mengjie Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.13608v1</id>
+    <title>Automatic Ordinary Differential Equations Discovery For Biological Systems Using Large Language Model Powered Agentic System</title>
+    <updated>2026-07-15T08:56:56Z</updated>
+    <link href="https://arxiv.org/abs/2607.13608v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.13608v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Automatic scientific discovery has long been a goal of computational scholars - a machine that can discover nature's secrets on its own, moving computational systems beyond data-fitting tools toward the generation and refinement of mechanistic models of the universe. Recent advances in symbolic regression (SR) and large-language-model (LLM)-based agents suggest that such systems can recover equations from data, incorporate domain priors, and automate parts of the research workflow. However, most existing approaches either focus on narrow equation-discovery benchmarks or broad end-to-end automation pipelines, while biological systems remain comparatively underexplored. Here, we introduce the MEDA system, an LLM- and SR-powered agentic framework for discovering ordinary-differential-equation (ODE) models of biological and biologically inspired dynamical systems. MEDA retrieves background knowledge, defines admissible variables, generates mechanistic constraints, proposes candidate ODEs, and fits and evaluates them. We evaluate it across canonical model retrieval, reasoning-based extrapolation to unseen variants, and open-ended discovery, with and without experimental data. Across these settings, MEDA recovered the correct state variables, achieved strong structural recovery in retrieval and extrapolation tasks, and produced biologically plausible discovery-oriented models. Ablation and robustness analyses show that knowledge-guided formalization and mechanistic constraints are load-bearing components, whereas numerical fitting alone can preserve trajectory-compatible but biologically incorrect equations.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-15T08:56:56Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>David Krongauz</name>
+    </author>
+    <author>
+      <name>Arad Zulti</name>
+    </author>
+    <author>
+      <name>Eran Segal</name>
+    </author>
+    <author>
+      <name>Teddy Lazebnik</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.10546v1</id>
+    <title>LLM-PDESR: Robust PDE Discovery via Subdomain Weighted Residuals and LLM-Guided Symbolic Hypothesis Generation</title>
+    <updated>2026-07-12T03:16:49Z</updated>
+    <link href="https://arxiv.org/abs/2607.10546v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.10546v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Discovering governing partial differential equations (PDEs) from noisy observational data is a fundamental challenge in scientific machine learning. Traditional symbolic regression (SR) methods often struggle to identify accurate equations within vast combinatorial search spaces, largely due to their inability to incorporate essential domain-specific prior knowledge. Furthermore, reliance on pointwise evaluations and discrete finite differences inherently amplifies high-frequency noise, creating deceptive fitness landscapes that derail the optimization process. To resolve these bottlenecks, we propose LLM-PDESR, a framework that integrates the structural hypothesis generation of Large Language Models (LLMs) with a mathematically rigorous evaluation environment. By employing C^4-continuous quintic splines for robust differentiation and subdomain weighted residuals as natural low-pass filters, our approach effectively mitigates the fitness landscape distortion that plagues existing methods. A Pareto-driven feedback loop then enables the LLM to iteratively refine candidate equations, balancing predictive accuracy with structural parsimony. We evaluate LLM-PDESR on 23 canonical PDEs and five structurally novel equations (including a multivariate system) specifically designed to preclude dataset memorization and test true discovery capabilities. Demonstrating real-world applicability, the framework successfully extracts a consistent structural skeleton for an interpretable 1D dynamical surrogate (1D-CACE) directly from noisy ERA5 reanalysis data. Extensive experiments and out-of-distribution testing confirm that LLM-PDESR significantly outperforms state-of-the-art methodologies in structural recovery, noise resilience, and the avoidance of spurious complexity and equation bloat.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-12T03:16:49Z</published>
+    <arxiv:comment>28 pages, 12 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Jinyang Du</name>
+    </author>
+    <author>
+      <name>Hao Ma</name>
+    </author>
+    <author>
+      <name>Xiaohu Shi</name>
+    </author>
+    <author>
+      <name>Bo Yang</name>
+    </author>
+    <author>
+      <name>Yanchun Liang</name>
+    </author>
+    <author>
+      <name>Heow Pueh Lee</name>
+    </author>
+    <author>
+      <name>Chunguo Wu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.10127v1</id>
+    <title>GAE: Graph-Augmented Evolution for Scientific Discovery via Reinforcement Optimization</title>
+    <updated>2026-07-11T05:32:54Z</updated>
+    <link href="https://arxiv.org/abs/2607.10127v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.10127v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Evolutionary program search guided by Large Language Models (LLMs) has emerged as a powerful paradigm for automated scientific discovery. However, current approaches are fundamentally constrained by three bottlenecks: structurally blind parent selection, sparse whole-program evaluation rewards, and static mutation operators that fail to adapt during search. We present GAE (Graph-Augmented Evolution), a framework that resolves these limitations through a tightly coupled, three-pillar architecture. First, a relational graph neural network (GNN) parses programs into typed computation graphs, producing structure-aware embeddings. Second, an RL-optimized meta-controller leverages these embeddings to replace blind evolutionary sampling with a directed policy, dynamically selecting optimal parents and mutation directions based on reward history. Third, an online GRPO fine-tuning loop continuously updates the LLM mutation operator at test-time using group-normalized evaluation rewards, directly aligning the model's generation distribution with high-fitness structural edits. We evaluate GAE on a challenging scientific discovery task: symbolic regression for complex nonlinear oscillator systems. By transforming stochastic search into a directed, self-improving trajectory, GAE efficiently discovers closed-form physical equations, consistently matching or outperforming static LLM-driven baselines and achieving state-of-the-art out-of-distribution performance.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-11T05:32:54Z</published>
+    <arxiv:comment>ICML 2026, AI for Science Workshop</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Xuanzhou Chen</name>
+    </author>
+    <author>
+      <name>Taoli Cheng</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.09930v1</id>
+    <title>Compile Once, Differentiate Everywhere: A Differentiable Meta-Circular Interpreter</title>
+    <updated>2026-06-07T15:13:41Z</updated>
+    <link href="https://arxiv.org/abs/2606.09930v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.09930v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The boundary between program execution and gradient-based optimization has long limited the use of code itself as a learnable scientific model. We present a compiler that translates a self-hosting subset of Scheme into differentiable computation graphs for autograd backends. Because the subset can compile its own evaluator, this yields differentiable meta-circular interpretation (DMCI): a compiled Scheme interpreter executes programs supplied as data, while reverse-mode autodiff propagates gradients to continuous constants embedded in those programs. The interpreter is compiled once, so new programs inherit differentiability without recompilation or custom gradient machinery, while retaining closures, recursion, and data structures. We prove that gradients through the compiled interpreter are correct almost everywhere and show that they match direct compilation to numerical precision across 171 recursive and higher-order program-seed pairs. We then use DMCI for program-and-parameter co-search, where a large language model proposes Scheme programs and exact gradients calibrate their continuous parameters through a single frozen interpreter. This enables OpenEvolve-style program search in which an outer loop proposes discrete program structures and DMCI supplies exact gradient-based calibration of each candidate's continuous parameters. On battery capacity-fade data, the search recovers a knee-like degradation structure and improves held-out extrapolation over hand-crafted baselines on the harder early-extrapolation split, matching them on the later split. On a high-dimensional El Nino inverse problem, DMCI optimizes an interpreted Kalman-filter likelihood where gradient-free search fails. These results extend symbolic regression and neurosymbolic search from closed-form expressions to executable, stateful programs, making model-generated code directly optimizable against data.</summary>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-07T15:13:41Z</published>
+    <arxiv:primary_category term="cs.PL"/>
+    <author>
+      <name>Lucas Sheneman</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.29184v1</id>
+    <title>Influence-Guided Symbolic Regression: Scientific Discovery via LLM-Driven Equation Search with Granular Feedback</title>
+    <updated>2026-05-27T23:48:01Z</updated>
+    <link href="https://arxiv.org/abs/2605.29184v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.29184v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large Language Models (LLMs) offer a promising avenue for scientific discovery, yet their application to symbolic regression is often constrained by inefficient search strategies and coarse feedback signals. Current methods typically guide LLMs using scalar metrics (e.g., global Mean Squared Error), which fail to identify which components of a proposed equation are driving performance or causing error. We introduce \textit{Influence-Guided Symbolic Regression} (IGSR), a method that frames equation discovery as an iterative two-step process combining diverse term generation with rigorous selection: an LLM generates candidate basis functions $ψ_j(\mathbf{x})$ for a linear model, which are then evaluated using granular influence scores $Δ_j$. These scores quantify each term's marginal contribution to generalization accuracy, enabling an influence-guided pruning process that systematically refines the model structure. Integrating this mechanism into a Monte Carlo Tree Search (MCTS) enables navigating the combinatorial search space while balancing exploration of novel functional forms with exploitation of high-influence components. We demonstrate IGSR's effectiveness on a diverse suite of benchmarks, including LLM-SRBench, pharmacological PKPD models, an epidemiological simulation, and real-world genomic data. Notably, we validate the framework's capacity for genuine discovery in a case study using a high-dimensional biological dataset, in which IGSR identified a novel relationship between DNA methylation and RNA Polymerase II pausing; a hypothesis that was subsequently supported via wet-lab experimentation.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-27T23:48:01Z</published>
+    <arxiv:comment>ICML 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Evgeny S. Saveliev</name>
+    </author>
+    <author>
+      <name>Samuel Holt</name>
+    </author>
+    <author>
+      <name>Nabeel Seedat</name>
+    </author>
+    <author>
+      <name>David L. Bentley</name>
+    </author>
+    <author>
+      <name>Jim Weatherall</name>
+    </author>
+    <author>
+      <name>Mihaela van der Schaar</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.18269v2</id>
+    <title>Wisdom of LLM Crowds: Aggregation and Contamination in Language Model Ensembles</title>
+    <updated>2026-07-22T22:30:26Z</updated>
+    <link href="https://arxiv.org/abs/2607.18269v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.18269v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The wisdom of crowds -- the finding that aggregating judgments across individuals often outperforms the best individual -- has been extensively studied with human forecasters. Whether the same phenomenon emerges when the ``crowd'' consists of large language models (LLMs) is an open question with both theoretical and practical implications. We elicited probability estimates from 15 LLMs on 254 binary prediction market questions and evaluated classical and learned aggregation methods. Learned aggregators -- a multilayer perceptron and a logistic regression -- outperformed all individual models and classical methods. The logistic regression was found to match the neural network, suggesting that the benefit of learned aggregation derives from learning a linear combination of diverse model outputs rather than from nonlinear interactions. Symbolic regression applied to the neural network's learned mapping recovered a pure model-disagreement signal as the lowest-complexity useful formula on the Pareto frontier, further supporting this interpretation. Training cutoff contamination proved a pervasive confound: the apparent capability gap between frontier cloud models and smaller local models collapsed from 35.8% to 8.9% on a clean subset of questions resolving after all models' training cutoffs, and individual model rankings showed only moderate stability. Even when the prediction market is evaluated at each model's training cutoff, LLMs remained substantially less accurate, indicating a genuine gap in collective information aggregation. These findings suggest that LLM crowds can exhibit wisdom-of-crowds effects, but that contamination-free evaluation is essential for reliable assessment.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-26T16:07:01Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Igor Douven</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.11280v2</id>
+    <title>Discovery of Interpretable Surrogates via Agentic AI: Application to Gravitational Waves</title>
+    <updated>2026-09-20T23:37:29Z</updated>
+    <link href="https://arxiv.org/abs/2605.11280v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.11280v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Fast surrogate models for expensive simulations are now essential across the sciences, yet they typically operate as black boxes. We present \texttt{GWAgent}, a large language model (LLM)-based workflow that constructs interpretable analytic surrogates directly from simulation data. Surrogate modeling is well suited to agentic workflows because candidate models can be quantitatively validated against ground-truth simulations at each iteration. As a demonstration, we build a surrogate for gravitational waveforms from eccentric binary black hole mergers. We show that providing the agent with a physics-informed domain ansatz substantially improves output model accuracy. The resulting analytic surrogate attains a median Advanced LIGO mismatch of $6.9\times10^{-4}$ together with an $\sim 8.4\times$ speedup in waveform evaluation, surpassing both symbolic regression and conventional machine learning baselines. Beyond producing an accurate model, the workflow identifies compact physical structure from the learned representation. As an astrophysical application, we use \texttt{GWAgent} to analyze the eccentricity of GW200129 and infer $e_{20\mathrm{Hz}}=0.099^{+0.063}_{-0.044}$. These results show that validation-constrained agentic workflows can produce accurate, fast, and interpretable surrogates for scientific simulations and inference.</summary>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.HE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-11T22:09:34Z</published>
+    <arxiv:comment>25 pages, 9 figures, codes available at https://github.com/tousifislam/GWAgent</arxiv:comment>
+    <arxiv:primary_category term="gr-qc"/>
+    <author>
+      <name>Tousif Islam</name>
+    </author>
+    <author>
+      <name>Digvijay Wadekar</name>
+    </author>
+    <author>
+      <name>Tejaswi Venumadhav</name>
+    </author>
+    <author>
+      <name>Matias Zaldarriaga</name>
+    </author>
+    <author>
+      <name>Ajit Kumar Mehta</name>
+    </author>
+    <author>
+      <name>Javier Roulet</name>
+    </author>
+    <author>
+      <name>Barak Zackay</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.10556v2</id>
+    <title>EnergyLens: Interpretable Closed-Form Energy Models for Multimodal LLM Inference Serving</title>
+    <updated>2026-05-13T14:15:33Z</updated>
+    <link href="https://arxiv.org/abs/2605.10556v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.10556v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>As large language models span dense, mixture-of-experts, and state-space architectures and are deployed on heterogeneous accelerators under increasingly diverse multimodal workloads, optimising inference energy has become as critical as optimizing latency and throughput. Existing approaches either treat latency as an energy proxy or rely on data-hungry black-box surrogates. Both fail under varying parallelism strategies: latency and energy optima diverge in over 20% of configurations we tested, and black-box surrogates require hundreds of profiling samples to generalize across model families and hardware. We present EnergyLens, which uses symbolic regression as a structure-discovery tool over profiling data to derive a single twelve-parameter closed-form energy model expressed in terms of system properties such as degree of parallelism, batch size, and sequence length. Unlike black-box surrogates, EnergyLens decouples tensor and pipeline parallelism contributions and separates prefill from decode energy, making its predictions physically interpretable and actionable. Fitted from as few as 50 profiling measurements, EnergyLens achieves 88.2% Top-1 configuration selection accuracy across many evaluation scenarios compared to 60.9% for the closest prior analytical baseline, matches the predictive accuracy of ensemble ML methods with 10x fewer profiling samples, and extrapolates reliably to unseen batch sizes and hardware platforms without structural modification, making it a practical, interpretable tool for energy-optimal LLM deployment.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-11T13:31:50Z</published>
+    <arxiv:comment>10 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Vittorio Palladino</name>
+    </author>
+    <author>
+      <name>Gianluca Palermo</name>
+    </author>
+    <author>
+      <name>Michael E. Papka</name>
+    </author>
+    <author>
+      <name>Zhiling Lan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.06839v1</id>
+    <title>LLM-Guided Open Hypothesis Learning from Autonomous Scanning Probe Microscopy Experiments</title>
+    <updated>2026-05-07T18:44:46Z</updated>
+    <link href="https://arxiv.org/abs/2605.06839v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.06839v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Autonomous experimentation has transformed microscopy and materials discovery by enabling closed-loop optimization including imaging and spectroscopy tuning, strucutre property relationship discovery, and exploration of combinatorial libraries. However, most current workflows remain limited to selecting measurements within fixed objective or hypothesis spaces, rather than generating new physical models from experimental data. Here, we introduce an open hypothesis-learning framework that combines symbolic regression with large-language-model-based physical evaluation and implement it for autonomous scanning probe microscopy. Symbolic regression generates candidate analytical relationships directly from sparse measurements, while the language-model evaluator ranks these candidates according to physical plausibility, scaling behavior, and consistency with known mechanisms. We demonstrate the approach on autonomous piezoresponse force microscopy measurements of ferroelectric domain switching in a PZT thin film. Starting from five seed measurements, the workflow evolves from physically incomplete candidate expressions toward interpretable voltage-time growth laws consistent with kinetic domain-wall motion. This work extends autonomous microscopy from closed-loop optimization toward open hypothesis discovery, where candidate physical laws emerge from the experiment itself rather than being specified in advance. More broadly, the framework establishes a route for integrating symbolic regression, physical reasoning, and adaptive experimentation into hierarchical autonomous scientific workflows.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-07T18:44:46Z</published>
+    <arxiv:comment>21 pages, 6 figures, 1 table</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <author>
+      <name>Boris Slautin</name>
+    </author>
+    <author>
+      <name>Utkarsh Pratiush</name>
+    </author>
+    <author>
+      <name>Yu Liu</name>
+    </author>
+    <author>
+      <name>Kamyar Barakati</name>
+    </author>
+    <author>
+      <name>Sergei Kalinin</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.03101v1</id>
+    <title>Programmatic Context Augmentation for LLM-based Symbolic Regression</title>
+    <updated>2026-05-04T19:34:03Z</updated>
+    <link href="https://arxiv.org/abs/2605.03101v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.03101v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Symbolic regression (SR), the task of discovering mathematical expressions that best describe a given dataset, remains a fundamental challenge in scientific discovery. Traditional approaches, primarily based on genetic algorithms and related evolutionary methods, have proven useful but suffer from scalability and expressivity limitations. Recently, large language model (LLM)-based evolutionary search methods have been introduced into SR and show promise. However, existing LLM-based approaches typically rely on scalar evaluation metrics, such as mean squared error, as the sole source of feedback during the search process, thereby overlooking the rich information embedded in the dataset. To address this limitation, we propose a novel LLM-based evolutionary search framework that incorporates programmatic context augmentation. By enabling code-based interactions with the dataset, our method can actively perform data analysis and extract informative signals, beyond aggregated evaluation scores. We evaluate our framework on advanced benchmarks, such as LLM-SRBench, and demonstrate superior efficiency and accuracy compared to strong baselines.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-04T19:34:03Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Hao Liu</name>
+    </author>
+    <author>
+      <name>Xiao-Wen Yang</name>
+    </author>
+    <author>
+      <name>Atharva Sehgal</name>
+    </author>
+    <author>
+      <name>Yixin Wang</name>
+    </author>
+    <author>
+      <name>Lan-Zhe Guo</name>
+    </author>
+    <author>
+      <name>Yu-Feng Li</name>
+    </author>
+    <author>
+      <name>Yisong Yue</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.12806v1</id>
+    <title>Interpretable Relational Inference with LLM-Guided Symbolic Dynamics Modeling</title>
+    <updated>2026-04-14T14:36:07Z</updated>
+    <link href="https://arxiv.org/abs/2604.12806v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.12806v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Inferring latent interaction structures from observed dynamics is a fundamental inverse problem in many-body interacting systems. Most neural approaches rely on black-box surrogates over trainable graphs, achieving accuracy at the expense of mechanistic interpretability. Symbolic regression offers explicit dynamical equations and stronger inductive biases, but typically assumes known topology and a fixed function library. We propose \textbf{COSINE} (\textbf{C}o-\textbf{O}ptimization of \textbf{S}ymbolic \textbf{I}nteractions and \textbf{N}etwork \textbf{E}dges), a differentiable framework that jointly discovers interaction graphs and sparse symbolic dynamics. To overcome the limitations of fixed symbolic libraries, COSINE further incorporates an outer-loop large language model that adaptively prunes and expands the hypothesis space using feedback from the inner optimization loop. Experiments on synthetic systems and large-scale real-world epidemic data demonstrate robust structural recovery and compact, mechanism-aligned dynamical expressions. Code: https://anonymous.4open.science/r/COSINE-6D43.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-14T14:36:07Z</published>
+    <arxiv:comment>Submitted to conference</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Xiaoxiao Liang</name>
+    </author>
+    <author>
+      <name>Juyuan Zhang</name>
+    </author>
+    <author>
+      <name>Liming Pan</name>
+    </author>
+    <author>
+      <name>Linyuan Lü</name>
+    </author>
+  </entry>
+</feed>

@@ -1,0 +1,472 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/yQ8JF26qHcSij9EVEnmhqOeFnxc</id>
+  <title>arXiv Query: search_query=all:Landauer AND all:erasure&amp;id_list=&amp;start=0&amp;max_results=30</title>
+  <updated>2026-12-13T01:28:36Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:Landauer+AND+all:erasure&amp;start=0&amp;max_results=30&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>30</opensearch:itemsPerPage>
+  <opensearch:totalResults>202</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2611.38575v1</id>
+    <title>Reinforcement Learning Control of Information Erasure in Quantum Error Correction</title>
+    <updated>2026-11-28T06:34:56Z</updated>
+    <link href="https://arxiv.org/abs/2611.38575v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.38575v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Every round of quantum error correction (QEC) erases information. Standard protocols erase every round, and by Landauer's principle every erasure dissipates heat. In this paper we ask how much of that erasure protection actually needs. The decisions made in each round, whether to check or skip, keep or erase the syndrome, and correct now or in software, are cast as the control of entropy flow, with a cost equal to the logical error plus a price on the heat released. For a three-qubit repetition code under a noise model fitted to IBM superconducting processors, an exact Bayes-optimal solver and a reinforcement-learning agent trained with proximal policy optimization (PPO) arrive at the same answer. The optimal controller checks once, just before readout, and when heat is priced it undoes the record rather than erasing it. This single late check lowers the logical error by 36-44% relative to every fixed schedule we tested, from 4 to 10 rounds, where exact search becomes infeasible. Gradient-based learners stall at a local optimum at "never check", which a curriculum in the heat price overcomes. In pre-registered, drift-controlled experiments on two IBM processors, frequent checking is confirmed to cost logical error (up to $12σ$), checks do not damage the data, and one syndrome ancilla raises a false alarm about 3.5% of the time during checks. In an exploratory comparison, the late check beats passive majority vote on healthy qubits ($0.0013\pm0.0003$, $4.0σ$), but not in two pre-registered runs in which a data qubit had degraded. At the scale of current devices, much of the heat paid for active error correction therefore appears to buy no additional protection.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-28T06:34:56Z</published>
+    <arxiv:comment>16 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Ramon Jose C. Bagunu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.18879v1</id>
+    <title>Landauer erasure and horizon information in an expanding universe</title>
+    <updated>2026-11-13T19:34:22Z</updated>
+    <link href="https://arxiv.org/abs/2611.18879v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.18879v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate the thermodynamic cost of information erasure in Friedmann--Robertson--Walker cosmology by combining Landauer's principle with the thermodynamics of the apparent horizon. Adopting the apparent-horizon temperature as an effective cosmological temperature, we find that for standard non-phantom expansion, the minimum heat required to erase one bit decreases while the entropy-equivalent information content of the horizon increases. We further compare the Landauer heat with the Misner--Sharp energy and show that, despite their simple thermodynamic relation, they have distinct physical meanings. These results provide a simple connection between information erasure, horizon thermodynamics, and gravitational energy in an expanding universe.</summary>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-13T19:34:22Z</published>
+    <arxiv:comment>12 pages, 3 figures, to appear in EPL</arxiv:comment>
+    <arxiv:primary_category term="gr-qc"/>
+    <author>
+      <name>Babak Vakili</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.08564v1</id>
+    <title>Thermodynamics of Speed and Efficiency with Quantum Feedback</title>
+    <updated>2026-11-05T16:33:51Z</updated>
+    <link href="https://arxiv.org/abs/2611.08564v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.08564v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Rapid thermodynamic operations generally entail irreversible dissipation, giving rise to trade-offs between operating speed and thermodynamic cost. Yet, how quantum feedback fundamentally reshapes these trade-offs remains elusive. Here, we derive a finite-time current--dissipation relation for continuously monitored open quantum dynamics with jump feedback. From this fundamental relation, we establish a quantum speed limit and a power-efficiency trade-off for stationary information engines, identifying how feedback affects state transformations and the performance of engines through both informational entropy and direct dynamical contributions. Our results provide a quantitative foundation for fast, low-dissipation quantum thermodynamics in the presence of feedback control, exemplified by attaining the generalized Landauer bound in finite-time information erasure and approaching unit information efficiency at finite power in the large-system limit of a collective engine.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-05T16:33:51Z</published>
+    <arxiv:comment>9+24 pages, 3+2 figures</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Yue Liu</name>
+    </author>
+    <author>
+      <name>Ryotaro Honma</name>
+    </author>
+    <author>
+      <name>Ruicheng Bao</name>
+    </author>
+    <author>
+      <name>Tan Van Vu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.41599v1</id>
+    <title>Underdamped Stochastic Optimal Transport with Landauer boundary conditions: machine learning and analytical solution</title>
+    <updated>2026-10-30T11:34:18Z</updated>
+    <link href="https://arxiv.org/abs/2610.41599v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.41599v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Finding optimal transport protocols for underdamped stochastic processes is a difficult yet important problem in control theory. In this paper we develop a direct method, based on machine learning, to find the optimal solution of the problem in the presence of non-linear boundary conditions, including those modelling the Landauer bit-erasure problem. The dynamics is steered from a single-peak to a double-peak distribution in position space, by only acting on a controllable external potential. The problem is highly non-linear, and analytical solutions are not available in general. We benchmark our numerical results with a perturbative expansion, which is expected to hold in a suitable overdamped limit.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.OC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-30T11:34:18Z</published>
+    <arxiv:comment>Main: 12 pages, 6 figures. Supplemental material: 11 pages</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <author>
+      <name>Julia Sanders</name>
+    </author>
+    <author>
+      <name>Dario Lucente</name>
+    </author>
+    <author>
+      <name>Marco Baldovin</name>
+    </author>
+    <author>
+      <name>Paolo Muratore-Ginanneschi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.37753v1</id>
+    <title>Approaching Landauer's limit in a single superconducting vortex memory bit</title>
+    <updated>2026-10-27T18:00:00Z</updated>
+    <link href="https://arxiv.org/abs/2610.37753v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.37753v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This work investigates the energy required to manipulate a memory bit using a superconducting vortex confined in a nanoscale double-well pinning potential. In the experiments, various double-well systems subjected to sinusoidal forces is explored, and the effects of both driving force and frequency is analyzed. Results reveal characteristic stochastic resonance behavior for weak drives and adiabatic manipulation at strong, low-frequency drives. Although our experimental method requires a steady sinusoidal drive incompatible with Landauer's erasure protocol, our numerical analysis demonstrates that the work required for such bit manipulation (erasure) is within an order of magnitude of Landauer's limit ($k_B T \ln 2$) at 4.2 K. These findings open possibilities for creating highly efficient memory elements that could be integrated with cryogenic quantum circuits or function as topological quantum computing qubits; thereby contributing to memory devices with lower energy consumption and mitigating the escalating global energy demand in the computing industry.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.supr-con" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-27T18:00:00Z</published>
+    <arxiv:comment>Main text: 13 pages, 6 figures. Supplementary information: 15 pages, 10 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <arxiv:journal_ref>Fridman, N., et al. (2026). Approaching Landauer's limit in a single superconducting vortex memory bit. Nature Communications</arxiv:journal_ref>
+    <author>
+      <name>Nofar Fridman</name>
+    </author>
+    <author>
+      <name>Itai Keren</name>
+    </author>
+    <author>
+      <name>Avia Noah</name>
+    </author>
+    <author>
+      <name>Yishay Zur</name>
+    </author>
+    <author>
+      <name>Martin E. Huber</name>
+    </author>
+    <author>
+      <name>Nadav Katz</name>
+    </author>
+    <author>
+      <name>Roland Willa</name>
+    </author>
+    <author>
+      <name>Hadar Steinberg</name>
+    </author>
+    <author>
+      <name>Yonathan Anahory</name>
+    </author>
+    <arxiv:doi>10.1038/s41467-026-77988-x</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1038/s41467-026-77988-x" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.11473v1</id>
+    <title>Work as a function of protocol duration for the efficient erasure of an underdamped memory: isothermal to adiabatic transition</title>
+    <updated>2026-09-10T12:40:08Z</updated>
+    <link href="https://arxiv.org/abs/2609.11473v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.11473v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We use evolutionary reinforcement learning to determine efficient time-dependent erasure protocols for an underdamped cantilever moving in a double-well potential, an experimental realization of a 1-bit memory. We investigate how the mean work $\langle W \rangle $ needed to erase a bit scales as a function of the protocol duration $τ$. We find two regimes, depending on how $τ$ compares to the relaxation time of the system $t_r$. For $τ\gg t_r$, the quasistatic isothermal regime, we recover Landauer's bound plus an overhead that scales as $1/τ$, similar to the overdamped case. By contrast, for $τ&lt;t_r$ erasure becomes adiabatic and $\langle W \rangle$ grows more slowly than in the isothermal case. This growth is bounded from below as $1/τ$, which we derive using a gedanken optimal protocol. Finally, comparison with overdamped erasure shows that learned protocols can outperform protocols that are optimal subject to equilibrium boundary conditions.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-10T12:40:08Z</published>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <author>
+      <name>Nicolas Barros</name>
+    </author>
+    <author>
+      <name>Stephen Whitelam</name>
+    </author>
+    <author>
+      <name>Sergio Ciliberto</name>
+    </author>
+    <author>
+      <name>Ludovic Bellon</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.20487v1</id>
+    <title>Energetics in daemonic work extraction protocols via non-ideal QND-energy measurement</title>
+    <updated>2026-08-20T18:18:44Z</updated>
+    <link href="https://arxiv.org/abs/2608.20487v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.20487v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We address the problem of extracting work from a quantum system assisted by a quantum non-demolition (QND) energy measurement. When a perfect QND measurement can be performed and an auxiliary zero-temperature bath is available, the full energy of the quantum state can in principle be extracted even without any prior information on the input state. Owing to the presence of a zero-temperature bath, this is achieved at no energetic cost for the measurement process itself. On the contrary, here we consider what happens when the same protocol is implemented in non-ideal scenarios, specifically when the auxiliary bath has a finite temperature. In this case, not only is it impossible to extract the entire energy from the system, but the measurement strategy also acquires a non-zero energetic cost, accounting for both the interaction between system and measurement apparatus, and the corresponding Landauer erasure cost. We quantitatively assess the performance of these work-extraction protocols, both in absolute terms and through the so-called daemonic net gain, which explicitly includes the energetic cost of the measurement. We rigorously prove that, when access to a thermal bath is allowed in the extraction protocol, the daemonic net gain is always non-positive for any temperature of the auxiliary bath. Conversely, when only unitary operations are considered, the daemonic net gain can attain positive values. We further discuss these different figures of merit by analyzing a paradigmatic example for a single qubit system.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-20T18:18:44Z</published>
+    <arxiv:comment>13 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Daniele Morrone</name>
+    </author>
+    <author>
+      <name>Francesco Albarelli</name>
+    </author>
+    <author>
+      <name>Vittorio Giovannetti</name>
+    </author>
+    <author>
+      <name>Mauro Paternostro</name>
+    </author>
+    <author>
+      <name>Marco G. Genoni</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.16254v1</id>
+    <title>Quantum Mpemba Speedups in the Thermodynamics of Landauer Erasure</title>
+    <updated>2026-08-17T08:25:56Z</updated>
+    <link href="https://arxiv.org/abs/2608.16254v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.16254v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate how nonequilibrium quantum initial states can reduce the finite-time thermodynamic cost of Landauer erasure. Considering a general finite-dimensional quantum memory coupled to a thermal reservoir via a Davies generator, we show that the dissipated heat at a fixed operational erasure fidelity is largely controlled by the overlap of the initial state with the slowest Liouvillian relaxation mode. We derive a modified finite-time Landauer bound in which the excess dissipation above the quasistatic limit scales quadratically with this slow mode projection, and we prove a sufficient Mpemba Landauer condition under which a hotter state can erase faster and dissipate less heat than a colder preparation, without violating Landauer's principle. A minimal qutrit model illustrates these quantum Mpemba speedups and reveals broad parameter regimes where coherence and Hamiltonian-induced modes conspire to suppress finite-time entropy production. We further identify practical control knobs, including temperature tuning, coherence engineering, and Hamiltonian shaping of Liouvillian spectra, which enable Mpemba-enhanced erasure to be directly tested on platforms such as superconducting circuits, trapped ions, semiconductor quantum dots, and solid-state spins.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-17T08:25:56Z</published>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Pritam Chattopadhyay</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.12810v1</id>
+    <title>Reeb-Wolf Improved Landauer Principle for Hairy Black Holes via Gravitational Decoupling</title>
+    <updated>2026-08-13T04:34:21Z</updated>
+    <link href="https://arxiv.org/abs/2608.12810v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.12810v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigated the thermodynamic and quantum-information cost of irreversible information erasure at the event horizon of hairy black holes generated through extended geometric deformation. Starting from the Schwarzschild black hole seed solution, we considered two families of hairy geometries satisfying the strong and dominant energy conditions. Lan-dauer's principle was used to relate the minimum energy required to erase one bit of information to the Hawking temperature of deformed horizon. We derived corresponding horizon radii, Hawking temperatures, Bekenstein-Hawking entropies and normalised Landauer costs as functions of decoupling parameter, the hair length scale and the effective charge associated with the additional gravitational sector. For the parameter ranges analyzed, our results show that gravitational hair tends to reduce the Hawking temperature and the minimum Landauer erasure cost while simultaneously increasing the horizon area and the Bekenstein-Hawking entropy. The Reeb-Wolf finite-size correction provides an additional positive contribution to the erasure cost but remains subdominant due to the large effective dimension of the horizon reservoir. We further separated the Reeb-Wolf correction into mutual-information and relative-entropy contributions, showing that the former is governed by the area-spacing parameter, whereas the latter is controlled by the actual energy gap between neighboring horizon levels. Furthermore, the Landauer spectrum obtained by quantizing the area decreases as the quantum number associated with the horizon increases, although this variation does not occur in the same way in the SEC and DEC branches. Overall, the presence of gravitational hair alters the thermodynamic properties of the horizon and, consequently, the Landauer cost associated with information erasure, both in the continuous regime and after quantizing the area.</summary>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-13T04:34:21Z</published>
+    <arxi
+
+... [OUTPUT TRUNCATED - 16,926 chars omitted out of 66,853 total] ...
+
+ challenge by Szilard is considered, along with his attempted defeat of the Demon through reference to measurement. A similar effort by Brillouin is also analyzed. The proposal of Bennett to defeat the Demon through the requirement of memory erasure is critically discussed. Finally, it is proposed that the Second Law gains a firm foundation through neglected features of quantum theory. In particular, an application of the Heisenberg Uncertainty Principle is shown to decisively defeat the Demon, as well as to serve as justification for Landauer's Principle, albeit in terms distinct from the usual computational formulation.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.data-an" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.hist-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-16T23:49:20Z</published>
+    <arxiv:comment>Chapter 44, "Maxwell's Demon," published in Comprehensive Philosophy of Science (Elsevier, 2026). Final preprint version (some references added). Published version is available at: https://elseviermrw1.mpslimited.com/SftpDownloadApi_MRW/download?file=CPOS_00098.pdf</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>R. E. Kastner</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.20897v2</id>
+    <title>Watts-per-Intelligence Part II: Algorithmic Catalysis</title>
+    <updated>2026-06-06T17:22:07Z</updated>
+    <link href="https://arxiv.org/abs/2604.20897v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.20897v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We develop a thermodynamic theory of algorithmic catalysis within the watts per intelligence framework, identifying reusable computational structures that reduce irreversible operations for a task class while satisfying bounded restoration and structural selectivity constraints. We prove that any class specific speed-up is upper-bounded by the algorithmic mutual information between the substrate and the class descriptor, and that encoding this information incurs a minimum thermodynamic cost via Landauer erasure. Combining these results yields a coupling theorem that lower-bounds the deployment horizon required for an algorithmic catalyst to be energetically favourable. The framework is illustrated on an affine SAT class and situates contemporary learned systems within an information thermodynamic constraint on intelligent computation.</summary>
+    <category term="cs.IT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.comp-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-21T13:36:33Z</published>
+    <arxiv:comment>Camera ready version, AGI-2026</arxiv:comment>
+    <arxiv:primary_category term="cs.IT"/>
+    <author>
+      <name>Elija Perrier</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.13410v2</id>
+    <title>Evolutionary design of thermodynamic logic gates and their heat emission</title>
+    <updated>2026-09-01T18:34:31Z</updated>
+    <link href="https://arxiv.org/abs/2602.13410v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.13410v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Landauer's principle bounds the heat generated by logical operations, but in practice the thermodynamic cost of computation is dominated by the control systems that implement logic. CMOS gates dissipate energy far above the Landauer bound, while laboratory demonstrations of near-Landauer erasure rely on external measurement or feedback systems whose energy costs exceed that of the logic operation by many orders of magnitude. Here we use simulations to show that a genetic algorithm can program a thermodynamic computer to implement logic operations in which the total heat emitted by the control system is of a similar order of magnitude to that of the information-bearing degrees of freedom. Moreover, the computer can be programmed so that heat is drawn away from the information-bearing degrees of freedom and dissipated within the control unit, suggesting the possibility of computing architectures in which heat management is an integral part of the program design.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.NE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-13T19:17:56Z</published>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <author>
+      <name>Stephen Whitelam</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.06560v2</id>
+    <title>Fooling the Landauer bound with a demon biased thermal bath</title>
+    <updated>2026-02-23T11:53:10Z</updated>
+    <link href="https://arxiv.org/abs/2602.06560v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.06560v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Landauer principle establishes a fundamental lower bound on the energetic cost of the erasure of a one-bit memory in thermal equilibrium. Here, we experimentally demonstrate how this bound can be effectively circumvented by introducing a hysteresis in the feedback-generated virtual potential of a micro-resonator acting as the information bit. By tuning the hysteresis, we engineer a non-equilibrium steady state with an adjustable effective temperature, enabling erasure processes that consume over 20 percents below the Landauer bound. Our results reveal that the hysteresis acts as an embedded Maxwell demon, exploiting temporal and spatial information to reduce the system's entropy and the thermodynamic transformation cost. This approach provides a versatile platform for exploring the interplay between feedback, information, and energy in stochastic systems.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-06T10:03:08Z</published>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <author>
+      <name>Salambô Dago</name>
+    </author>
+    <author>
+      <name>Ludovic Bellon</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2601.20155v1</id>
+    <title>Universal thermodynamic implementation of a process with a variable work cost</title>
+    <updated>2026-01-28T01:26:34Z</updated>
+    <link href="https://arxiv.org/abs/2601.20155v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.20155v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The minimum amount of thermodynamic work required in order to implement a quantum computation or a quantum state transformation can be quantified using frameworks based on the resource theory of thermodynamics, deeply rooted in the works of Landauer and Bennett. For instance, the work we need to invest in order to implement $n$ independent and identically distributed (i.i.d.) copies of a quantum channel is quantified by the thermodynamic capacity of the channel when we require the implementation's accuracy to be guaranteed in diamond norm over the $n$-system input. Recent work showed that work extraction can be implemented universally, meaning the same implementation works for a large class of input states, while achieving a variable work cost that is optimal for each individual i.i.d. input state. Here, we revisit some techniques leading to derivation of the thermodynamic capacity, and leverage them to construct a thermodynamic implementation of $n$ i.i.d. copies of any time-covariant quantum channel, up to some process decoherence that is necessary because the implementation reveals the amount of consumed work. The protocol uses so-called thermal operations and achieves the optimal per-input work cost for any i.i.d. input state; it relies on the conditional erasure protocol in our earlier work, adjusted to yield variable work. We discuss the effect of the work-cost decoherence. While it can significantly corrupt the correlations between the output state and any reference system, we show that for any time-covariant i.i.d. input state, the state on the output system faithfully reproduces that of the desired process to be implemented. As an immediate consequence of our results, we recover recent results for optimal work extraction from i.i.d. states up to the error scaling and implementation specifics, and propose an optimal preparation protocol for time-covariant i.i.d. states.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-28T01:26:34Z</published>
+    <arxiv:comment>11+13 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Philippe Faist</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2601.07522v2</id>
+    <title>Thermodynamic Recycling of Algorithmic Failure Branches: Quantum-Computer Demonstration with Quantum Error Correction</title>
+    <updated>2026-04-26T08:18:22Z</updated>
+    <link href="https://arxiv.org/abs/2601.07522v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.07522v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Thermodynamic trade-off relations dictate fundamental limits on the performance of thermodynamic tasks through costs such as heat dissipation. Here, we propose a framework called thermodynamic recycling to circumvent these limits in quantum processors by exploiting failure branches of quantum algorithms, which are usually discarded. The key component is an athermal bath naturally generated during the resetting of a failure branch. By coupling this bath to a target system prior to relaxation, thermodynamic tasks can be performed beyond conventional thermodynamic limits. We apply this framework to information erasure and derive the reduction in heat dissipation analytically. As a demonstration, we implement our framework on IBM's superconducting quantum processor by combining the Harrow--Hassidim--Lloyd algorithm with three-qubit quantum error correction, thereby reducing the heat dissipated in erasing syndrome information. Despite substantial noise and errors in current hardware, our method achieves erasure with heat dissipation below the Landauer limit. This work establishes an operational connection between quantum computing and quantum thermodynamics for resource-efficient quantum computation.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-12T13:25:08Z</published>
+    <arxiv:comment>9 pages, 5 figures. Experiments with quantum error correction have been added</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Nobumasa Ishida</name>
+    </author>
+    <author>
+      <name>Yoshihiko Hasegawa</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.06046v2</id>
+    <title>The Preservation Tradeoff: A Thermodynamic Bound in the Diminishing-Returns Regime</title>
+    <updated>2026-04-11T01:27:07Z</updated>
+    <link href="https://arxiv.org/abs/2602.06046v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.06046v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Thermodynamic systems that preserve information against thermal fluctuations face a tradeoff distinct from transmission (Shannon) or erasure (Landauer). We formalize the preservation problem by defining the preservation stiffness $S_κ$, a response function analogous to magnetic susceptibility, and derive the Stiffness-Odds Identity: at optimal allocation, the stiffness equals the ratio of payload to maintenance capacity. This identity is the paper's central contribution. It reduces optimal preservation to a single measurable response variable and provides a substrate-agnostic diagnostic for thermodynamic efficiency -- applicable wherever maintenance competes with payload, regardless of whether the underlying substrate is biochemical, electronic, or algorithmic. For all systems in the diminishing-returns regime, we prove the unconditional bound $κ^* &lt; 0.50$. For the subclass exhibiting smooth saturation with rate parameter $a \in [2,3]$ -- an empirically characterized efficiency frontier, not a universal constant -- the optimum is further constrained to the 30-50% band. We motivate this functional form from two independent physical principles: Shannon error exponents and thermodynamic dissipation bounds. We then illustrate consistency with representative operating points from kinetic proofreading in E. coli and protocol overhead in TCP/IP networks, and specify conditions under which the framework is falsifiable.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.IT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-12-29T21:26:53Z</published>
+    <arxiv:comment>v2: revised abstract and introduction for clarity; updated figures and references. 15 pages, 3 figures, 1 table</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <author>
+      <name>Amadeus Brandes</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2512.16823v1</id>
+    <title>Numerically exact open quantum system work statistics with process tensors</title>
+    <updated>2025-12-18T18:04:18Z</updated>
+    <link href="https://arxiv.org/abs/2512.16823v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2512.16823v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Accurately quantifying the thermodynamic work costs of quantum operations is essential for the continued development and optimisation of emerging quantum technologies. This present a significant challenge in regimes of rapid control within complex, non-equilibrium environments - conditions under which many contemporary quantum devices operate and conventional approximations break down. Here, we introduce a process tensor framework that enables the computation of the full numerically exact quantum work statistics of driven open quantum systems. We demonstrate the utility of our approach by applying it to a Landauer erasure protocol operating beyond the weak-coupling, Markovian, and slow-driving limits. The resulting work probability distributions reveal distinct quantum signatures that are missed by low-order moments yet significantly impact the erasure fidelity of the protocol. Our framework delivers non-perturbative accuracy and detail in characterising energy-exchange fluctuations in driven open quantum systems, establishing a powerful and versatile tool for exploring thermodynamics and control in the operating regimes of both near-term and future quantum devices.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-12-18T18:04:18Z</published>
+    <arxiv:comment>10 pages, 5 figures, comments welcome</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Mike Shubrook</name>
+    </author>
+    <author>
+      <name>Moritz Cygorek</name>
+    </author>
+    <author>
+      <name>Erik Gauger</name>
+    </author>
+    <author>
+      <name>Jake Iles-Smith</name>
+    </author>
+    <author>
+      <name>Ahsan Nazir</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2512.05761v2</id>
+    <title>Exclusive Control of Quantum Memory Erasure</title>
+    <updated>2026-09-21T13:11:51Z</updated>
+    <link href="https://arxiv.org/abs/2512.05761v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2512.05761v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Erasing memory is a fundamental operational task in quantum information processing, governed by Landauer's principle, which links information loss to thermodynamic work. We introduce and analyze assisted quantum erasure, where correlations with a remote system reduce the energetic cost of resetting a memory. We identify exclusive control of erasure as the central operational requirement: only a designated party should be able to achieve the minimal cost, whereas any adversary must fail. In the device-dependent regime, we show that entanglement of formation exactly characterizes exclusivity, establishing entanglement as the decisive thermodynamic resource. Moving to a one-sided device-independent scenario, in which only the memory holder's device is trusted, we develop an operational erasure protocol based on random dephasing and conditional operations. Finally, in a fully device-independent setting, we show how Bell nonlocality and self-testing translate observed violations into lower bounds on any adversary's erasure capability, yielding a device-independent notion of exclusive thermodynamic control. Taken together, these results elevate quantum erasure from a thermodynamic constraint to an operational primitive: the erasure work cost quantifies secure, exclusive control over quantum memory, ensuring that an unauthorized agent cannot fully erase information under a bounded work budget.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-12-05T14:48:39Z</published>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Mir Alimuddin</name>
+    </author>
+    <author>
+      <name>Nathan Shettell</name>
+    </author>
+    <author>
+      <name>Raja Yehia</name>
+    </author>
+    <author>
+      <name>Antonio Acín</name>
+    </author>
+    <author>
+      <name>Federico Centrone</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2512.02086v3</id>
+    <title>Disentangling Brillouin's negentropy law of information and Landauer's law on data erasure</title>
+    <updated>2026-01-19T15:04:41Z</updated>
+    <link href="https://arxiv.org/abs/2512.02086v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2512.02086v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The link between information and energy introduces the observer and their knowledge into the understanding of a fundamental quantity of physics. Two approaches compete to account for this link, Brillouin's negentropy law of information and Landauer's law on data erasure, which are often confused. The first, based on the Clausius' inequality and Shannon's mathematical results is very robust, while the second, based on the simple idea that information needs a material embodiment (data-bits) is today perceived as more physical and prevails. In this paper, we show that Landauer's idea results from a confusion between information (a global emergent concept) and data (a local material object). This confusion leads to many inconsistencies and is incompatible with thermodynamics and information theory. The reason it prevails is interpreted to be due to a frequent tendency of materialism towards reductionism, neglecting emergence and seeking to eliminate the role of the observer. A paradoxical trend given that it is often accompanied by the materialist idea that all scientific knowledge nevertheless originates from observation. Information and entropy are actually emergent quantities introduced in the theory by convention.</summary>
+    <category term="physics.gen-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-12-01T11:31:31Z</published>
+    <arxiv:primary_category term="physics.gen-ph"/>
+    <author>
+      <name>Didier Lairez</name>
+    </author>
+    <arxiv:doi>10.3390/e28010037</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.3390/e28010037" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.17060v3</id>
+    <title>Quantum information-cost relations and fluctuations beyond thermal environments: A thermodynamic inference approach</title>
+    <updated>2026-01-07T04:04:26Z</updated>
+    <link href="https://arxiv.org/abs/2509.17060v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.17060v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Landauer's principle, a cornerstone of information thermodynamics, provides a fundamental lower bound on the energetic cost of information erasure in terms of the information content change. However, its traditional formulation is largely confined to systems exchanging solely energy with an ideal thermal bath. In this work, we derive general information-cost trade-off relations that go beyond the scope of Landauer's principle by developing a thermodynamic inference approach based on the maximum entropy principle. These relations require only information about the system and are applicable to complex quantum scenarios involving multiple conserved charges and non-thermal environments. Specifically, we present two key results: (i) In scenarios where only the mean values of observables are accessible, we derive an information-content-informed upper bound on the thermodynamic cost which complements an existing generalized Landauer lower bound. (ii) When second-order fluctuations can also be measured, we obtain an information-content-informed lower bound on the change in variances of observables, thereby extending the Landauer's principle to constrain higher-order fluctuation costs. We numerically validate our information-cost trade-off relations using a coupled-qubit system exchanging energy and excitations, a driven qubit implementing an information erasure process, and a driven double quantum dot system that can operate as an inelastic heat engine. Our results underscore the broad utility of maximum-entropy inference in constraining thermodynamic costs for generic finite-time quantum processes, with direct relevance to quantum information processing and quantum thermodynamic applications.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-21T12:38:17Z</published>
+    <arxiv:comment>15 pages, 4 figures, comments are welcome!</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Phys. Rev. A 113, 032214 (2026)</arxiv:journal_ref>
+    <author>
+      <name>Yuanyuan Xiao</name>
+    </author>
+    <author>
+      <name>Jian-Hua Jiang</name>
+    </author>
+    <author>
+      <name>Junjie Liu</name>
+    </author>
+    <arxiv:doi>10.1103/qrvg-nydb</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/qrvg-nydb" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.11655v5</id>
+    <title>Improving the efficiency of finite-time memory erasure with potential barrier shaping</title>
+    <updated>2026-03-12T16:59:38Z</updated>
+    <link href="https://arxiv.org/abs/2509.11655v5" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.11655v5" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Erasure of the binary memory, 0 or 1, is an essential step for digital computation involving irreversible logic operations. The erasure of a bit of a classical bit of memory is accompanied by the evolution of a minimum amount of heat set by the Landauer bound kTln2, achieved in the asymptotic limit. However, the erasure of memory needs to be completed within a finite time for practical computation. The higher the speed of erasure, the greater the amount of heat released, which is unfavorable to the environment. Therefore, this is a fundamental challenge to reduce the evolved heat related to finite-time memory erasure. Here, we address this crucial aspect of information thermodynamics. We proceed by considering the model where the two memory states correspond to the two wells of a bistable potential that is asymmetric in terms of the width of its two wells. Moreover, they are separated by an asymmetric barrier. This type of asymmetry models the two binary memory states occupying different phase-space volumes, but are energetically equivalent. We examine the effect of the degree of asymmetry on the success rate of the erasure process and the work done or heat released associated with it. We find that this characteristic asymmetry in the underlying potential plays a very significant role in improving the efficiency of the erasure process. Our study establishes the fact that one can reach below the Landauer bound in an appropriate asymmetric setup. Importantly, it develops a quantitative understanding of the deviation from the Landauer limit as a function of the degree of asymmetry in the governing potential. We identify the effective free energy change for the finite-time bit erasure process as a general lower bound for the work done or evolved heat even when the departure from the Landauer limit is observed. We retrieve the approach towards the Landauer limit under the symmetric setup.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-15T07:47:24Z</published>
+    <arxiv:comment>20 pages, 16 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <arxiv:journal_ref>Phys. Rev. Research 8 (2026) 023031</arxiv:journal_ref>
+    <author>
+      <name>Vipul Rai</name>
+    </author>
+    <author>
+      <name>Moupriya Das</name>
+    </author>
+    <arxiv:doi>10.1103/kwg2-b74f</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/kwg2-b74f" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2508.19894v2</id>
+    <title>Kullback-Leibler Potential for Non-Ergodic Replication Dynamics:An Information-Theoretic Second Law</title>
+    <updated>2025-11-19T14:06:49Z</updated>
+    <link href="https://arxiv.org/abs/2508.19894v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2508.19894v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This study aims to quantify and visualize the degradation of fidelity (information degradation) that inevitably accompanies the replication of information within the framework of information thermodynamics and to propose an information-theoretic formulation of the second law based on this phenomenon. While previous research in information thermodynamics has focused on the thermodynamic costs associated with information "erasure'' or "measurement'' through concepts such as Landauer's principle and mutual information, little systematic discussion has addressed the inherently irreversible nature of "replication'' itself and the accompanying degradation of information structure. In this study, we construct a mathematical model of information replication using a discrete Markov model and Gaussian convolution, and quantify changes in information at each replication step: Shannon entropy, cross-entropy, and the Kullback--Leibler divergence (KLD). The monotonic decrease of KLD exhibits a Lyapunov-like property, which can be interpreted as a potential analogous to the free energy in the process by which a nonequilibrium system converges to a particular steady state. Furthermore, we extend this framework to the potential applicability to biological information processes such as DNA replication, showing that the free energy required for degradation and repair can be expressed in terms of KLD. This contributes to building a unified information-thermodynamic framework for operations such as replication, transmission, and repair of information.</summary>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.data-an" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-27T13:51:43Z</published>
+    <arxiv:primary_category term="math-ph"/>
+    <author>
+      <name>Tatsuaki Tsuruyama</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.24021v1</id>
+    <title>Minimally dissipative multi-bit logical operations</title>
+    <updated>2025-06-30T16:24:21Z</updated>
+    <link href="https://arxiv.org/abs/2506.24021v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.24021v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Modern computing architectures are vastly more energy-dissipative than fundamental thermodynamic limits suggest, motivating the search for principled approaches to low-dissipation logical operations. We formulate multi-bit logical gates (bit erasure, NAND) as optimal transport problems, extending beyond classical one-dimensional bit erasure to scenarios where existing methods fail. Using entropically regularized unbalanced optimal transport, we derive tractable solutions and establish general energy-speed-accuracy trade-offs that demonstrate that faster, more accurate operations necessarily dissipate more energy. Furthermore, we demonstrate that the Landauer limits cannot be trivially overcome in higher dimensional geometries. We develop practical algorithms combining optimal transport with generative modeling techniques to construct dynamical controllers that follow Wasserstein geodesics. These protocols achieve near-optimal dissipation and can, in principle, be implemented in realistic experimentally set-ups. The framework bridges fundamental thermodynamic limits with scalable computational design for energy-efficient information processing.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-30T16:24:21Z</published>
+    <arxiv:comment>13 pages, 5 figures, 6 pages SM</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <author>
+      <name>Jérémie Klinger</name>
+    </author>
+    <author>
+      <name>Grant M. Rotskoff</name>
+    </author>
+  </entry>
+</feed>

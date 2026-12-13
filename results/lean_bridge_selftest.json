@@ -1,0 +1,103 @@
+[
+  {
+    "tag": "schwarzschild",
+    "candidate": "sqrt(1 - 2/r)",
+    "lean_expr": "Real.sqrt ((1 : \u211d) + ((-2 : \u211d) * ((1 : \u211d) / r)))",
+    "file": "OmegaLeanProofs/Generated/Eval_schwarzschild.lean",
+    "overall": "PARTIAL",
+    "roundtrip_ok": true,
+    "roundtrip_max_rel": 0.0,
+    "theorems": [
+      {
+        "name": "well_defined",
+        "statement": "theorem cand_well_defined",
+        "status": "PROVED",
+        "detail": "sentinela"
+      },
+      {
+        "name": "cand_at_2",
+        "statement": "cand(2) = 0",
+        "status": "PROVED",
+        "detail": "norm_num fechou"
+      },
+      {
+        "name": "cand_at_8_3",
+        "statement": "cand(8/3) = 1/2",
+        "status": "PROVED",
+        "detail": "norm_num fechou"
+      },
+      {
+        "name": "cand_at_32_7",
+        "statement": "cand(32/7) = 3/4",
+        "status": "PROVED",
+        "detail": "norm_num fechou"
+      },
+      {
+        "name": "continuous",
+        "statement": "ContinuousOn (fun x => cand x) (Set.Ioi 0)",
+        "status": "ERROR",
+        "detail": "error: Argument `\u03b1` was already set"
+      }
+    ],
+    "raw_errors": [
+      "error: Argument `\u03b1` was already set",
+      "error: Invalid argument name `\u03b1` for function `ContinuousOn.add`"
+    ],
+    "raw_warnings": []
+  },
+  {
+    "tag": "ising",
+    "candidate": "2*cosh(beta)",
+    "lean_expr": "((2 : \u211d) * Real.cosh beta)",
+    "file": "OmegaLeanProofs/Generated/Eval_ising.lean",
+    "overall": "PARTIAL",
+    "roundtrip_ok": true,
+    "roundtrip_max_rel": 0.0,
+    "theorems": [
+      {
+        "name": "well_defined",
+        "statement": "theorem cand_well_defined",
+        "status": "PROVED",
+        "detail": "sentinela"
+      },
+      {
+        "name": "continuous",
+        "statement": "ContinuousOn (fun x => cand x) (Set.Ioi 0)",
+        "status": "ERROR",
+        "detail": "error: Argument `\u03b1` was already set"
+      }
+    ],
+    "raw_errors": [
+      "error: Argument `\u03b1` was already set",
+      "error: Invalid argument name `\u03b1` for function `ContinuousOn.mul`"
+    ],
+    "raw_warnings": []
+  },
+  {
+    "tag": "casimir",
+    "candidate": "-3.0/r**3",
+    "lean_expr": "((-3 : \u211d) * ((1 : \u211d) / (r ^ 3)))",
+    "file": "OmegaLeanProofs/Generated/Eval_casimir.lean",
+    "overall": "PARTIAL",
+    "roundtrip_ok": true,
+    "roundtrip_max_rel": 0.0,
+    "theorems": [
+      {
+        "name": "well_defined",
+        "statement": "theorem cand_well_defined",
+        "status": "PROVED",
+        "detail": "sentinela"
+      },
+      {
+        "name": "continuous",
+        "statement": "ContinuousOn (fun x => cand x) (Set.Ioi 0)",
+        "status": "ERROR",
+        "detail": "error: Argument `\u03b1` was already set"
+      }
+    ],
+    "raw_errors": [
+      "error: Argument `\u03b1` was already set"
+    ],
+    "raw_warnings": []
+  }
+]

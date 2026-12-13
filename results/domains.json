@@ -1,0 +1,127 @@
+[
+  {
+    "name": "schwarzschild",
+    "noise": 0.0,
+    "issues": [],
+    "truth_roundtrip_rel_err": 0.0,
+    "ok": true
+  },
+  {
+    "name": "schwarzschild",
+    "noise": 0.01,
+    "issues": [],
+    "ok": true
+  },
+  {
+    "name": "schwarzschild",
+    "noise": 0.05,
+    "issues": [],
+    "ok": true
+  },
+  {
+    "name": "schwarzschild",
+    "noise": 0.1,
+    "issues": [],
+    "ok": true
+  },
+  {
+    "name": "ligo_inspiral",
+    "noise": 0.0,
+    "issues": [],
+    "truth_roundtrip_rel_err": 6.298240111138664e-16,
+    "ok": true
+  },
+  {
+    "name": "ligo_inspiral",
+    "noise": 0.01,
+    "issues": [],
+    "ok": true
+  },
+  {
+    "name": "ligo_inspiral",
+    "noise": 0.05,
+    "issues": [],
+    "ok": true
+  },
+  {
+    "name": "ligo_inspiral",
+    "noise": 0.1,
+    "issues": [],
+    "ok": true
+  },
+  {
+    "name": "casimir",
+    "noise": 0.0,
+    "issues": [],
+    "truth_roundtrip_rel_err": 1.1953426477302172e-15,
+    "ok": true
+  },
+  {
+    "name": "casimir",
+    "noise": 0.01,
+    "issues": [],
+    "ok": true
+  },
+  {
+    "name": "casimir",
+    "noise": 0.05,
+    "issues": [],
+    "ok": true
+  },
+  {
+    "name": "casimir",
+    "noise": 0.1,
+    "issues": [],
+    "ok": true
+  },
+  {
+    "name": "ising_1d_Z",
+    "noise": 0.0,
+    "issues": [],
+    "truth_roundtrip_rel_err": 0.0,
+    "ok": true
+  },
+  {
+    "name": "ising_1d_Z",
+    "noise": 0.01,
+    "issues": [],
+    "ok": true
+  },
+  {
+    "name": "ising_1d_Z",
+    "noise": 0.05,
+    "issues": [],
+    "ok": true
+  },
+  {
+    "name": "ising_1d_Z",
+    "noise": 0.1,
+    "issues": [],
+    "ok": true
+  },
+  {
+    "name": "qho_n2",
+    "noise": 0.0,
+    "issues": [],
+    "truth_roundtrip_rel_err": 8.731805349297492e-16,
+    "ok": true
+  },
+  {
+    "name": "qho_n2",
+    "noise": 0.01,
+    "issues": [],
+    "ok": true
+  },
+  {
+    "name": "qho_n2",
+    "noise": 0.05,
+    "issues": [],
+    "ok": true
+  },
+  {
+    "name": "qho_n2",
+    "noise": 0.1,
+    "issues": [],
+    "ok": true
+  }
+]

@@ -1,0 +1,501 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/FQqJWojnVmQrgRC7PUgLHGZknS8</id>
+  <title>arXiv Query: search_query=all:"information engine"&amp;id_list=&amp;start=0&amp;max_results=30</title>
+  <updated>2026-12-13T01:28:37Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22information+engine%22&amp;start=0&amp;max_results=30&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>30</opensearch:itemsPerPage>
+  <opensearch:totalResults>164</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2612.08815v1</id>
+    <title>Calculation of eddy current time constants of a conductive cylindrical shell</title>
+    <updated>2026-12-05T11:55:03Z</updated>
+    <link href="https://arxiv.org/abs/2612.08815v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.08815v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present analytical calculation of eddy current decay time constants of a conductive cylindrical shell. In the limit of infinite length and small wall thickness, we derive a closed-form equation for the time constant as a function of the cylinder radius, surface conductivity, and the mode index (m, k) of the surface current. The results agree reasonably well with time constants determined experimentally or by numerical simulation in prior publications. Our results can inform engineering design and validate simulation in medical devices research where eddy current affects performance.</summary>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.med-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-05T11:55:03Z</published>
+    <arxiv:primary_category term="physics.ins-det"/>
+    <author>
+      <name>Seung-Kyun Lee</name>
+    </author>
+    <author>
+      <name>D. A. Seeber</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.04599v1</id>
+    <title>Efficient transduction of information into stored free energy</title>
+    <updated>2026-12-02T20:28:02Z</updated>
+    <link href="https://arxiv.org/abs/2612.04599v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.04599v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Szilard's 1929 thought experiment proposed an information engine to convert acquired information into work and store it. Physical implementations to date can either convert all information into work but not store it, or harness and store the equivalent of at most half the acquired information. Here, we present a theoretical design of an information engine that combines the advantages of both approaches, achieving complete transduction of acquired information into stored gravitational free energy, at zero direct work cost. The engine consists of a heavy overdamped Brownian bead confined in a controllable $d$-dimensional harmonic trap. By performing a finite-precision measurement of the bead's coordinates orthogonal to gravity and dynamically updating the trap position and stiffness, the engine can transduce all information acquired from the orthogonal directions into free energy stored in the vertical displacement. Our work demonstrates that free-energy storage need not sacrifice information-processing efficiency.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-02T20:28:02Z</published>
+    <arxiv:comment>7 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <author>
+      <name>Antonio Patrón Castro</name>
+    </author>
+    <author>
+      <name>Prithviraj Basak</name>
+    </author>
+    <author>
+      <name>Kensaku Chida</name>
+    </author>
+    <author>
+      <name>John Bechhoefer</name>
+    </author>
+    <author>
+      <name>David A. Sivak</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.33984v1</id>
+    <title>Universal Work Extraction from Individual Sequences by Finite--State Information Engines</title>
+    <updated>2026-11-25T08:41:13Z</updated>
+    <link href="https://arxiv.org/abs/2611.33984v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.33984v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider information engines that interact with a heat bath at temperature $T$, a work reservoir, and a tape carrying an individual (deterministic) sequence $x$ over a finite alphabet $\X$. An engine is a cascade of autonomous ratchets with fixed energy levels and detailed--balance dynamics, each processing segments of $m$ tape cells and having finitely many internal states. We prove a converse bound on the extractable work in terms of the empirical block entropies of $x$,and show that it is achievable \emph{universally}, by engines whose energy levels do not depend on $x$. The maximal work per symbol is $kT[\ln|\X|-\bar H(x)]$, where $k$ is Boltzmann's constant and $\bar H(x)$ is the asymptotic normalized aligned block entropy of $x$, which equals its block Lempel--Ziv complexity, and the minimal work needed to erase $x$ is $kT\bar H(x)$ per symbol. Underlying these results is a two--way correspondence with universal coding: energy levels define a code, and a suitably operated cascade extracts $kT$ times $\ln|\X|$ per symbol minus the code length; conversely, a fluctuation identity shows that every engine fixed in advance defines a code. Hence, converses of universal coding apply verbatim to engines; e.g., the optimal redundancy of memoryless universal engines is given by the Shtarkov sum.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.IT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-25T08:41:13Z</published>
+    <arxiv:comment>27 pages, 1 figure, submitted for publication</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <author>
+      <name>Neri Merhav</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.08564v1</id>
+    <title>Thermodynamics of Speed and Efficiency with Quantum Feedback</title>
+    <updated>2026-11-05T16:33:51Z</updated>
+    <link href="https://arxiv.org/abs/2611.08564v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.08564v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Rapid thermodynamic operations generally entail irreversible dissipation, giving rise to trade-offs between operating speed and thermodynamic cost. Yet, how quantum feedback fundamentally reshapes these trade-offs remains elusive. Here, we derive a finite-time current--dissipation relation for continuously monitored open quantum dynamics with jump feedback. From this fundamental relation, we establish a quantum speed limit and a power-efficiency trade-off for stationary information engines, identifying how feedback affects state transformations and the performance of engines through both informational entropy and direct dynamical contributions. Our results provide a quantitative foundation for fast, low-dissipation quantum thermodynamics in the presence of feedback control, exemplified by attaining the generalized Landauer bound in finite-time information erasure and approaching unit information efficiency at finite power in the large-system limit of a collective engine.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-05T16:33:51Z</published>
+    <arxiv:comment>9+24 pages, 3+2 figures</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Yue Liu</name>
+    </author>
+    <author>
+      <name>Ryotaro Honma</name>
+    </author>
+    <author>
+      <name>Ruicheng Bao</name>
+    </author>
+    <author>
+      <name>Tan Van Vu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.39632v1</id>
+    <title>Temporal Correlations and Optimal Feedback Control of an Active Information Engine</title>
+    <updated>2026-10-29T08:57:17Z</updated>
+    <link href="https://arxiv.org/abs/2610.39632v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.39632v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>How much does a feedback controller need to know about the fluctuations it exploits? We address this question using a macroscopic information engine driven by self-propelled bristle-robots. Experimentally measured occupancy time series show that temporal correlations strongly affect vacancy detection. At short measurement intervals, mean first-passage times exceed independent-measurement predictions by more than an order of magnitude. A first-order Markov approximation captures much of this effect. It does not reproduce the full first-passage distribution, revealing higher-order temporal memory. Nevertheless, Markov-selected protocols come within 0.15\% of the maximum experimental power. Neglecting correlations causes power losses of several percent and favors larger compression distances. Introducing a sensing cost shifts the optimal strategy toward sparse sensing. The independent model cannot predict this shift, whereas the Markov model captures it. Cross-validation on separate time segments confirms the near-optimal performance of Markov-selected protocols. These findings demonstrate that near-optimal feedback control in correlated nonequilibrium systems can require a simpler statistical description than predicting their full temporal dynamics.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-29T08:57:17Z</published>
+    <arxiv:comment>11 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <author>
+      <name>Laura Hoek</name>
+    </author>
+    <author>
+      <name>Yael Roichman</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.39597v1</id>
+    <title>Thermodynamics of Ahn--Doherty--Landahl Continuous Quantum Error Correction</title>
+    <updated>2026-09-30T12:19:10Z</updated>
+    <link href="https://arxiv.org/abs/2609.39597v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.39597v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Continuous quantum error correction (CQEC) replaces discrete syndrome measurements and recovery operations with continuous syndrome extraction and real-time Hamiltonian feedback. Here we investigate the thermodynamic resources required by this process by formulating measurement-based continuous quantum error correction as an information engine. We distinguish the system-side power associated with energy transfer between the feedback field and the protected system from the controller-side power associated with the feedback Hamiltonian. The framework is first developed for the one-qubit Ahn-Doherty-Landahl (ADL) protocol and subsequently extended to the three-qubit repetition code under continuous stabilizer monitoring. Numerical simulations show that increasing the feedback strength improves the steady-state fidelity and reduces the conditional-state entropy, while both energetic contributions continue to increase in magnitude after the fidelity begins to saturate. These results expose a direct tradeoff between logical stabilization and the energetic resources required for continuous feedback, closely related to previously established energy--precision tradeoffs in quantum measurement and quantum-Zeno stabilization.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-30T12:19:10Z</published>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Juan Garcia-Nila</name>
+    </author>
+    <author>
+      <name>Pedro B. Melo</name>
+    </author>
+    <author>
+      <name>Lucas Johns</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.03778v1</id>
+    <title>Harnessing Measurement Error as a Thermodynamic Resource in Two-Reservoir Information Engines</title>
+    <updated>2026-09-30T00:39:03Z</updated>
+    <link href="https://arxiv.org/abs/2610.03778v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.03778v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In general, measurement error constrains the performance of information engines. However, this may not hold universally. In this work, we propose a class of two-reservoirs information engines (TRIEs) with a two-level system and demonstrate that the monotonic relationships between the work output, the efficiency, as well as the work fluctuations of the TRIEs and measurement error are determined by the demon's control parameters. Utilizing this, we establish the conditions that allow the TRIEs to generate useful work under any level of measurement error, and identify the regimes in which these performance parameters can be optimized simultaneously by the measurement error. Furthermore, we demonstrate that when the demon's energy cost is supplied solely by the cold reservoir, the efficiency that accounts for this cost can surpass the standard Carnot bound without violating the second law. Finally, we design a dual Otto cycles TRIE and provide an experimental scheme for its implementation based on a trapped $^{40}\mathrm{Ca}^+$ ion. Significantly, our results can be applied to the multi-level system information engines.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.data-an" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-30T00:39:03Z</published>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <author>
+      <name>Yang Xiao</name>
+    </author>
+    <author>
+      <name>Qian Zeng</name>
+    </author>
+    <author>
+      <name>Jin Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.25709v1</id>
+    <title>Zephyron: Integrated Design and Analytical Evaluation of a Solar-Assisted Mobile Manipulator for Multimodal Environmental Reconnaissance and Distributed Visual Inference</title>
+    <updated>2026-09-22T05:28:19Z</updated>
+    <link href="https://arxiv.org/abs/2609.25709v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.25709v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Environmental reconnaissance needs mobile platforms that carry sensors, preserve measurement context, and return interpretable evidence under limited energy and communication. We present a literature-informed engineering design for Zephyron, a four-wheel rover with a front manipulator, environmental sensors, distributed computer vision, local recording, and a raised rear solar module. The design keeps the prototype layout but replaces unsupported numerical assumptions with an explicit component and geometry baseline. A reproducible search retrieved 5,000 records (4,858 unique) for screening, followed by targeted review of primary literature and manufacturer documentation. The baseline uses 165 mm wheels, a 12 kg mass budget, a 72 Wh battery-energy basis, and a 20 W photovoltaic module. With rolling-resistance coefficient 0.04, steady ascent of a 10 degree grade needs about 0.517 N m per wheel under equal load sharing. An illustrative 40 W motion load gives 1.44 h from 57.6 Wh usable energy, and a 25 percent driving duty gives 4.19 h without solar input; these are calculated scenarios, not measured performance. Sensor models show how integration time, calibration, temperature, and communication delay constrain interpretation, and a quality-aware stop-and-sample policy links these constraints to mission execution. Lightweight detectors, reference-based sensor learning, and executable data-integrity checks define a reproducible machine-learning evaluation pathway. The contribution is a traceable design and evaluation framework with editable 3D models, subsystem diagrams, and reproducible analytical data. Experimental validation is required before assigning payload, endurance, detection, or field-operating ratings.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-22T05:28:19Z</published>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Sabik Bin Sultan</name>
+    </author>
+    <author>
+      <name>Shafi Bin Sultan</name>
+    </author>
+    <author>
+      <name>Safwan Sadad</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.24558v1</id>
+    <title>Collective advantage from a minimal record in a quantum information engine</title>
+    <updated>2026-09-21T13:21:12Z</updated>
+    <link href="https://arxiv.org/abs/2609.24558v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.24558v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>For a single particle, a quantum information engine can turn measurement fluctuations into transport by raising a barrier behind the particle each time its position is measured. When many particles are present, the barrier still depends on just one number, the position of the leftmost particle, so we let the demon measure that order statistic and nothing else. A demon that resolves every position instead pays a record entropy that grows with particle number, even though the extra distinctions never change where the barrier is placed. We show that the coarser measurement supplies an energy that is bounded independently of particle number, and that this bound yields a ceiling on the record entropy that falls as the filling increases. At the same tilt, the collective engine then delivers $44\%$ more work per recorded nat than independent single-particle engines, each with its own optimized cycle time and each running at equal or greater power per particle. Pauli blocking ends this advantage once the accessible region just above the wall fills. We also evaluate the coherence that the coarse measurement leaves behind, and the cost of placing the barrier imprecisely.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.quant-gas" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-21T13:21:12Z</published>
+    <arxiv:comment>20 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Kangqiao Liu</name>
+    </author>
+    <author>
+      <name>Jie Gu</name>
+    </author>
+    <author>
+      <name>Deyou Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.22831v1</id>
+    <title>Unbounded Work Extraction and Zero Work Fluctuations in a Super-Carnot Otto Information Engine</title>
+    <updated>2026-09-19T07:07:04Z</updated>
+    <link href="https://arxiv.org/abs/2609.22831v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.22831v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Generally, the work output of stochastic heat engines is governed by the stochastic trajectory distribution and the energy spectrum. Because the trajectory distribution depends on the thermal res
+
+... [OUTPUT TRUNCATED - 15,335 chars omitted out of 65,262 total] ...
+
+application/pdf" title="pdf"/>
+    <summary>Dimeric transport motors are nanoscale protein complexes that move along cytoskeletal filaments. Here we introduce a theoretical model for their stepping dynamics, in which the two motor heads undergo Brownian motion with mobilities periodically switching in a position-dependent manner so that only one head moves at a time. Through consumption of chemical free energy, this mechanism produces directed motion. We characterize at steady state the motor's mean velocity and its energy and information flows. The motor operates as a pure information engine, where only information is transduced between its components, without energy exchange. For localized switching, the model yields a thermodynamically consistent expression for the mean motor velocity that reproduces experimentally observed behavior, and captures the stall force characteristic of tightly coupled motors. Finally, coarse-graining the model to a single mechanical degree of freedom produces a second-order non-Markovian dynamics, from which we compute the four distinct dwell-time distributions that can be directly observed in single-molecule experiments. Our findings highlight how information transduction, via implicit operation as a Maxwell demon, may underlie the remarkable performance of these molecular motors.</summary>
+    <category term="physics.bio-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-29T22:23:10Z</published>
+    <arxiv:comment>16 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="physics.bio-ph"/>
+    <author>
+      <name>Antonio Patrón Castro</name>
+    </author>
+    <author>
+      <name>David A. Sivak</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.27299v1</id>
+    <title>When trajectory-based bounds fail: information thermodynamics under noisy feedback</title>
+    <updated>2026-07-29T16:16:36Z</updated>
+    <link href="https://arxiv.org/abs/2607.27299v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.27299v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Information engines exploit feedback to extract work from thermal fluctuations, extending the second law of thermodynamics through information-theoretic bounds. While several such bounds have been proposed, their relative performance under realistic conditions---where measurements are noisy and feedback is temporally correlated---remains largely unclear. Here, we experimentally and theoretically investigate this problem in an underdamped feedback-controlled system with Markovian measurements but non-Markovian control sequences. We compare three representative bounds derived from transfer entropy, unavailable information, and Markovian mutual information, and find that none is universally optimal. Instead, measurement noise preferentially affects information measures that rely on detailed trajectory statistics, while leaving quantities based on instantaneous correlations comparatively robust. As a consequence, trajectory-dependent bounds deteriorate rapidly, giving rise to a crossover in which the Markovian mutual-information bound becomes tighter than the unavailable-information bound over a broad range of measurement noise. Our results reveal a general limitation of information-theoretic descriptions that rely on detailed trajectory statistics in realistic settings and provide a unified perspective on information thermodynamics beyond idealised feedback protocols.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-29T16:16:36Z</published>
+    <arxiv:comment>13 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <author>
+      <name>Natalia Ruiz-Pino</name>
+    </author>
+    <author>
+      <name>Ludovic Bellon</name>
+    </author>
+    <author>
+      <name>Antonio Prados</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.05442v2</id>
+    <title>Role differentiation as ignition of a collective information engine: Structuration in Agent Populations</title>
+    <updated>2026-09-09T13:14:27Z</updated>
+    <link href="https://arxiv.org/abs/2609.05442v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.05442v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Informational active matter shows how measurement-informed decisions produce collective order, so far in systems that reach consensus. We design collective information engines structured by differentiation instead, and construct a minimal instance using anti-coordination games where differentiated role information has value. Within many coexisting games, agents infer their role from a noisy social signal grounded in a persistent identity, and role-following action feeds back into that signal, which shapes the incentive to follow roles. Resources accrued through coordinated role-play combine with identity variability to reinforce the schemas that generated them. The model thereby operationalizes Sewell's duality of schemas and resources in Structuration, a resolution to structure--agency debates across social science. The engine ignites when a social loop gain---the product of identity persistence, cognitive capacity, channel fidelity, and schema strength---exceeds one. For a repertoire of such schemas, roles emerge with increasing gain in a bifurcation cascade whose functional form is fixed by the repertoire's eigenvalue spectrum, ranging from monitorable logarithmic sequences to avalanches that arrive without warning. Resource accumulation supplies the fitness of a replicator dynamics on schema strengths, which selects the cascade type endogenously. Subcritical identity covariance reveals that type before onset, enabling early detection, while feedback channel parameters bias which type is selected. Platform design then becomes a control lever to throttle emergent coordination. This theory grounds distributional AGI takeoff in a mechanism and provides a monitor-based solution. Joining game theory, collective dynamics, and information engines, we open a route to an information thermodynamics of agent populations.</summary>
+    <category term="physics.soc-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-26T19:13:17Z</published>
+    <arxiv:primary_category term="physics.soc-ph"/>
+    <author>
+      <name>Maximilian Puelma Touzel</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.16639v2</id>
+    <title>Passive Entropy Rate Bounds the Information Required for Feedback Control</title>
+    <updated>2026-11-19T19:09:13Z</updated>
+    <link href="https://arxiv.org/abs/2607.16639v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.16639v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Living organisms across scales, along with many engineered devices, must control noisy systems with limited information to maintain a desired steady state. Here we ask how the performance of a feedback controller is limited by the rate at which information flows from sensors to control actions. We demonstrate that the minimum information rate required is the rate at which the passive dynamics increase the system's entropy. This general result allows us to quantify the information required to achieve a given target performance for a wide-ranging set of control problems. Next, we ask what explicit control protocol maximizes performance for a given information rate. We demonstrate that in many cases the best control strategy is to probabilistically time-reverse the uncontrolled passive dynamics. Implementing this protocol approaches or saturates our bound across a wide range of applications. We showcase these results through applications to stochastic bit control, nonlinear particle localization, microbial navigation, and experimentally realized information engines. Our findings pave the way for the study of feedback control in any settings where limited information is a key constraint, suggest principled explanations for microbial behavior, and provide new insights into fundamental questions regarding the thermodynamic value of information.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.bio-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-18T04:52:27Z</published>
+    <arxiv:comment>7 pages, 5 figures, + 19 pages SI</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <author>
+      <name>Matthew P. Leighton</name>
+    </author>
+    <author>
+      <name>Jose M. Betancourt</name>
+    </author>
+    <author>
+      <name>Thierry Emonet</name>
+    </author>
+    <author>
+      <name>Benjamin B. Machta</name>
+    </author>
+    <author>
+      <name>Michael C. Abbott</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.14973v1</id>
+    <title>Pareto-optimal work extraction and the thermodynamic cost of precision in quantum information engines</title>
+    <updated>2026-07-16T13:28:49Z</updated>
+    <link href="https://arxiv.org/abs/2607.14973v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.14973v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study a finite-time quantum information engine in which a two-level system is measured by a quantum harmonic oscillator acting as a meter and where useful work is extracted conditionally on the measurement outcome. Using multi-objective optimisation, we find a Pareto-optimal trade-off between extractable work and its fluctuations and show that reducing fluctuations entails higher thermodynamic costs: greater information consumption, more engine cycles, longer operation time, and reduced average work output. In the limit of a highly accurate meter, we obtain the work distribution, its moments, and the Pareto front analytically. In this regime, the work statistics of the engine reduce to those of a qubit in contact with a single thermal bath. We further analyse the associated information flows by examining the mutual information and Fisher information, and show that the Pareto-optimal engine designs lie very close to local maxima of the latter with respect to the operation time of the device. Our results provide a compact description of the trade-offs between work, its fluctuations, and thermodynamic costs in quantum information engines.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-16T13:28:49Z</published>
+    <arxiv:primary_category term="quant-ph"/>
+    <arxiv:journal_ref>Quantum Science &amp; Technology 11, 0450e7 (2026)</arxiv:journal_ref>
+    <author>
+      <name>Jonas Berx</name>
+    </author>
+    <author>
+      <name>Ted Olander</name>
+    </author>
+    <author>
+      <name>Henning Kirchberg</name>
+    </author>
+    <arxiv:doi>10.1088/2058-9565/aec322</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/2058-9565/aec322" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.01404v2</id>
+    <title>First passage time for an underdamped harmonic oscillator and application to the power of an information engine</title>
+    <updated>2026-07-03T08:51:43Z</updated>
+    <link href="https://arxiv.org/abs/2607.01404v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.01404v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The distribution of the first passage time $t_{fp}$ for the position $x$ to overcome a threshold $x_B$ is calculated in an underdamped harmonic oscillator. The proof combines several approaches based on the determination of the eigenvalues of the Kramers differential operator for the intermediate and long time regimes and on a Hamiltonian approximation for the short times. The theoretical predictions are in excellent agreement with the results of an experiment on an underdamped micro-cantilever. The knowledge of the $t_{fp}$ distribution opens the way to several applications, among them the precise estimation of the power of information engines, which we have also experimentally checked.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-01T19:11:06Z</published>
+    <arxiv:comment>Companion letter to arXiv:2607.01405</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <author>
+      <name>Aubin Archambault</name>
+    </author>
+    <author>
+      <name>Caroline Crauste-Thibierge</name>
+    </author>
+    <author>
+      <name>Alberto Imparato</name>
+    </author>
+    <author>
+      <name>Sergio Ciliberto</name>
+    </author>
+    <author>
+      <name>Ludovic Bellon</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.30836v1</id>
+    <title>Partition-Guided Distance Saliency: Bridging Decision and Objective Spaces in Many-Objective Optimization</title>
+    <updated>2026-06-29T19:04:53Z</updated>
+    <link href="https://arxiv.org/abs/2606.30836v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.30836v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Explainability in Many-Objective Optimization (MaO) is currently hindered by the escalating complexity of the Pareto front, which renders the relationship between high-dimensional decision variables and objective outcomes increasingly opaque. As the number of objectives exceeds the limits of traditional visualization, decision-makers encounter a ``cognitive drought'' in identifying relevant trade-offs or specifying target regions without a priori knowledge. To bridge this interpretability gap, we introduce the {Partition-Guided Distance Saliency (PGDS)} framework, a novel XAI approach designed for continuous optimization landscapes. Our framework automates the explanation process through a three-stage pipeline that prioritizes geometric intuition over abstract rules. First, we employ a surrogate model that learns how geometric distances in the decision space map to proximity in the objective space. Second, to address the difficulty of manual target selection in high dimensions, the framework automatically partitions the objective landscape into distinct regions and identifies local ``Dominating Points'' to serve as automated targets for improvement. Third, we quantify how sensitive a solution's position is to each decision variable by measuring the distance shifts induced by perturbations to each variable. This allows PGDS to categorize features as either ``Drivers'' which facilitate convergence toward preferred regions, or ``Blockers'' which represent geometric constraints hindering further progress. Validation on 10-objective benchmarks and a physics-informed engineering problem (Welded Beam) demonstrates that PGDS provides differentiated, actionable insights that traditional visualization and rule-based XAI methods fail to provide.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.NE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-29T19:04:53Z</published>
+    <arxiv:comment>The 4th World Conference on eXplainable Artificial Intelligence 01-03 July, 2026 Fortaleza, Brazil Building transparent AI</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Cláudio Lúcio do Val Lopes</name>
+    </author>
+    <author>
+      <name>Flávio Vinícius Cruzeiro Martins</name>
+    </author>
+    <author>
+      <name>Elizabeth Fialho Wanner</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.20231v1</id>
+    <title>Thermodynamic Measure of Intelligence</title>
+    <updated>2026-06-18T13:41:35Z</updated>
+    <link href="https://arxiv.org/abs/2606.20231v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.20231v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Can intelligence be measured? We propose that intelligence can be defined as the lawful amplification of rare but valid futures: a system increases the probability of outcomes that would be unlikely under passive dynamics but remain admissible under the constraints of the domain. We start with the premise that an intelligent system must model the world and its own place within it. Because the system is part of the world it models, this leads naturally to recursive self-simulation: the system represents futures in which its own actions are part of the trajectory. Our central results give a necessity statement and a conditional near-sufficiency statement connecting this architecture to a precise thermodynamic measure of lawful amplification of rare-valid futures: high rare-valid lift is impossible unless the internal simulation identifies rare-valid futures with high fidelity; conversely, when rare-valid fidelity is high and the simulation contains an effective policy, the achievable lift approaches the actuation-limited optimum. Thus recursive self-simulation is not merely a plausible feature of intelligence but, under the stated assumptions, is necessary and nearly sufficient for high thermodynamic intelligence. The resulting framework makes intelligence measurable on a universal scale, from passive matter and feedback controllers, large language models, and humans as text generators to Maxwell-demon-like information engines.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.IT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nlin.AO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-18T13:41:35Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Ishanu Chattopadhyay</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.13500v1</id>
+    <title>Thermoelectric information engine driven by an autonomous Maxwell demon across quantum-to-classical transitions</title>
+    <updated>2026-06-11T15:51:08Z</updated>
+    <link href="https://arxiv.org/abs/2606.13500v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.13500v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study a three-terminal thermoelectric engine, focusing on the role of quantum coherence and information flow. A double-dot connects two reservoirs at different chemical potentials, while a third dot monitors their occupation via Coulomb interaction and can be interpreted as an autonomous Maxwell demon. Within the parameter range where the device operates as an engine, we identify conditions under which this interpretation holds. The system dynamics is described within a Redfield master equation that allows us to identify two distinct dynamical regimes with steady states well captured by suitable Lindblad approximations. These two regimes define a first quantum-to-classical transition controlled by the interdot tunneling strength. We further consider the effect of a phonon bath coupled to the double-dot, which induces a second quantum-to-classical transition by generating incoherent transport and decoherence in the small interdot tunneling regime. We identify a parameter region where phonon-induced decoherence suppresses both the coherent transport contribution and the information flow toward the monitoring dot, suggesting that coherence can enhance the demon mechanism in this regime. By tracking information and transport properties across these crossovers, our model shows how coherent tunneling, decoherence, and incoherent phonon-assisted transport compete in an autonomous information engine, while clarifying which thermodynamic Lindblad description is appropriate in each regime.</summary>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-11T15:51:08Z</published>
+    <arxiv:primary_category term="cond-mat.mes-hall"/>
+    <author>
+      <name>Maximiliano Bernal Santibañez</name>
+    </author>
+    <author>
+      <name>Felipe Barra</name>
+    </author>
+    <author>
+      <name>Jose Mondaca</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.24554v1</id>
+    <title>Manipulation of information flow and thermodynamic performance in nonreciprocal quantum dot information engines</title>
+    <updated>2026-05-23T12:43:28Z</updated>
+    <link href="https://arxiv.org/abs/2605.24554v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.24554v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Quantum information engines leverage information as a thermodynamic resource to facilitate energy conversion. In the operation of such engines, the information flow between the working substance and the controller is pivotal, however, strategies for its efficient manipulation remain largely unexplored. Here, we investigate an autonomous information engine based on a double-quantum-dot setup, where a downstream dot coupled to two reservoirs acts as the working substance, and an upstream dot coupled to a single reservoir serves as the controller. By extending the second law of thermodynamics to incorporate the effects of nonreciprocal couplings between the dots and their electronic reservoirs, we develop a thermodynamic framework that allows us to demonstrate that nonreciprocity can significantly modulate the inter-dot information flow, thereby providing a robust control mechanism. We show that the influence of nonreciprocity can be equivalently understood through a mapping to an effective reciprocal system upon a reparameterization of chemical potentials and the electron-electron coupling strength. We further analyze the impact of nonreciprocity on the engine's performance and operation regime. Our findings establish nonreciprocal coupling as an effective control knob for designing and optimizing quantum dot information engines, surpassing the capabilities of conventional reciprocal configurations.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-23T12:43:28Z</published>
+    <arxiv:comment>16 pages, 6 figures, comments are welcome</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <author>
+      <name>Hao Feng</name>
+    </author>
+    <author>
+      <name>Junjie Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.08331v1</id>
+    <title>Characterisation of the Thermoflow due to the Dry Nitrogen Flushing Scheme in the ATLAS Inner Tracker using Computational Fluid Dynamics</title>
+    <updated>2026-05-08T17:47:07Z</updated>
+    <link href="https://arxiv.org/abs/2605.08331v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.08331v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The planned High Luminosity upgrade to the Large Hadron Collider at CERN aims to increase the instantaneous luminosity peak to about 7.5 x 10^{34} cm^{-2}s^{-1}. The ATLAS detector will be extensively re-designed to meet the challenges of this upgrade. This paper focuses on the use of computational fluid dynamics to characterise the thermoflow in order to model the dry nitrogen flushing scheme in the Common Environmental Monitoring and Interlock System for the ATLAS Inner Tracker as part of the upgrade process. The Technical Design Report considers the possibility for the bi-phase CO2 coolant temperature to drop to as low as -55 degrees C in the case of a fault. The specification for the highest Relative Humidity within the ITk volume is therefore equivalent to a dew point temperature at or below -60 degrees C in order to prevent condensation which could damage the detector electronics. The design accommodates for humidity monitoring to detect the onset of such events and dry nitrogen flushing to remove moisture. Therefore, it is important to thoroughly understand all consequences of atmospheric air ingress due to air-leaks and/or air-ingress from the outlets due to the over-pressure. The computational fluid dynamics model presented in this study was used to provide quantitative and qualitative insight into the various operational and failure conditions, informing engineering design changes to optimise the flushing scheme and ensure that the ITk remains dry and within the design specification of the acceptable dew point range.</summary>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.acc-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-08T17:47:07Z</published>
+    <arxiv:comment>19 pages, 19 figures</arxiv:comment>
+    <arxiv:primary_category term="physics.ins-det"/>
+    <author>
+      <name>Muaaz Bhamjee</name>
+    </author>
+    <author>
+      <name>Matthew Connell</name>
+    </author>
+    <author>
+      <name>Simon Connell</name>
+    </author>
+    <author>
+      <name>Emmanuel Igumbor</name>
+    </author>
+    <author>
+      <name>Lerothodi Leeuw</name>
+    </author>
+    <author>
+      <name>Pedro Mafa</name>
+    </author>
+    <author>
+      <name>Marco Oriunno</name>
+    </author>
+    <author>
+      <name>Marcel Vreeswijk</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.15953v2</id>
+    <title>Finite-Time Thermodynamics of an Autonomous Information Machine</title>
+    <updated>2026-09-11T06:29:59Z</updated>
+    <link href="https://arxiv.org/abs/2604.15953v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.15953v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>While externally driven information engines are well understood, the thermodynamic constraints of their autonomous counterparts remain an open question. Here, we investigate the finite-time operation of an autonomous machine functioning as both an information eraser and a refrigerator, revealing that its irreversibility is bounded by the transient information geometry. Beyond steady-state boundaries, we map the landscape of optimal operation times across both functional modes, uncovering a unique synergistic regime where erasure power $P$ and efficiency $η$ increase simultaneously. Fundamentally, this performance is governed by a trade-off relation, $v(1-η)P/η\le D$, where $v$ is the operational speed and $D$ denotes an information-geometric distance. Our findings pave the way for optimizing fast autonomous information-energy conversion.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-17T11:15:47Z</published>
+    <arxiv:comment>6 pages,3 figures. Comments are welcome! For more relevant studies, refer to our homepage [https://yhmayyds.group/]</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Wanyan Chen</name>
+    </author>
+    <author>
+      <name>Miao Chen</name>
+    </author>
+    <author>
+      <name>Yu-Han Ma</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.29804v3</id>
+    <title>Optimal Control of a Mesoscopic Information Engine</title>
+    <updated>2026-04-09T14:58:02Z</updated>
+    <link href="https://arxiv.org/abs/2603.29804v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.29804v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We analytically solve the finite-time control problem of driving an overdamped particle via an optical trap under costly measurement. By formulating this mesoscopic information engine within the Partially Observable Markov Decision Process (POMDP) framework, we demonstrate that the underlying Linear-Quadratic-Gaussian (LQG) dynamics decouple the optimal measurement and driving protocols. We derive the optimal feedback control law for the trap placement, which recovers the discontinuous Schmiedl-Seifert driving protocol in the open-loop limit and extends it to any measurement scheduling. For a costly, binary (on/off) sensor, we evaluate the optimal measurement protocol and derive physical bounds on the maximum net gain that can be extracted from thermal fluctuations. We show the emergence of deadline-induced blindness, a phenomenon where all measurements cease as the deadline approaches regardless of their cost. Taking the infinite-horizon limit, we find the exact periodic measurement schedules for the steady state as a function of the measurement cost $C$ and derive the macroscopic velocity envelopes beyond which viscous drag forces the engine into a net-dissipative regime. Finally, we generalize the results to a variable-precision sensor.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-31T14:32:59Z</published>
+    <arxiv:comment>13 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <author>
+      <name>Emanuele Panizon</name>
+    </author>
+  </entry>
+</feed>

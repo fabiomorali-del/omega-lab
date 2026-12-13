@@ -1,0 +1,562 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/S1SfaK77RIbUDWan3t82Pvo/uJw</id>
+  <title>arXiv Query: search_query=all:"symbolic regression" AND all:benchmark&amp;id_list=&amp;start=0&amp;max_results=30</title>
+  <updated>2026-12-13T01:28:31Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22symbolic+regression%22+AND+all:benchmark&amp;start=0&amp;max_results=30&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>30</opensearch:itemsPerPage>
+  <opensearch:totalResults>240</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2612.12021v1</id>
+    <title>Interpretable AI for Physics-Constrained Reduced Density Matrix Functional Discovery</title>
+    <updated>2026-12-07T20:11:35Z</updated>
+    <link href="https://arxiv.org/abs/2612.12021v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.12021v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Quantum simulations of molecules and materials are becoming increasingly important in chemistry, physics, and materials science. Cost-effective methods that accurately capture electronic correlation effects are essential for describing systems with industrial and technological applications, such as catalysts and functional materials. Recently, reduced density matrix functional theory (RDMFT) has emerged as a promising approach for treating correlated systems, especially within the natural orbital functional (NOF) approximation. However, despite recent developments, accurately capturing all the electronic correlation effects remains an open challenge. To address this, we leverage parametrizations of the two-body reduced density matrix (2-RDM) based on NO occupation numbers, and develop two interpretable AI approaches, namely, large language model guided program search with CORDEL and ii) a symbolic regression protocol, named SyNOF. Both approaches aim to learn expressions for selected channels of the spin-summed two-particle cumulant and allow physical constraints during the search. By applying this framework to simple benchmarks, we find expressions for the 2-RDM coinciding with previously developed NOF. We discuss the current state of both approaches and their limitations, as well as future developments in both areas.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-07T20:11:35Z</published>
+    <arxiv:comment>20 pages, 12 figures</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Alexandre de Camargo</name>
+    </author>
+    <author>
+      <name>Isaac L. Huidobro-Meezs</name>
+    </author>
+    <author>
+      <name>Eloy Ramos-Cordoba</name>
+    </author>
+    <author>
+      <name>Mauricio Rodríguez-Mayorga</name>
+    </author>
+    <author>
+      <name>Rodrigo A. Vargas-Hernández</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.06056v1</id>
+    <title>Bio-CSM: Constitutive-Set Mechanics for Anisotropic Hyperelastic Biological Soft Tissues</title>
+    <updated>2026-12-03T16:50:17Z</updated>
+    <link href="https://arxiv.org/abs/2612.06056v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.06056v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Constitutive models are usually built from a limited set of mechanical tests, yet a good fit does not by itself determine the constitutive directions that control a complex structural response. We examine symbolic-regression (SR) constitutive candidates and their coupling to constitutive-set mechanics (CSM), using a pressurized, extended and twisted incompressible arterial tube as the benchmark throughout. Four SR-ranked families are screened against unchanged synthetic biaxial data and tolerances and compared with the original seven-term CSM library. Two are admissible: a linear-isotropic quadratic-fiber model (PLI-QF) and a shape-frozen Softplus model (SPI-QF); the exponential and log-cosh candidates are infeasible under the present tolerances. Two archived incompressible trial deformations serve as fixed witnesses. The resulting numerical fixed-witness potentials are complemented by conservative upper envelopes, constructed analytically from the archived interval occupation bounds of the CSM polynomial terms and an outward enclosure of the data-admissible coefficient set. The smallest upper envelope is 248.816280 N mm for the original data and 246.724741 N mm for the augmented data. A separate fiber-asymmetry perturbation is invisible to shear-free normal biaxial stress data but changes the energy of the twisted trial states. Stress-tangent tests, parameter-direction sensitivity diagnostics and a constructive polynomial lower minorant complete the assessment. The study distinguishes synthetic from experimental data, numerical evaluations from conditional certificates, and a feasible route to lower bounds from a new certified global lower bound, establishing a reproducible transfer protocol without claiming clinical tissue validation.</summary>
+    <category term="physics.comp-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-03T16:50:17Z</published>
+    <arxiv:comment>30 pages, 13 figures, 7 tables</arxiv:comment>
+    <arxiv:primary_category term="physics.comp-ph"/>
+    <author>
+      <name>Nasser Firouzi</name>
+    </author>
+    <author>
+      <name>Altaf Ahmad Lone</name>
+    </author>
+    <author>
+      <name>Timon Rabczuk</name>
+    </author>
+    <author>
+      <name>Xiaoying Zhuang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.01412v1</id>
+    <title>FinchGE: A Modular Python Library for Grammatical Evolution</title>
+    <updated>2026-12-01T09:44:40Z</updated>
+    <link href="https://arxiv.org/abs/2612.01412v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.01412v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Grammatical Evolution (GE) is an evolutionary algorithm that uses context-free grammars to map genotypes to well-structured solution phenotypes. Although GE is widely adopted in evolutionary computing research, the lack of sufficient flexibility and modularity in available libraries limits its further adoption. To address this issue, we introduce FinchGE, an open-source Python library with a modular architecture allowing customisation of algorithm definitions, search operators, and optimisation strategies. FinchGE also includes built-in utilities for experimentation with parallel execution and checkpointing support. We validated FinchGE against the established PonyGE2 framework on three symbolic regression benchmarks, finding no statistically significant difference in any of the 12 benchmark/initialiser comparisons. FinchGE is thoroughly documented and is available under the MIT license at https://github.com/finchGE/finchge, with documentation at https://finchge.readthedocs.io.</summary>
+    <category term="cs.NE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-01T09:44:40Z</published>
+    <arxiv:comment>21 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.NE"/>
+    <author>
+      <name>Sudarshan Pant</name>
+    </author>
+    <author>
+      <name>Michael O'Neill</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.38355v1</id>
+    <title>Data-derived extrapolation priors for post-hoc Pareto reranking in symbolic regression</title>
+    <updated>2026-11-27T23:08:56Z</updated>
+    <link href="https://arxiv.org/abs/2611.38355v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.38355v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Pareto-selection criteria for symbolic regression-PySR'score, MDL, EIC, and Ramlan et al.'s penalties-evaluate candidate equations rather than their agreement with observed data. We introduce DDEP, a post-hoc reranker that assesses candidate equations by comparing their boundary derivatives with local-polynomial estimates from training data at $\partial D$. We also formalise the Pareto-impostor configuration, which describes equations that appear optimal under conventional criteria but poorly represent the data.
+  On a 100-run SRBench ground-truth replication, DDEP shows no aggregate improvement over PySR (60% of runs achieve $R^2_{\mathrm{out}}&gt;0.5$ for both; target-level results: 7 wins, 3 ties, and 10 losses). Impostors are more prevalent in SRBench (49/100) than in our self-constructed benchmark (22/100), suggesting lower boundary-derivative discriminability in Feynman/Strogatz families rather than rarity of the targeted regime.
+  On a 100-run benchmark designed to contain impostors, DDEP outperforms PySR on 15/20 targets (sign test, $p=0.041$), increasing the fraction of runs with $R^2_{\mathrm{out}}&gt;0.5$ from 14% to 34%. It is statistically indistinguishable from MDL and Ramlan et al.'s method, but combining DDEP with MDL ($λ=0.1$) strictly Pareto-dominates the better parent in 20/100 runs, supporting the complementarity of their extrinsic and intrinsic signals. In multidimensional evaluation, axis-aligned DDEP performs comparably to MDL and PySR, whereas its random-direction variant underperforms MDL ($p=0.012$). We therefore identify multidimensional generalisation as a current scope limitation.</summary>
+    <category term="cs.SC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-27T23:08:56Z</published>
+    <arxiv:primary_category term="cs.SC"/>
+    <author>
+      <name>Thiémokho Fall</name>
+    </author>
+    <author>
+      <name>Yaé U. Gaba</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.34106v1</id>
+    <title>SysBio-SR: Benchmarking Symbolic Regression for Trajectory Fidelity and Mechanism Recovery in Systems Biology</title>
+    <updated>2026-11-25T10:12:20Z</updated>
+    <link href="https://arxiv.org/abs/2611.34106v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.34106v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Symbolic regression seeks to discover interpretable governing equations for dynamical systems from data. In systems biology, however, accurately reproducing system trajectories does not necessarily imply recovery of the underlying reaction mechanisms. Existing benchmarks evaluate numerical accuracy, expression complexity, or equation-level similarity, but not agreement between recovered reactions and reference mechanisms in biological systems. We introduce SysBio-SR, a benchmark of 198 literature-based biological ODE systems with reaction annotations spanning mass action, Michaelis--Menten, Hill, and complex kinetics. Trajectory fidelity is evaluated across all systems under in-distribution reconstruction and out-of-distribution (OOD) extrapolation, while mechanism recovery is assessed on the subset of 161 systems. We evaluate trajectory fidelity across 11 symbolic-discovery methods and assess mechanism recovery for three reaction-based methods. Joint analysis across systems highlights how severely trajectory-based evaluation overestimates true mechanism recovery. Motivated by these findings, we develop KineSelect, a framework that searches candidate reaction topologies under biologically grounded kinetic laws to select optimal mechanisms that balance trajectory fidelity with structural parsimony. Compared with the strongest baseline, KineSelect improves aggregate OOD extrapolation \(R^2\) by 19.2\% and overall reaction F1 score by 14.3\%.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-25T10:12:20Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Heng Rao</name>
+    </author>
+    <author>
+      <name>Dan Gao</name>
+    </author>
+    <author>
+      <name>Benjamin J Hoffman</name>
+    </author>
+    <author>
+      <name>Yu Gu</name>
+    </author>
+    <author>
+      <name>Zhenghao Liu</name>
+    </author>
+    <author>
+      <name>Ge Yu</name>
+    </author>
+    <author>
+      <name>Yang Cao</name>
+    </author>
+    <author>
+      <name>Minghan Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.30896v1</id>
+    <title>Distillation of a Normalising Flow into a Compact Symbolic Expression for Real-Time Anomaly Detection at the LHC Level-1 Trigger</title>
+    <updated>2026-11-23T15:59:27Z</updated>
+    <link href="https://arxiv.org/abs/2611.30896v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.30896v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>At the CERN Large Hadron Collider, anomaly detection techniques are becoming popular alternatives to traditional signature-aware new physics searches. For this approach to avoid any bias induced by the real-time event selection applied in the trigger system of ATLAS and CMS, it should be implemented before the first stage of selection, the Level-1 Trigger. This requires deciding to accept or reject each collision within a few microseconds, a latency budget that excludes the most expressive anomaly-detection models. Knowledge distillation has successfully addressed this issue by replacing a complex anomaly-detection model with a lighter student network. This work takes the compression one step further, distilling an anomaly detection model based on a normalising flow into an explicit mathematical formula. Using the SymbolNet symbolic-regression framework with adaptive pruning, the student is a learned functional form based on a chosen subset of the inputs, providing at once feature selection and compression through knowledge distillation. The final expression contains 577 operations and matches the teacher's discrimination on a test dataset, generalising to four benchmark new physics scenarios. Implemented on a Xilinx Virtex UltraScale+ VU13P FPGA, the symbolic student has a nine-cycle latency, corresponding to 42.8\,ns at the post-route maximum clock frequency, and uses 0.81\% of the device's LUTs and 0.44\% of its DSP slices.</summary>
+    <category term="hep-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-23T15:59:27Z</published>
+    <arxiv:primary_category term="hep-ex"/>
+    <author>
+      <name>Justin Bollhalder</name>
+    </author>
+    <author>
+      <name>Florencia Canelli</name>
+    </author>
+    <author>
+      <name>Valentina Guglielmi</name>
+    </author>
+    <author>
+      <name>Roope Oskari Niemi</name>
+    </author>
+    <author>
+      <name>Maurizio Pierini</name>
+    </author>
+    <author>
+      <name>Chang Sun</name>
+    </author>
+    <author>
+      <name>Francesco Vaselli</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.30886v1</id>
+    <title>Vitrify Exact Learning: exact differential equations, changes of variable and closed forms from numerical data</title>
+    <updated>2026-11-23T15:53:26Z</updated>
+    <link href="https://arxiv.org/abs/2611.30886v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.30886v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Symbolic regression searches a space of expression trees for a formula that fits data. Many functions of the sciences have no finite expression over the usual operations and still satisfy a linear differential equation with polynomial coefficients. Vitrify Exact Learning takes nu- merical values of a function and proceeds in three steps. It assumes that the function, in its own variable or after a change of variable or a pushforward of a density, is annihilated by an operator with polynomial coefficients. It finds that operator as the null vector of a matrix of weak-form measurements, in which the data are integrated against test functions and never differentiated, makes the coefficients exact, and tests the exact operator on data that the fit did not read against a noise level propagated from the data. It then solves the exact operator symbolically and keeps the closed form that matches the data. Each step has precedent; the combination takes values on an interval, from a quadrature, a float64 table or a sample, to an exact equation and a closed form. On noise-free benchmarks it recovers 45 of 53 classic targets, 108 of the 120 AI Feynman equations and 74.1% of the Feynman problems of SR- Bench, against 33, 69 and 55.8% for the best other programs, and 50 of 132 special-function targets generated after its code was frozen, against 23. From 40-digit values it returns Meijer G densities, hypergeometric forms for the deflection of light by a black hole, and Appell and Lauricella functions of two variables. With noise in several variables, with sparse data and for equations above fourth order it mostly returns no model.</summary>
+    <category term="cs.SC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-23T15:53:26Z</published>
+    <arxiv:primary_category term="cs.SC"/>
+    <author>
+      <name>Benedict Irwin</name>
+    </author>
+    <author>
+      <name>Alexander Mathiasen</name>
+    </author>
+    <author>
+      <name>Tom Etminan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.19542v1</id>
+    <title>Func-JEPA: Learning a Sobolev Space of Functions as Latent Vectors</title>
+    <updated>2026-11-14T18:11:45Z</updated>
+    <link href="https://arxiv.org/abs/2611.19542v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.19542v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Pretraining an encoder once and reusing it across tasks is a widespread approach in vision and language. However, neural symbolic mathematics still trains a dedicated sequence-to-sequence model for each task, so that no representation of a function is shared. In this work, we propose the Function Joint-Embedding Predictive Architecture (Func-JEPA, abbreviated f-JEPA): an encoder of mathematical functions, pretrained on their symbolic form, whose latent space imitates the Sobolev space H^1 and in which differentiation is a learned latent operator. The norm of a latent is computed exactly from the function, whereas its direction is learned to match Sobolev angles. The frozen encoder is then reused by lightweight modules for decoding, composition, integration, and regression from samples. The representation and four downstream tasks are evaluated within and outside the pretraining distribution. f-JEPA recovers exact formulas from noisy samples more often than the compared symbolic-regression methods, whereas computer algebra and task-specific models remain stronger on standard integration and differential-equation benchmarks.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.NA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-14T18:11:45Z</published>
+    <arxiv:comment>42 pages, 16 figures, 30 tables. Code: https://github.com/amorarc/Func-JEPA. Model and data: https://huggingface.co/amorarc/func-jepa</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Alejandro Moreno Arcas</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.17997v1</id>
+    <title>Symbolic Regression Fitting for Roche Lobe Radius</title>
+    <updated>2026-11-13T10:24:12Z</up
+
+... [OUTPUT TRUNCATED - 24,590 chars omitted out of 74,517 total] ...
+
+lies on strong assumptions that physical systems may violate. In this work, we develop a theory-grounded method and prove that under a set of permissive assumptions, the structural drivers and drift of stochastic delayed differential equations are identifiable. Our method outperforms others on a benchmark for driver identifiability, and on a second benchmark to evaluate physical consistency of the learned dynamics.</summary>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-29T16:22:19Z</published>
+    <arxiv:comment>46 pages, 2 figures</arxiv:comment>
+    <arxiv:primary_category term="stat.ML"/>
+    <author>
+      <name>Julien Boussard</name>
+    </author>
+    <author>
+      <name>Antoine Debouchage</name>
+    </author>
+    <author>
+      <name>Théo Saulus</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.35515v2</id>
+    <title>MechBench: Can AI Scientific Agents Discover Mechanisms Beyond Phenomenal Laws?</title>
+    <updated>2026-12-06T13:05:16Z</updated>
+    <link href="https://arxiv.org/abs/2609.35515v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.35515v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Scientific discovery requires not only recovering mathematical laws that describe observable behavior, but also identifying the mechanisms that generate them. Existing benchmarks for symbolic regression and scientific agents primarily evaluate phenomenal-law recovery, leaving mechanism discovery largely untested. We introduce MechBench, a benchmark that explicitly separates these two capabilities. Each task is defined by a mechanistic model, a structured set of scientifically meaningful relations whose joint consequences entail an observable phenomenal law, while agents receive only observational data and scientific context. We evaluate mechanism recovery through mechanism probes, which query internal scientific consequences that cannot be inferred from the phenomenal law alone. To reduce reliance on memorized textbook mechanisms, we construct unfamiliar variants through controlled, scientifically interpretable mutations of canonical mechanisms, and screen for mechanistic indistinguishability to exclude ambiguous instances admitting comparable competing mechanisms. Experiments across representative scientific agents reveal a substantial phenomenal--mechanism recovery gap: for Codex with GPT-5.6-sol, phenomenal-law accuracy reaches 35.00% on the Core-set while mechanism accuracy is only 13.75%, with mechanism recovery failing in 64.29% of cases where the phenomenal law is correctly recovered. The gap widens as mechanisms become increasingly mutated, and even providing the correct phenomenal law leaves mechanism recovery below 50%. These results reveal a substantial generalization gap in mechanistic reasoning and establish mechanism discovery as a distinct challenge beyond recovering observable scientific laws.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-28T16:08:19Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Zihan Yu</name>
+    </author>
+    <author>
+      <name>Jiadong Zhang</name>
+    </author>
+    <author>
+      <name>Jialin Cheng</name>
+    </author>
+    <author>
+      <name>Jingtao Ding</name>
+    </author>
+    <author>
+      <name>Yong Li</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.35113v1</id>
+    <title>SymbolicArena: A Unified Infrastructure for Benchmark Distillation and Dynamic Evaluation in Symbolic Regression</title>
+    <updated>2026-09-28T13:15:29Z</updated>
+    <link href="https://arxiv.org/abs/2609.35113v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.35113v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Symbolic regression (SR) seeks concise and interpretable mathematical expressions from data for scientific equation discovery. Existing SR benchmarks face a tradeoff between evaluation cost and benchmark validity. Repeated evaluation of large task pools is expensive, and compact benchmarks lack systematic evidence of preserved task diversity and algorithm discriminability. SymbolicArena provides a unified infrastructure for benchmark distillation and dynamic evaluation. The framework standardizes 664 heterogeneous tasks with executable ground truth expressions and distills the Full Task Set into Core50, a validated benchmark of 50 tasks. The distillation process preserves task coverage and algorithm discrimination under explicit balance constraints. SymbolicArena applies a unified execution protocol to heterogeneous SR algorithms and produces comparable outputs and search trajectories. Multi Axis Evaluation characterizes numerical quality, symbolic quality, and search behavior. Core50 reduces evaluation workload by 92.5% and maintains agreement with Full Task Set evaluations. Experiments show that SymbolicArena achieves 72.6% to 86.7% lower approximation error than alternative selectors, further supporting its fidelity to the Full Task Set. Evaluation reveals a substantial gap between numerical fitting and symbolic recovery across current SR methods, suggesting that reliable equation recovery remains an open challenge.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-28T13:15:29Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Ziwen Zhang</name>
+    </author>
+    <author>
+      <name>Xiju Wu</name>
+    </author>
+    <author>
+      <name>Yuheng Jing</name>
+    </author>
+    <author>
+      <name>Runxiang Wang</name>
+    </author>
+    <author>
+      <name>Boxiao Wang</name>
+    </author>
+    <author>
+      <name>Yifan Zang</name>
+    </author>
+    <author>
+      <name>Yifan Zhang</name>
+    </author>
+    <author>
+      <name>Yang Wang</name>
+    </author>
+    <author>
+      <name>Kai Li</name>
+    </author>
+    <author>
+      <name>Yifan Zhang</name>
+    </author>
+    <author>
+      <name>Huilin Xu</name>
+    </author>
+    <author>
+      <name>Jian Cheng</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.33594v2</id>
+    <title>SymbolicLM: Training Language Models as Symbolic Regressors</title>
+    <updated>2026-09-29T02:50:07Z</updated>
+    <link href="https://arxiv.org/abs/2609.33594v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.33594v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large Language Models (LLMs) have shown promising capabilities in scientific reasoning, yet scientific discovery ultimately requires deriving precise laws directly from observational data, known as Symbolic Regression (SR). This poses a challenge for LLMs due to the gap between probabilistic text generation and the exact structural requirements of SR. Existing approaches rely on complex external scaffolds, which are computationally expensive and separate symbolic reasoning from the model itself. To address this limitation, we propose to directly equip LLMs with symbolic regression capabilities through dedicated numerical-symbolic and physical supervision. We introduce PhysSymbArena, a large-scale benchmark containing over 160,000 equations and 1.8B tokens of numerical-symbolic data with physical descriptions, enabling systematic training and evaluation. Based on PhysSymbArena, we develop SymbolicLM, which enhances the symbolic regression ability of LLMs through mathematical and physical supervision. During inference, we further introduce SymbolicSGA, a refinement framework that leverages quantitative feedback to iteratively improve generated equations. Experiments on multiple symbolic regression benchmarks show that SymbolicLM substantially improves structural recovery while maintaining competitive numerical fitting performance. These results demonstrate that symbolic regression can be explicitly learned as an intrinsic capability of LLMs.</summary>
+    <category term="cs.CE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-27T14:11:20Z</published>
+    <arxiv:primary_category term="cs.CE"/>
+    <author>
+      <name>Jun Yao</name>
+    </author>
+    <author>
+      <name>Yingfan Hua</name>
+    </author>
+    <author>
+      <name>Ruikun Li</name>
+    </author>
+    <author>
+      <name>Shixiang Tang</name>
+    </author>
+    <author>
+      <name>Bin Liu</name>
+    </author>
+    <author>
+      <name>Wanli Ouyang</name>
+    </author>
+    <author>
+      <name>Yan Lu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.32597v1</id>
+    <title>Not Every Term Adds New Structure: Sobolev Novelty for Symbolic Regression</title>
+    <updated>2026-09-26T13:15:17Z</updated>
+    <link href="https://arxiv.org/abs/2609.32597v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.32597v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Symbolic regression (SR) aims to discover compact and meaningful mathematical equations from data, but searching the vast combinatorial space of symbolic structures remains challenging. Existing methods typically guide this process using expression-level objectives, such as fitting error, which assess a candidate equation as a whole but provide little information about whether an individual term contributes genuinely new structure or is largely redundant with the rest of the expression. We introduce \textbf{Sobolev Novelty}, a term-level measure of structural independence for symbolic equations. For each term, we construct an empirical Sobolev signature from its function values and exact derivatives over the observed inputs, and quantify how much of this behavior cannot be reconstructed by the remaining terms. We further derive a theory-calibrated threshold, yielding a principled and tuning-free criterion for identifying structurally novel terms. Using this threshold, 92.6\% of terms in benchmark ground-truth equations exhibit sufficient structural novelty, compared with only 38.3\% on average for expressions produced by 15 SR methods, revealing a substantial gap between scientific equations and current SR solutions. As a lightweight plug-in, Sobolev Novelty can be incorporated into diverse SR paradigms to support term pruning, search guidance, LLM feedback, and data selection, yielding consistent performance gains and demonstrating broad applicability.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-26T13:15:17Z</published>
+    <arxiv:comment>Code is available at https://github.com/CAS-CLab/Sobolev-Novelty</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Boxiao Wang</name>
+    </author>
+    <author>
+      <name>Kai Li</name>
+    </author>
+    <author>
+      <name>Yuheng Jing</name>
+    </author>
+    <author>
+      <name>Tianyi Liu</name>
+    </author>
+    <author>
+      <name>Chen Li</name>
+    </author>
+    <author>
+      <name>Yifan Zhang</name>
+    </author>
+    <author>
+      <name>Jian Cheng</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.28087v1</id>
+    <title>Discovery of fully efficient fault indicators along a data-based diagnosis process</title>
+    <updated>2026-09-23T13:24:46Z</updated>
+    <link href="https://arxiv.org/abs/2609.28087v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.28087v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The integration of model-based and data-driven paradigms provides a powerful framework for fault diagnosis by combining the interpretability of analytical redundancy relations, i.e., input-output relations that are used as diagnosis indicators in model-based diagnosis, with the adaptability of learning techniques. DT4X is a recent diagnosis algorithm that uses symbolic regression to generate multivariate relations leveraging some properties of analytical redundancy relations and uses them as split functions in a decision tree. However, its symbolic regression procedure optimizes only the separation between two selected classes at each node, often fragmenting the remaining classes and degrading both interpretability and diagnosis performance. This paper introduces DT4X+, an enhanced version of DT4X that modifies the construction of training sets and the symbolic-regression loss so that expressions separate the target classes while preserving the coherence of non-target classes. The resulting relations become fully consistent with ARR properties and lead to more informative splits, improved robustness, and better performance on dynamic-system datasets. Experiments conducted on several benchmark systems demonstrate the benefits of this enhanced formulation.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-23T13:24:46Z</published>
+    <arxiv:comment>Submission accepted to IFAC WC 2026 (waiting for publication)</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <arxiv:journal_ref>23rd IFAC World Congress (IFAC World Congress 2026), Aug 2026, Busan, South Korea</arxiv:journal_ref>
+    <author>
+      <name>Igor Bezmaternykh</name>
+      <arxiv:affiliation>INSA Toulouse</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Louise Travé-Massuyès</name>
+      <arxiv:affiliation>LAAS-DISCO, Comue de Toulouse, ANITI</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Elodie Chanthery</name>
+      <arxiv:affiliation>LAAS</arxiv:affiliation>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.26657v1</id>
+    <title>Agent-E2MD: Autonomous Translation of Interatomic Potential Equations into Physically Validated Pair Styles for Molecular Dynamics in LAMMPS</title>
+    <updated>2026-09-22T16:22:48Z</updated>
+    <link href="https://arxiv.org/abs/2609.26657v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.26657v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Interatomic potentials underpin MD and govern predictive atomistic-model fidelity for metals, semiconductors, oxides, liquids, and reactive systems. A potential has limited practical value until reliably implemented in production MD code. Slow, expertise-intensive implementation requires more than equation-to-C++ translation: it must select the neighbor-list architecture, evaluate and distribute many-body derivatives, manage interprocessor communication, and preserve host-code energy, force, and virial conventions. We introduce Agent-E2MD, a knowledge-guided agentic workflow that translates user-specified interatomic models into executable LAMMPS pair styles. It combines architectural classification, code generation, autonomous build-test-fix cycles, simulation execution, and hierarchical physical validation. We test Agent-E2MD on seven material-potential pairs: Lennard--Jones Ar, EAM/FS Ag, MEAM Bi, Tersoff Si, GAP Ni, ReaxFF C/H/N/O, and a recently developed Symbolic Regression EAM (Symb EAM) model for Al, currently unavailable in LAMMPS. Single-point results match reference energies and forces for all seven models. Five crystalline many-body benchmarks recover reference relaxed lattice properties, vacancy formation energies, and elastic constants. Ag, Bi, Si, and Ni are stable at finite temperature in nanosecond-scale simulations; ReaxFF extends validation to reactive dynamics with evolving bond order and charge equilibration. Results demonstrate that the software architecture for an interatomic potential can be inferred from its physical and mathematical structure. Agent-E2MD does not replace scientific judgment; it shifts users' effort from routine implementation to model definition, rigorous validation, and physical interpretation. The framework provides a practical, traceable bridge between emerging AI-driven potential discovery methods and production-scale atomistic simulations.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-22T16:22:48Z</published>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <author>
+      <name>Bilvin Varughese</name>
+    </author>
+    <author>
+      <name>Orcun Yildiz</name>
+    </author>
+    <author>
+      <name>Aditya Koneru</name>
+    </author>
+    <author>
+      <name>Henry Chan</name>
+    </author>
+    <author>
+      <name>Tom Peterka</name>
+    </author>
+    <author>
+      <name>Subramanian Sankaranarayanan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.20997v1</id>
+    <title>MOSAIC-SR: Transformer-Guided Symbolic Regression for Scientific Equation Recovery</title>
+    <updated>2026-09-17T18:52:15Z</updated>
+    <link href="https://arxiv.org/abs/2609.20997v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.20997v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Symbolic regression aims to recover closed-form equations from observations, providing interpretable models for scientific discovery. Existing approaches struggle to combine flexible structural search with efficient inference. Search-based methods can refine expression structure but often rely on costly combinatorial optimization with random initialization. Pretrained neural models generate formulas almost instantly, but their predictions often contain symbolic errors. We introduce MOSAIC-SR, which uses a pretrained Transformer to propose multiple initial sketches. These sketches initialize searches in several promising regions, avoiding random starts in the vast expression space. Each search jointly recovers structure and constants through scale-aware constant optimization and local symbolic repair. We evaluate MOSAIC-SR on the SRSD-Feynman dataset with and without dummy variables and on six additional benchmarks. MOSAIC-SR obtains the highest symbolic solution rate on every dataset while ranking among the top two methods in predictive accuracy. This advantage persists in the presence of irrelevant dummy inputs. The results show that learned priors can focus search on promising equation structures, and that numerical optimization and symbolic repair are important for recovery.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-17T18:52:15Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Peiyi Zheng</name>
+    </author>
+    <author>
+      <name>Yanming Kang</name>
+    </author>
+    <author>
+      <name>Hans De Sterck</name>
+    </author>
+    <author>
+      <name>Giang Tran</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.16526v1</id>
+    <title>Symbolic Ensemble Learning Enables Discovery of Fast Accurate Physics-Based Interatomic Potentials</title>
+    <updated>2026-09-15T02:19:10Z</updated>
+    <link href="https://arxiv.org/abs/2609.16526v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.16526v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Machine learning has transformed materials simulation by delivering force fields with ab initio accuracy, yet bridging the gap between high-dimensional regression and physical interpretability remains a grand challenge. Conventional analytical potentials offer transparency but often fail to capture the complexity of far-from-ground state regimes. Here, we introduce a hybrid symbolic-neural framework that unifies the interpretability of the Embedded Atom Method (EAM) with the adaptability of data-driven learning. Using Equation Learner Neural Networks (EqNNs) trained on density functional theory (DFT) data, we obtain interpretable models for aluminum through three distinct training protocols: random initialization trained via Monte Carlo Tree Search (MCTS) and gradient descent, and two transfer-learning strategies initialized from a copper potential - one employing MCTS followed by gradient descent, and the other using gradient descent only. We find that while all three resulting symbolic models achieve sub-10 meV/atom accuracy, they occupy distinct local minima in the functional landscape, exhibiting complementary trade-offs across phonon dispersion, surface energetics, and elastic response. By integrating these diverse functional forms through a weighted symbolic ensemble, we derive a composite potential that surpasses the fidelity of its constituent models. The resulting ensemble effectively mitigates individual biases, delivering superior consistency with DFT benchmarks across equation-of-state curvature, phonon spectra, and melting dynamics. This approach demonstrates that combining transfer learning with ensemble symbolic regression yields compact, transparent potentials capable of robust prediction across equilibrium and non-equilibrium states.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-15T02:19:10Z</published>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <author>
+      <name>Bilvin Varughese</name>
+    </author>
+    <author>
+      <name>Aditya Koneru</name>
+    </author>
+    <author>
+      <name>Adil Muhammad</name>
+    </author>
+    <author>
+      <name>Troy D. Loeffler</name>
+    </author>
+    <author>
+      <name>Sukriti Manna</name>
+    </author>
+    <author>
+      <name>Jan Michael Y. Carrillo</name>
+    </author>
+    <author>
+      <name>Orcun Yildiz</name>
+    </author>
+    <author>
+      <name>Thomas Peterka</name>
+    </author>
+    <author>
+      <name>Subramanian K. R. S. Sankaranarayanan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.14260v1</id>
+    <title>Recursive Self-Improvement LLM Agents for Inverter Dynamic Model Identification</title>
+    <updated>2026-09-13T03:42:24Z</updated>
+    <link href="https://arxiv.org/abs/2609.14260v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.14260v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This is a position paper. We demonstrate that recursive self-improvement (RSI) large language model (LLM) agents are a natural search engine for dynamic model identification of inverter-based resources (IBRs) whose internal controls are often proprietary and hidden from grid operators. White-box models provide physical transparency but require vendor disclosure; black-box models avoid this requirement but sacrifice interpretability; and existing grey-box approaches, including sparse and symbolic regression, are poorly suited to discovering feedback control architectures or incorporating control-engineering priors. Our position is that this gap can be alleviated by (1) restricting the search space to a typed vocabulary of standard control modules, including PI controllers, phase-locked loops (PLLs), low-pass filters, etc., composed under block-diagram grammar rules, and (2) using an RSI LLM agent to perform program search over candidate block-diagram models, guided by measured frequency-domain admittance data at the point of common coupling (PCC), while fitting the free parameters of each candidate by nonlinear least squares. We instantiate this position by adapting ThetaEvolve, an open-source program-evolution framework supporting in-context evolution and test-time learning, to inverter model discovery. In a proof-of-concept study on a grid-following (GFL) inverter benchmark, the RSI loop reduces the normalized root mean square error (NRMSE) of a naive open-loop model from 0.470 to 0.0435 and identifies a 15-module closed-loop structure that closely resembles the hidden ground-truth GFL controller.</summary>
+    <category term="eess.SY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-13T03:42:24Z</published>
+    <arxiv:comment>Presented at the 2026 IEEE Power &amp; Energy Society General Meeting, Agentic AI for Empowering Future Grid Operations panel</arxiv:comment>
+    <arxiv:primary_category term="eess.SY"/>
+    <author>
+      <name>Jie Feng</name>
+    </author>
+    <author>
+      <name>Xiaoyang Wang</name>
+    </author>
+    <author>
+      <name>Xin Chen</name>
+    </author>
+    <author>
+      <name>Yuanyuan Shi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.09273v1</id>
+    <title>Constant Maps and Exponentially Small Sectors in ABJM Bethe Observables</title>
+    <updated>2026-09-08T18:00:00Z</updated>
+    <link href="https://arxiv.org/abs/2609.09273v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.09273v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The topologically twisted index of ABJM theory captures the microscopic entropy of magnetically charged supersymmetric $\mathrm{AdS}_4$ black holes. Building on the companion Letter arXiv:2608.04107, which reconstructed the finite-rank twisted superpotential at the universal twist, we determine the finite-rank index using high-precision Bethe-vacuum data, physics-informed symbolic regression, and integer relations. The Hessian, effective dilaton, and one-loop factors encode information beyond the on-shell twisted superpotential.
+  The two observables share the same shifted rank. Within a declared finite class, we reconstruct the index constant map from the ABJM $S^3$ constant maps at levels $k$ and $k/2$, the constant map of the twisted superpotential, and elementary terms. We prove that it equals a convergent one-kernel integral for real $k&gt;0$, resumming the large-$k$ expansion, fixing a previously numerical constant, and yielding type-IIA coefficients at arbitrary genus. We also prove that the Clausen expression in arXiv:2608.04107 equals an alternating Euler sum and an absolutely convergent integral, giving closed evaluations for two rational-argument Euler-sum families.
+  At $k=1,2,4$, the exponentially suppressed sectors exhibit arithmetic structure. The reconstructed coefficients of the twisted superpotential obey a divisor-sum formula with a conjectural all-order Eichler-integral series associated with a weight-four Eisenstein form. The index coefficients reduce to two rational generators; one admits modular-product formulas reproducing every available coefficient and suggesting an all-order completion. Conditional on this continuation, modular transformations determine the nearest logarithmic singularity, radius of convergence, and leading coefficient growth. These results provide a finite-$N$ benchmark for quantum gravitational blocks and bulk black hole quantum entropy.</summary>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-08T18:00:00Z</published>
+    <arxiv:comment>80 pages, 8 figures</arxiv:comment>
+    <arxiv:primary_category term="hep-th"/>
+    <author>
+      <name>Seyed Morteza Hosseini</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.03352v1</id>
+    <title>Efficient Constant Optimization for Symbolic Regression with GPU-Accelerated Tree-Based Genetic Programming</title>
+    <updated>2026-09-03T04:20:27Z</updated>
+    <link href="https://arxiv.org/abs/2609.03352v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.03352v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Constant optimization refines the numerical coefficients of candidate expressions in tree-based genetic programming for symbolic regression. But its per-generation cost has led modern GPU-accelerated frameworks to omit it or restrict it to lightweight forms. We present a GPU-resident, batched Levenberg--Marquardt solver that optimizes constants across a structurally heterogeneous population of expression trees using a fixed number of population-wide CUDA launches per iteration. Reverse-mode automatic differentiation assembles the per-tree Jacobian in one backward sweep, making the dominant per-iteration cost independent of the number of constants per tree, and a double-precision delivery guard guarantees that returned constants are never worse than their initial values. On early-generation populations, the solver sustains up to $5.1{\times}10^{5}$ trees per second on an NVIDIA A100; at a GPU-saturated benchmark configuration it delivers roughly $9.9{\times}$ the throughput of Operon running on a 64-core EPYC 7763, while matching fp64-reference quality. Integrated in-process into EvoGP, the solver enables end-to-end search to recover governing equations on $10$ of $18$ constructed problems versus 0 for stock EvoGP. Our code is at https://github.com/TensorConv/CuSR.</summary>
+    <category term="cs.NE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-03T04:20:27Z</published>
+    <arxiv:comment>Accepted at the 30th Annual IEEE High Performance Extreme Computing Conference (HPEC 2026), 14-18 September 2026. To appear in IEEE Xplore</arxiv:comment>
+    <arxiv:primary_category term="cs.NE"/>
+    <author>
+      <name>Hao Mao</name>
+    </author>
+    <author>
+      <name>Xu Tony Liu</name>
+    </author>
+    <author>
+      <name>Shuai Lu</name>
+    </author>
+    <author>
+      <name>Peng Zhao</name>
+    </author>
+    <author>
+      <name>Wenzheng Jiang</name>
+    </author>
+    <author>
+      <name>Yuntian Chen</name>
+    </author>
+  </entry>
+</feed>

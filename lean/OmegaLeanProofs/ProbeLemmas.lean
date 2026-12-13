@@ -1,0 +1,21 @@
+import Mathlib
+open Filter Topology Set
+#check @ContinuousOn.sqrt
+#check @ContinuousOn.pow
+#check @ContinuousOn.div
+#check @ContinuousOn.div_const
+#check @ContinuousOn.add
+#check @ContinuousOn.mul
+#check @ContinuousOn.sub
+#check @ContinuousOn.comp
+#check @Continuous.comp_continuousOn
+#check @Real.continuous_exp
+#check @Real.continuous_cosh
+#check @Real.continuous_sin
+#check @Real.continuous_cos
+#check @continuousOn_id
+#check @continuousOn_const
+#check @ContinuousOn.inv₀
+#check @ContinuousOn.const_mul
+#check @ContinuousOn.mul_const
+#check @ContinuousOn.neg

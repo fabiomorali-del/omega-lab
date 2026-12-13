@@ -1,0 +1,473 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/AJgntikWp3Ogddji+5blUB5pOlw</id>
+  <title>arXiv Query: search_query=all:"Bekenstein-Hawking"&amp;id_list=&amp;start=0&amp;max_results=30</title>
+  <updated>2026-12-13T01:28:53Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22Bekenstein-Hawking%22&amp;start=0&amp;max_results=30&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>30</opensearch:itemsPerPage>
+  <opensearch:totalResults>1434</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2612.13853v1</id>
+    <title>Nonlinear dynamics of black-hole microstates</title>
+    <updated>2026-12-08T19:01:03Z</updated>
+    <link href="https://arxiv.org/abs/2612.13853v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.13853v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The fuzzball paradigm of string theory replaces the black-hole horizon with an ensemble of smooth, horizonless microstate geometries, accounting for the Bekenstein-Hawking entropy without singularities or information loss. For this picture to describe real black holes, microstates must not only share the charges of a black hole but also be dynamically viable, a question so far addressed only at the linear level. We perform the first nonlinear evolutions of black-hole microstate geometries in supergravity, combining numerical-relativity simulations of five-dimensional solitons with new solutions and an analytic turning-point criterion for their stability. All known non-supersymmetric solitons that share the charges of a black hole are unstable: their Kaluza-Klein bubble expands, migrates to a stable horizonless branch, or collapses into a black string, in some cases with universal growth rates and end states fixed by hidden dualities of the reduced theory. These fast, burst-like instabilities reveal the highly coherent nature of these states, which makes them poor models of long-lived black holes. We then construct and evolve axion-dressed topological stars in five-dimensional Einstein-Maxwell theory, which include, to our knowledge, the first non-supersymmetric microstate geometries that share the conserved charges of a black string and are radially stable. When ultracompact, they ring down with long-lived modes and echoes. Their Chern-Simons counterpart in minimal supergravity is analytical and lies just outside the black-string region. Unstable microstates emit strong monopolar scalar bursts, forbidden in General Relativity, which source a breathing-mode gravitational-wave signal potentially observable by current and future detectors. These results open a new frontier for numerical relativity in supergravity, from stability surveys of microstates to their binary coalescence.</summary>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.HE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-08T19:01:03Z</published>
+    <arxiv:comment>18 pages + appendices (29 total), 14 figures, 2 tables</arxiv:comment>
+    <arxiv:primary_category term="gr-qc"/>
+    <author>
+      <name>Alexandru Dima</name>
+    </author>
+    <author>
+      <name>Marco Melis</name>
+    </author>
+    <author>
+      <name>Paolo Pani</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.13646v1</id>
+    <title>Dynamical BTZ black holes surrounded by an anisotropic null fluid</title>
+    <updated>2026-12-08T18:29:33Z</updated>
+    <link href="https://arxiv.org/abs/2612.13646v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.13646v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We revisit dynamical BTZ black holes surrounded by a Type II anisotropic null fluid with tangential equation of state $p_{\perp}=wρ$. The solutions recover the three--dimensional Husain family and its static Kiselev--type counterpart. We complete the usual power--law parametrization by identifying a logarithmic branch at the resonant value $w=1$, corresponding to the charged--BTZ--type geometry, while $w=-1$ renormalizes the effective AdS curvature scale. We establish the energy conditions, curvature properties and trapping--horizon structure, and formulate dynamical horizon thermodynamics within the Kodama--Hayward framework, recovering the Bekenstein--Hawking entropy and distinguishing two quasilocal energy definitions. An exact first law is obtained in the static limit, where the matter parameter is interpreted as anisotropic hair. In the extended phase space, we derive the Joule--Thomson inversion law $T_i\propto P_i^{w/(1+w)}$ and establish an exact criterion relating the sign of the tangential pressure to the existence of maxima or minima along isenthalpic curves, with $w=0$ representing the marginal case.</summary>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-08T18:29:33Z</published>
+    <arxiv:comment>22 pages, 3 tables, 2 figures</arxiv:comment>
+    <arxiv:primary_category term="gr-qc"/>
+    <author>
+      <name>Gilberto Aguilar-Pérez</name>
+    </author>
+    <author>
+      <name>Cuauhtemoc Campuzano</name>
+    </author>
+    <author>
+      <name>Miguel Cruz</name>
+    </author>
+    <author>
+      <name>J. F. Saavedra</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.12710v1</id>
+    <title>The fate for the interior content of a Black Hole from one-quarter entropy area-law</title>
+    <updated>2026-12-08T08:18:27Z</updated>
+    <link href="https://arxiv.org/abs/2612.12710v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.12710v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper we continue investigations concerning the physical nature of the black hole entropy. In particular, in order to depict massless excitations (gravitons) leading to the one-quarter entropy area law, we use a mechanical statistical approach. As a first result, we obtain that, starting with a radiation field, we cannot exactly obtain the one-quarter factor in entropy area law. In the aforementioned framework, the correct black hole entropy is obtained only in the case where the internal temperature $T_i$, proportional to the Bekenstein-Hawking one, is such that $T_i\rightarrow 0$. As a consequence, according to other similar proposals in the literature, only a kind of Bose Einstein condensate (BEC) can exactly support the black hole entropy.</summary>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-08T08:18:27Z</published>
+    <arxiv:comment>Final version published on Annals of Physics</arxiv:comment>
+    <arxiv:primary_category term="gr-qc"/>
+    <arxiv:journal_ref>Annals of Physics 2024</arxiv:journal_ref>
+    <author>
+      <name>Stefano Viaggiu</name>
+    </author>
+    <arxiv:doi>10.1016/j.aop.2024.169836</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.aop.2024.169836" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.09307v1</id>
+    <title>Squashed Black Hole with Scalar Hair</title>
+    <updated>2026-12-06T01:58:40Z</updated>
+    <link href="https://arxiv.org/abs/2612.09307v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.09307v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We propose models that generate a black hole geometry with a horizon that has a general shape but is topologically homeomorphic to the two-dimensional sphere. The black hole also has scalar hair. We use the formulation of reconstruction, where we systematically construct a model, one of whose solutions is a given or assumed geometry, and use Einstein's gravity coupled with four scalar fields. The thermodynamics of the obtained black hole geometry is also investigated for the case that the spacetime is asymptotically Minkowski and static, but the horizon has a general shape. We find that the temperature is obtained from the surface gravity as usual, and the entropy is proportional to the area of the black hole horizon as in the Bekenstein-Hawking entropy, but the area is different from that in spherically symmetric black holes. Therefore, the relation between the temperature and the entropy is modified. If we identify the Arnowitt-Deser-Misner (ADM) mass with the thermodynamic energy, we find an apparent violation of the first law of thermodynamics. The violation may occur due to the contributions from the scalar hair, or the contribution of thermodynamic work by scalar fields. We also consider the geometry where the horizon, which is a null surface, has a curvature singularity. For the geometry, the temperature diverges although the entropy is finite.</summary>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-06T01:58:40Z</published>
+    <arxiv:comment>LaTeX 12 pages</arxiv:comment>
+    <arxiv:primary_category term="gr-qc"/>
+    <author>
+      <name>Shin'ichi Nojiri</name>
+    </author>
+    <author>
+      <name>Sergei D. Odintsov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.00142v1</id>
+    <title>AdS$_\mathbf{7}$ black holes with arbitrarily small isoperimetric ratio</title>
+    <updated>2026-11-30T19:00:18Z</updated>
+    <link href="https://arxiv.org/abs/2612.00142v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.00142v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The reverse isoperimetric inequality conjectures that Schwarzschild--AdS maximizes black hole entropy at fixed thermodynamic volume. We construct analytic counterexamples in seven-dimensional gauged supergravity with smooth compact spherical horizons, causal exteriors, and positive temperature and volume. For every nonzero dimensionless charge, a correlated limit of small rotation and small gauge coupling makes the isoperimetric ratio approach any prescribed value in $(0,1)$; its infimum is therefore zero. Proposed refinements incorporating angular momentum also fail. The volume uses the conventional variation of the gauge coupling, which also varies the linked matter couplings. Every counterexample has finite AdS radius and Bekenstein--Hawking entropy. Compactness and geometric regularity thus do not suffice to enforce the proposed entropy bounds.</summary>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-30T19:00:18Z</published>
+    <arxiv:comment>5 pages + 1 page end matter + 10 page supplement</arxiv:comment>
+    <arxiv:primary_category term="hep-th"/>
+    <author>
+      <name>Kevin Goldstein</name>
+    </author>
+    <author>
+      <name>Vishnu Jejjala</name>
+    </author>
+    <author>
+      <name>Suresh Nampuri</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.40904v1</id>
+    <title>A Bonnor dihole in a swirling universe: equilibrium of oppositely charged extremal black holes</title>
+    <updated>2026-11-30T10:58:31Z</updated>
+    <link href="https://arxiv.org/abs/2611.40904v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.40904v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present what is, to our knowledge, the first exact stationary Einstein--Maxwell solution describing a balanced pair of counterrotating extremal black holes with opposite electric and magnetic charges in a gravitational swirling background. An axial Ehlers transformation of the magnetostatic Bonnor dihole generates the horizon spins and the background swirl. Tuning the swirl strength removes conical singularities along the rotation axis. The balanced family has two continuous parameters. Its exterior is free of closed causal curves, and the metric and Maxwell field extend smoothly across both horizons. We give the explicit metric and electromagnetic potentials, compute the horizon charges and thermodynamic quantities, and verify the Smarr relation and the first law of black-hole thermodynamics along the balanced family. The complete near-horizon metric and Maxwell field match those of extremal dyonic Kerr--Newman, and the microscopic entropy computed through the Kerr/CFT correspondence reproduces the Bekenstein--Hawking entropy of each constituent.</summary>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-30T10:58:31Z</published>
+    <arxiv:comment>12 pages, 2 figures</arxiv:comment>
+    <arxiv:primary_category term="gr-qc"/>
+    <author>
+      <name>Hanjun Zou</name>
+    </author>
+    <author>
+      <name>Chenghao Yuan</name>
+    </author>
+    <author>
+      <name>Ruo-Cen Wu</name>
+    </author>
+    <author>
+      <name>Zhoujian Cao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.40866v2</id>
+    <title>Stochastic Thermodynamics of Black Hole Phase Transition in Extended Phase Space</title>
+    <updated>2026-12-07T06:45:33Z</updated>
+    <link href="https://arxiv.org/abs/2611.40866v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.40866v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Black holes provide one of the most profound arenas in which gravity and thermodynamics meet. In the extended phase space, they further exhibit phase transitions, criticality, and heat-engine cycles that closely resemble those of ordinary thermodynamic matter. Yet these behaviors have so far been formulated mainly at the macroscopic or ensemble level, leaving their fluctuations and irreversibility largely unexplored. Here, we present the first stochastic thermodynamic formulation of the black hole phase transitions in the extended phase space, grounded in a fully thermodynamic perspective and centered on their dynamical processes where fluctuations play a dominant role. We derive an integral fluctuation theorem and a Jarzynski-like equality, where the total entropy production can be identified as a sum of three contributions: the change in information entropy, the change in Bekenstein-Hawking entropy, and the entropy variation of the thermal bath. Moreover, we construct a stochastic Stirling black hole heat engine, whose efficiency can exceed the Carnot bound at the single-trajectory level. These theoretical predictions are validated through numerical simulations. Our framework establishes a direct bridge between conventional black hole thermodynamics and stochastic thermodynamics, offering new insights into black hole physics in the extended phase space.</summary>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-30T10:22:10Z</published>
+    <arxiv:primary_category term="gr-qc"/>
+    <author>
+      <name>Conghua Liu</name>
+    </author>
+    <author>
+      <name>Jin Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.34924v4</id>
+    <title>An algebraic quantization of gravity from the null cone</title>
+    <updated>2026-12-09T03:28:57Z</updated>
+    <link href="https://arxiv.org/abs/2611.34924v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.34924v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We propose a background independent quantization of vacuum general relativity on four dimensional Lorentzian spacetimes. Starting from first order gravity, we solve the constraints on intersecting null cones and obtain the reduced phase space at finite $G_N$. At fixed area we construct a Fock space from Gaussian wavefunctions of canonical pairs and prepare states whose span is dense in its radiative sector. Gravitational focusing renders their overlaps finite as we include arbitrarily short wavelengths at fixed $G_N$ and $\hbar$, even though expanding first in $G_N$ yields a loop divergence. We choose an extension to the full algebra by requiring the sum over intermediate states to reproduce amplitudes computed from the reduced action. This choice, which we check is consistent with our construction, yields a representation in which the algebra of observables generates a type I factor. For a macroscopic causal diamond of bounded size we derive from the null constraints a bound on the number of orthogonal graviton states at one loop. When $G_N$ and $\hbar$ are finite, we use diffeomorphism invariance of the Lorentzian path integral under gluing to show that its Hilbert space is finite dimensional. From the resulting Lorentzian trace formula, we obtain the Bekenstein Hawking entropy for marginally trapped surfaces and its logarithmic correction for large Schwarzschild black holes. We explicitly compute this correction to one loop using the Lorentzian replica trick, from which we predict the distribution of area eigenvalues and recover the coefficient Sen obtained from the Euclidean path integral. We end by deriving the semiclassical Einstein equations to one loop in the low energy limit.</summary>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-25T18:58:55Z</published>
+    <arxiv:comment>v3: 70 pages + appendices, 38 figures, calculation of one loop log correction spelled out in careful detail and included discussion of graviton S matrix; v2: 62 pages + appendices, 36 figures, role of gravitational focusing in UV finiteness made fully explicit, physical choice of state extension spelled out, and some technical details fleshed out; v1: 58 pages + appendices, 34 figures</arxiv:comment>
+    <arxiv:primary_category term="hep-th"/>
+    <author>
+      <name>Venkatesa Chandrasekaran</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.32438v1</id>
+    <title>Entanglement island and Page curve for one-sided rotating Kerr black holes</title>
+    <updated>2026-11-24T11:37:03Z</updated>
+    <link href="https://arxiv.org/abs/2611.32438v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.32438v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate the information paradox for one-sided asymptotically flat rotating Kerr black holes formed through gravitational collapse using the island prescription. Near the horizon, the dynamics of a scalar field can be described by an effective two-dimensional theory, which provides the framework for our analysis. We study how rotation affects the location of the island boundary $\partial I$, the Page time, and the scrambling time, treating non-extremal and extremal Kerr black holes separately. For non-extremal black holes, the emergence of an island prevents the unbounded growth of Hawking radiation entropy at late times and restores the unitary Page curve. We further find that the island boundary depends on the location of the cutoff surface, in contrast to the behaviour found for eternal Kerr black holes. In the extremal case, the late-time entanglement entropy of Hawking radiation approaches the Bekenstein-Hawking entropy of the extremal black hole. Our results demonstrate the important role of black hole geometry in determining the behaviour of entanglement entropy and suggest that the isla
+
+... [OUTPUT TRUNCATED - 20,471 chars omitted out of 70,398 total] ...
+
+ometry does not supply. Along a family of horizons labeled by $λ$, a relabeling of horizon points by a tangential field $v^A$ shifts the temperature-weighted entropy variation $\int T\partial_λ(dS)$ exactly by $-\int v^AD_AT dS$, so the horizon data determine it only when the temperature is uniform. We test this on two black holes in exact Brill-Lindquist data. At fixed physical masses each horizon area is independent of the separation through five relative orders; the low-order equilibrium force reported earlier comes from holding the bare parameters fixed instead. Weighting the redistribution of area by the nonuniform Noether-charge temperature gives a candidate repulsion equal to $(ν/8)(GM/r_{12})^3$ times the Newtonian attraction, for total mass $M$, symmetric mass ratio $ν$, and coordinate separation $r_{12}$. As a static interaction it would shift the third post-Newtonian coefficient of the circular-orbit binding energy by $5ν/48$, in conflict with general relativity. The identity resolves the conflict. Through fourth post-Newtonian order the candidate lies entirely in the dipole of the area distribution, which the uniform part of the companion's field generates as a Möbius map of the labels, and which vanishes in the area-balanced conformal frame, where the functional begins at fifth order with a coefficient that a further relabeling can still change. The marginally trapped tube of the data and the tidally deformed horizon of a post-Newtonian binary, both of which do supply an identification, transport no dipole at the order the candidate requires.</summary>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-19T13:09:41Z</published>
+    <arxiv:comment>26 pages, 3 figures, 1 table. Companion paper: "A Relabeling Obstruction to Transporting Horizon Entropy". Code and data: doi:10.5281/zenodo.23442562</arxiv:comment>
+    <arxiv:primary_category term="gr-qc"/>
+    <author>
+      <name>Zhi-Wei Wang</name>
+    </author>
+    <author>
+      <name>Samuel L. Braunstein</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.26981v1</id>
+    <title>Rotating Barrow entropy-inspired wormholes versus black holes: null trajectories, shadow morphology, and exotic matter</title>
+    <updated>2026-10-19T02:30:55Z</updated>
+    <link href="https://arxiv.org/abs/2610.26981v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.26981v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We construct a rotating traversable wormhole supported by a regular, entropy-inspired matter distribution and investigate its geometry, null geodesics, shadow morphology, and exotic matter content. We derive the geometry from the Barrow deformation of the Bekenstein--Hawking area law, characterized by an exponent $0&lt;n\le1$, which replaces point-like divergences with a regular matter profile. The resulting energy density is negative everywhere and scales as $ρ_B\propto-r^{-n-3}$, while the shape function smoothly satisfies the flare-out condition at the throat. We introduce slow rotation via $N(r,θ)=\exp[αJ^2\cos^2θ/r^2]$ and $ω(r)=2J/r^3$; both remain finite at the throat, ensuring a horizon-free, traversable geometry. Equatorial null geodesics yield a photon-sphere condition distinct from the standard black-hole relation. In the static limit, the photon sphere sits at the throat, $r_{\rm ph}=r_{\rm th}$; for slow rotation, the prograde branch moves to $r_{\rm ph}^2\simeq 6J$, while the retrograde branch is pushed toward the throat. The critical impact parameters are $\mathscr{B}_{\pm}\approx\pm r_{\rm ph}+2J/r_{\rm ph}$. For $M=1$, $r_{\rm th}=1$, $J/M^2=0.5$, this gives $r_{\rm ph}\approx1.732$, $\mathscr{B}_{+}\approx1.90$, $\mathscr{B}_{-}\approx-1.55$, and a fractional asymmetry $\mathcal{A}\approx0.10$. The weak and null energy conditions are violated, with the strongest violation near the throat, while the Barrow exponent controls the localization of exotic matter. The volume-integral quantifier $I_V$ remains finite when $r_{\rm th}^{n+1}=4M/[(n+2)π^{n/2}]$. Comparisons with Kerr and regular black holes indicate that shadow diameter alone may be degenerate, whereas photon-ring structure and rotational asymmetry provide complementary signatures capable of distinguishing this entropy-inspired wormhole from black-hole alternatives.</summary>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-19T02:30:55Z</published>
+    <arxiv:comment>16 pages, 5 figures, 4 tables</arxiv:comment>
+    <arxiv:primary_category term="gr-qc"/>
+    <author>
+      <name>A. Errehymy</name>
+    </author>
+    <author>
+      <name>G. Yergaliyeva</name>
+    </author>
+    <author>
+      <name>S. K. Maurya</name>
+    </author>
+    <author>
+      <name>B. Turimov</name>
+    </author>
+    <author>
+      <name>I. Ibragimov</name>
+    </author>
+    <author>
+      <name>J. Rayimbaev</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.17438v1</id>
+    <title>Evading the Swampland de Sitter Obstruction via Thermodynamic Duality-Induced Horizon Corrections in Unimodular Gravity</title>
+    <updated>2026-10-12T21:57:20Z</updated>
+    <link href="https://arxiv.org/abs/2610.17438v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.17438v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate the early-universe cosmological implications of Unimodular Gravity coupled to Power-Law Nonlinear Electrodynamics in the presence of quantum-corrected horizon thermodynamics derived from the principle of thermodynamic duality. By incorporating both logarithmic and inverse-area corrections to the Bekenstein-Hawking entropy, we derive modified Friedmann equations exhibiting novel $H^4$ and $H^6$ terms that represent genuine quantum gravity effects. We demonstrate that these higher-order corrections become dynamically significant in the high-energy regime of cosmic inflation, naturally modifying the slow-roll dynamics without requiring a fundamental inflaton potential. A comprehensive phase-space analysis reveals that the quantum corrections drive early-time de Sitter-like attractors, providing a robust mechanism for sustained inflationary expansion. Confronting the model with the Swampland program, we show that the correction factor $\mathcal{F}(H)$ modifies the effective slow-roll parameters, enabling the model to satisfy the Swampland de Sitter and Distance conjectures during the inflationary epoch. We calculate the inflationary observables, including the spectral index $n_s$ and the tensor-to-scalar ratio $r$, and demonstrate that the model's predictions are in excellent agreement with the Planck 2018 observational constraints. Our results suggest that thermodynamic duality-induced horizon corrections offer a viable and testable pathway for realizing successful inflation within a well-motivated quantum-gravitational framework.</summary>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-12T21:57:20Z</published>
+    <arxiv:comment>27 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="hep-th"/>
+    <author>
+      <name>Reza Baghbani</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.15970v1</id>
+    <title>Probing black holes extremality bounds with non-extensive entropies</title>
+    <updated>2026-10-11T22:53:35Z</updated>
+    <link href="https://arxiv.org/abs/2610.15970v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.15970v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Due to the importance of studying quantum-gravity-induced corrections to Einstein's theory of gravity, it is of interest to consider non-extensive entropies whose potential applications include identifying such corrections. In this Letter, we investigate possible corrections to a universal relation associated with the extremality bound of the mass of a black hole by employing entropies defined as functions of the Bekenstein-Hawking entropy.</summary>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-11T22:53:35Z</published>
+    <arxiv:comment>5 pages</arxiv:comment>
+    <arxiv:primary_category term="gr-qc"/>
+    <author>
+      <name>Javier Cancino</name>
+    </author>
+    <author>
+      <name>Roberto Santos-Silva</name>
+    </author>
+    <author>
+      <name>Pablo Carlos López Vázquez</name>
+    </author>
+    <author>
+      <name>Aldo Martínez-Merino</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.11616v1</id>
+    <title>Holographic dark energy from generalized entropies and extended infrared cut-offs</title>
+    <updated>2026-10-08T09:57:03Z</updated>
+    <link href="https://arxiv.org/abs/2610.11616v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.11616v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study holographic dark energy models constructed from generalized entropy functionals and local infrared cut-offs. Three entropies (Barrow and the three and five-parameter generalized entropies) are each combined with the Granda-Oliveros (GO) cut-off and two extensions, one adding a $γH^{-2}$ term and one a $γ\ddot{H}/H$ term, the latter raising the dark-energy evolution equation to second order. The nine resulting models are constrained against DESI DR2 BAO, Pantheon+ and a Planck compressed CMB likelihood through an MCMC analysis, and compared using the Akaike and Bayesian information criteria. The Hubble constant is stable across all models. The $H^{-2}$ term is unconstrained in every case, as it becomes relevant only in the far future, and never improves on the GO cut-off. The $\ddot{H}/H$ term, instead, is tightly constrained for Barrow and $S_5$, where it improves the fit substantially, but not for $S_3$. The best fit is obtained for Barrow entropy with the $\ddot{H}/H$ cut-off, yet the Barrow exponent remains compatible with zero in all cases. The data thus favour a higher-order infrared cut-off, while showing no significant evidence for a departure from the Bekenstein-Hawking area law. We also investigate the dark energy equation of state (EoS) of $S_3$ and $S_5$, discovering quintessence-like behavior and phantom crossing.</summary>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-08T09:57:03Z</published>
+    <arxiv:comment>21 pages, 11 figures</arxiv:comment>
+    <arxiv:primary_category term="gr-qc"/>
+    <author>
+      <name>Ke Chen</name>
+    </author>
+    <author>
+      <name>Simone D'Onofrio</name>
+    </author>
+    <author>
+      <name>Sergei D. Odintsov</name>
+    </author>
+    <author>
+      <name>Tanmoy Paul</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.39930v2</id>
+    <title>Large gaps and BTZ entropy in modular spectra with positive integer degeneracies</title>
+    <updated>2026-10-11T00:41:25Z</updated>
+    <link href="https://arxiv.org/abs/2609.39930v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.39930v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We construct modular-invariant torus partition functions with a unique vacuum, discrete energy levels and positive integer degeneracies by recursively repairing the Maloney--Witten--Keller modular completion of the Virasoro vacuum. Exact modular repairs and finite moment matching discretize successive spectral bands while preserving earlier levels and controlling convergence. For $c_L=c_R=c$ and $a=(c-1)/12$, the construction realizes primary dimension gaps $Δ_1=(1+κ)a$ for sufficiently small fixed $κ&gt;0$, and $Δ_1=a+δ$ for any fixed $δ\ge0$, at every sufficiently large real $c$. Every nonvacuum primary satisfies $h,\bar h\ge(c-1)/24$. In the fixed-$δ$ family, spectra can be chosen whose densities of states, smoothed with a fixed nonnegative normalized smooth kernel of compact support, match the correspondingly smoothed prediction of a single perturbative BTZ saddle through every fixed finite order in $1/c$. The count includes all spins and Virasoro descendants. Its logarithm reproduces the Bekenstein--Hawking entropy and its corrections at every fixed positive $E/c$, where $E=Δ-c/12$. This includes $0&lt;E&lt;c/12$, where thermal AdS dominates the canonical ensemble.</summary>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-30T15:14:42Z</published>
+    <arxiv:comment>47 pages + appendices</arxiv:comment>
+    <arxiv:primary_category term="hep-th"/>
+    <author>
+      <name>Chi-Ming Chang</name>
+    </author>
+    <author>
+      <name>Reiko Liu</name>
+    </author>
+    <author>
+      <name>Wen-Jie Ma</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.26575v1</id>
+    <title>Radial quantization of the Schwarzschild geometry: relational observables, evaporation, and remnant state</title>
+    <updated>2026-09-22T15:24:55Z</updated>
+    <link href="https://arxiv.org/abs/2609.26575v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.26575v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider the canonical quantization of the Schwarzschild geometry in a minisuperspace description based on a foliation with leaves labeled by the radial variable. This formulation remains regular across the Killing horizon. In this way, the resulting quantum theory admits a physical Hilbert space of states that solve the radial constraint equation and simultaneously describe the exterior and interior regions of the black hole. We discuss the construction of quantum relational observables, which act as gauge-invariant symmetric operators on the physical Hilbert space. In order to analyze quantum effects on the geometry, we construct a family of semiclassical intelligent states that saturate the Robertson-Schrödinger uncertainty relation for both the black-hole mass and the asymptotic Killing norm, while exhibiting small relative fluctuations. The expectation values of relational observables in these states admit a clear geometric interpretation, and they lead to an effective, quantum-corrected spacetime. In particular, we find that the position of the horizon may be shifted, depending on the correlation of the state. In addition, both the proper acceleration of a static observer and the horizon surface gravity are enhanced with respect to a classical Schwarzschild black hole with the same horizon area. Using the relation between surface gravity and temperature, we then obtain corrections to the thermodynamic properties of the black hole, leading to a logarithmically corrected Bekenstein-Hawking entropy. Finally, we discuss the definition of a state of minimal energy that could be interpreted as a stable remnant characterized by a finite horizon radius, suggesting a possible mechanism for preventing the complete evaporation of the black hole.</summary>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-22T15:24:55Z</published>
+    <arxiv:primary_category term="gr-qc"/>
+    <author>
+      <name>David Brizuela</name>
+    </author>
+    <author>
+      <name>Leonardo Chataignier</name>
+    </author>
+    <author>
+      <name>Mikel López-Escondrillas</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.21471v4</id>
+    <title>A Geodesic Route toward Holography beyond AdS: Tessellating the Schwarzschild Black Hole</title>
+    <updated>2026-12-01T13:04:09Z</updated>
+    <link href="https://arxiv.org/abs/2609.21471v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.21471v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We show that geodesic networks can perfectly tessellate a broad class of Riemannian geometries far beyond homogeneous manifolds, providing a representation of spatial geometry in which the areas of arbitrary smooth hypersurfaces are reproduced by weighted geodesic crossings. The Schwarzschild exterior and the Einstein--Rosen bridge furnish explicit black-hole realizations, with complete reconstruction of the bridge requiring both asymptotic boundaries. Building on this geometric structure, we construct partial entanglement entropy (PEE) tensor-network models beyond anti-de~Sitter (AdS) space. For Schwarzschild, these models realize the Bekenstein--Hawking area law and an Einstein--Rosen (ER) = Einstein--Podolsky--Rosen (EPR) picture, with horizon entropy and entanglement between the two asymptotic systems governed by the same throat area. They also provide a geometric foundation for a Ryu--Takayanagi-type entropy prescription. In this framework, geometric area and network entanglement capacity are expressed by the same crossing measure, making their connection manifest. Our results offer a geodesic-network perspective on gravitational geometry and a foundation for holographic models beyond AdS.</summary>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-18T08:18:27Z</published>
+    <arxiv:comment>33 pages, 4 figures; v2: references fixed; v3: figure updated; v4, presentation improved, references added</arxiv:comment>
+    <arxiv:primary_category term="hep-th"/>
+    <author>
+      <name>Shi Gu</name>
+    </author>
+    <author>
+      <name>Qiang Wen</name>
+    </author>
+    <author>
+      <name>Haocheng Zhong</name>
+    </author>
+    <author>
+      <name>Yiwei Zhong</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.18028v2</id>
+    <title>Central charge and black hole entropy for regular extremal black-bounce spacetimes</title>
+    <updated>2026-09-24T06:47:41Z</updated>
+    <link href="https://arxiv.org/abs/2609.18028v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.18028v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Bekenstein-Hawking entropy, proportional to one quarter of the horizon area, is fundamental in black hole thermodynamics and can also be understood via the AdS/CFT correspondence, such as the 3D BTZ black hole and 2D CFT. In this work, we adopt the Kerr/CFT approach to analyze the central charge and black hole entropy for regular extremal black-bounce spacetimes, including the counterparts of the Kerr, Kerr-Newman, and Reissner-Nordström black holes. These spacetimes are free of curvature singularities at $r=0$. We derive the near horizon geometries of these spacetimes and find that they exhibit enhanced symmetry, namely SL$(2,\mathbb{R})\times \mathrm{U}(1)$ or SL$(2,\mathbb{R}) \times \mathrm{SO}(3)$. By imposing appropriate boundary conditions, we analyze their asymptotic symmetry groups, which contain diffeomorphisms as well as the $\mathrm{U}(1)_{\rm gauge}$ symmetry arising from the electromagnetic field. We then extract the central charge from the charge algebra and evaluate the left-moving temperature of the Frolov-Thorne vacuum. It is worth emphasizing that in the black-bounce Kerr-Newman case, the central charge from the electromagnetic contribution vanishes. Furthermore, in the black-bounce Reissner-Nordström case, we uplift the 4D geometry to a 5D configuration by incorporating a $\mathrm{U}(1)$ gauge fiber. Our results show that the microscopic entropy calculated from the Cardy formula is consistent with the Bekenstein-Hawking entropy. This agreement suggests that the Kerr/CFT approach remains valid for certain regular spacetimes without curvature singularities, thereby providing a microscopic statistical understanding of black hole entropy.</summary>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-16T02:28:38Z</published>
+    <arxiv:comment>26 pages, references added</arxiv:comment>
+    <arxiv:primary_category term="hep-th"/>
+    <author>
+      <name>Xu Ye</name>
+    </author>
+    <author>
+      <name>Shan-Ping Wu</name>
+    </author>
+    <author>
+      <name>Yu-Kun Zhang</name>
+    </author>
+    <author>
+      <name>Shao-Wen Wei</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.13036v3</id>
+    <title>Thermodynamics of Lorentzian Taub-NUT spacetimes in Einstein-Gauss-Bonnet AdS gravity</title>
+    <updated>2026-10-16T16:03:19Z</updated>
+    <link href="https://arxiv.org/abs/2609.13036v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.13036v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the thermodynamics of Lorentzian Taub-NUT spacetimes in Einstein-Gauss-Bonnet AdS gravity in arbitrary even dimensions, constructed as $U(1)$ fibrations over Einstein-Kähler base manifolds. We compute the temperature from the surface gravity and the energy as the conserved charge associated with the stationary Killing vector using the off-shell Abbott-Deser-Tekin formalism. Within the same framework, we obtain the entropy as a horizon Noether charge. The result agrees with the Iyer-Wald formula and includes a Gauss-Bonnet correction to the Bekenstein-Hawking area law. Retaining the Misner strings whenever present, we formulate a first law of full cohomogeneity in which the NUT parameter varies independently of the horizon radius. This requires an additional NUT-related thermodynamic variable and its conjugate potential, which we determine explicitly. We also briefly discuss the static limit.</summary>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-11T16:34:04Z</published>
+    <arxiv:comment>v1: 20 pages, v2: Format changed. References added, v3: Accepted for publication in PRD</arxiv:comment>
+    <arxiv:primary_category term="hep-th"/>
+    <arxiv:journal_ref>Physical Review D 114, 104011 (2026)</arxiv:journal_ref>
+    <author>
+      <name>Borja Diez</name>
+    </author>
+    <arxiv:doi>10.1103/rzk9-9ssx</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/rzk9-9ssx" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.17588v1</id>
+    <title>First-Law Entropy and a Degenerate Extremal Remnant in a Minimal-Length Simpson--Visser-Type Regular Black Hole: Geometrothermodynamics, Phase Structure, and Observational Discriminants</title>
+    <updated>2026-09-11T00:47:17Z</updated>
+    <link href="https://arxiv.org/abs/2609.17588v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.17588v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We construct the first-law-consistent entropy of a geometrically minimal-length-deformed Schwarzschild spacetime, obtained via the areal-radius substitution $R(r)=\sqrt{r^{2}+\ell^{2}}$ on $r\in[0,+\infty)$ with $f(R)=1-2M/R$, whose nonvanishing Einstein tensor sources an effective geometric fluid with no classical matter counterpart. Integrating the first law gives $S=π[r_{h}R_{h}+\ell^{2}\ln((r_{h}+R_{h})/\ell)]$. This coincides in functional form with the semiclassical term found independently by Joshi and Joshi, but we fix its boundary condition $S(r_h=0)=0$ on independent physical grounds and adopt it, rather than the Bekenstein--Hawking area law, as the complete entropy of the model, building the free energy, geometrothermodynamics, and mode-stability analysis on it.
+  Evaporation, governed by the Helmholtz free energy $F(M)$, terminates at $M_{\min}=\ell/2$ in a previously unrecognised endpoint: a degenerate extremal regular black hole, where the regular centre coincides with a degenerate Killing horizon of quadratic order, $f\approx r^{2}/(2\ell^{2})$, at areal radius $\ell$, with $T_{H}\to 0$, $S\to 0$, $C\to 0^{+}$, and finite curvature everywhere; we display its Penrose--Carter structure for the first time.
+  The same entropy, with $\ell$, defines the equilibrium state space of a Legendre-invariant geometrothermodynamic (GTD) description whose curvature scalar diverges independently at the Davies-type transition $M^{*}=\ell/\sqrt{2}$ and at $M_{\min}$, a divergence with no counterpart in the minimal-length black hole literature, specific to a genuine horizon at $S=0$.
+  We embed this remnant within the observational discriminant noted qualitatively by Tsukamoto: exact shadow degeneracy combined with a measurable photon-ring flux enhancement $r_{n}=e^{-2π/a}&gt;e^{-2π}$, accessible to next-generation very-long-baseline interferometry.</summary>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-11T00:47:17Z</published>
+    <arxiv:primary_category term="gr-qc"/>
+    <author>
+      <name>T. Toghrai</name>
+    </author>
+    <author>
+      <name>N. Mansour</name>
+    </author>
+    <author>
+      <name>A. Daassou</name>
+    </author>
+    <author>
+      <name>R. Benbrik</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.17583v1</id>
+    <title>Non-equilibrium thermodynamics of an expanding Swiss-Cheese braneworld cosmology with a matter bounce</title>
+    <updated>2026-09-08T15:18:54Z</updated>
+    <link href="https://arxiv.org/abs/2609.17583v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.17583v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate the non-equilibrium thermodynamics of a Swiss-cheese (SC) braneworld universe. By employing Hayward's unified first law and the Clausius relation at the apparent horizon, we first show that the standard equilibrium treatment of the effective SC braneworld fluid, together with the usual Hawking temperature, reproduces the Bekenstein-Hawking area law without any braneworld correction to the entropy. This demonstrates that the brane quadratic energy density corrections cannot, by themselves, generate a modified entropy area relation within the equilibrium framework. We therefore formulate a non-equilibrium thermodynamic description in which deviations from the Bekenstein-Hawking entropy are accompanied by an internal entropy production term. For a general horizon entropy functional, we derive the corresponding entropy production rate and then specialize to a logarithmic and inverse area quantum-corrected entropy. The resulting irreversible contribution is expressed in terms of the Hubble parameter and its derivative. We apply the formalism to a nonsingular matter-bounce solution in the SC braneworld. During the expanding phase, the total entropy production remains positive satisfying the GSLT. Moreover, the late-time behavior of the second derivative of the total entropy becomes negative, indicating a decelerating entropy growth and an asymptotic approach toward thermodynamic equilibrium. Far from the bounce, the equation of state parameter $w \approx -1$, indicating a dark energy-dominated regime. Significant departures from $w = -1$ are confined to the bounce vicinity, where high energy braneworld corrections drive the nonsingular transition. Thus, the model naturally transitions from a high energy bounce into an asymptotic dark energy phase during late-time expansion.</summary>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-08T15:18:54Z</published>
+    <arxiv:primary_category term="gr-qc"/>
+    <author>
+      <name>Nasr Ahmed</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.08304v1</id>
+    <title>Particle Dynamics and Thermodynamics of a Charged-Like Hairy Black Hole in Extended Gravitational Decoupling</title>
+    <updated>2026-09-08T06:24:47Z</updated>
+    <link href="https://arxiv.org/abs/2609.08304v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.08304v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This work focuses on the analysis of particle dynamics and the thermodynamic properties associated with a particular branch of hairy black hole solutions. These solutions are obtained by using extended geometric deformation gravitational decoupling on the seed solution of the Schwarzschild solution. This resulting geometry satisfies the dominant energy condition and the condition $Q^{2}=2χ\ell M$. We analyze the motion of massive particles and photons in this geometry and the thermodynamics of this solution. In particular, for massless particles, we study the effective potential and determine the radii of the photon sphere and the shadow of the black hole. For massive particles, we calculate the specific energy and angular momentum of circular orbits, the ISCO, the radiative efficiency of an accretion disk, and representative particle trajectories. Finally, we investigate the thermodynamic properties of this hairy black hole geometry, including the Hawking temperature, the Bekenstein-Hawking entropy, and the heat capacity in the fixed-$(Q,\ell)$ ensemble.</summary>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-08T06:24:47Z</published>
+    <arxiv:comment>15 pages, 10 figures</arxiv:comment>
+    <arxiv:primary_category term="gr-qc"/>
+    <author>
+      <name>M. Zeeshan Gul</name>
+    </author>
+    <author>
+      <name>Ahmad Al-Badawi</name>
+    </author>
+    <author>
+      <name>J. Andrade</name>
+    </author>
+    <author>
+      <name>Sadia Zahid</name>
+    </author>
+  </entry>
+</feed>

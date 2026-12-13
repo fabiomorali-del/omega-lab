@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!-- new favicon config and versions by realfavicongenerator.net -->
+<link rel="apple-touch-icon" sizes="180x180" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/favicon-16x16.png">
+<link rel="manifest" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/site.webmanifest">
+<link rel="mask-icon" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/safari-pinned-tab.svg" color="#b31b1b">
+<link rel="shortcut icon" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/favicon.ico">
+<meta name="msapplication-TileColor" content="#b31b1b">
+<meta name="msapplication-config" content="images/icons/browserconfig.xml">
+<meta name="theme-color" content="#b31b1b">
+<!-- end favicon config -->
+<title>Search | arXiv e-print repository</title>
+<script defer src="https://static.arxiv.org/static/base/1.0.0a5/fontawesome-free-5.11.2-web/js/all.js"></script>
+<link rel="stylesheet" href="https://static.arxiv.org/static/base/1.0.0a5/css/arxivstyle.css" />
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    messageStyle: "none",
+    extensions: ["tex2jax.js"],
+    jax: ["input/TeX", "output/HTML-CSS"],
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+      processEscapes: true,
+      ignoreClass: '.*',
+      processClass: 'mathjax.*'
+    },
+    TeX: {
+        extensions: ["AMSmath.js", "AMSsymbols.js", "noErrors.js"],
+        noErrors: {
+          inlineDelimiters: ["$","$"],
+          multiLine: false,
+          style: {
+            "font-size": "normal",
+            "border": ""
+          }
+        }
+    },
+    "HTML-CSS": { availableFonts: ["TeX"] }
+  });
+</script>
+<script src='//static.arxiv.org/MathJax-2.7.3/MathJax.js'></script>
+<script src="https://static.arxiv.org/static/base/1.0.0a5/js/notification.js"></script>
+
+    
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="https://static.arxiv.org/static/design-system/latest/design-system-components.css">
+<link rel="stylesheet" href="https://static.arxiv.org/static/design-system/latest/fonts.css">
+  <link rel="stylesheet" href="https://static.arxiv.org/static/search/0.5.6/css/bulma-tooltip.min.css" />
+  <link rel="stylesheet" href="https://static.arxiv.org/static/search/0.5.6/css/search.css" />
+  <script
+    src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
+    integrity="sha256-k2WSCIexGzOj3Euiig+TlR8gA0EmPjuc79OEeY5L45g="
+    crossorigin="anonymous"></script>
+
+  <script src="https://static.arxiv.org/static/search/0.5.6/js/fieldset.js"></script>
+  <style>
+  radio#cf-customfield_11400 {
+    display: none;
+  }
+  /* Render the spinout .ds-site-footer standalone / full-bleed. search extends the
+     legacy base, whose bare wrapping <footer> (in base/base.html, outside any
+     overridable block — so it can't be removed from here) is styled by
+     arxivstyle.css with a grey background (hsl(0,0%,95%)) + 1em 2em padding,
+     boxing our warm-wash footer inside a second grey band. display:contents drops
+     the wrapper's box entirely (cleaner than zeroing individual properties) so
+     .ds-site-footer renders in its place; it inherits flex-shrink:0 from the same
+     legacy `footer` rule, so the sticky footer still works. Search-specific
+     legacy-base integration; the shared chrome CSS stays byte-identical to the SSOT. */
+  body > footer {
+    display: contents;
+  }
+  </style>
+
+  </head>
+  <body>
+  
+  
+  <header><a href="#main-container" class="is-sr-only">Skip to main content</a>
+    
+
+<div id="ds-announcement"></div>
+
+<script src="https://static.arxiv.org/static/design-system/latest/chrome/banner.js" defer></script>
+<script src="https://static.arxiv.org/static/design-system/latest/chrome/header.js" defer></script>
+<header class="ds-site-header ">
+  <a aria-hidden="true" tabindex="-1" href="https://arxiv.org/IgnoreMe" class="is-sr-only"></a>
+  <a href="https://arxiv.org/" class="ds-site-header-logo" aria-label="archive home">
+    <img src="https://static.arxiv.org/static/design-system/latest/logos/arxiv-logo.svg" alt="archive">
+  </a>
+  
+  <a id="ds-search-toggle" class="ds-site-header-search-link" href="https://arxiv.org/search" aria-controls="ds-search-overlay" aria-expanded="false">
+    <svg class="ds-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <circle cx="11" cy="11" r="8"/>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <span>Search</span>
+  </a>
+  
+  <button type="button" id="ds-nav-toggle" class="ds-site-header-nav-toggle"
+    aria-label="Open menu" aria-controls="ds-site-header-nav" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  
+  <nav class="ds-site-header-nav" id="ds-site-header-nav" aria-label="Main navigation">
+    <a href="https://arxiv.org/submit">Submit</a>
+    <a href="https://info.arxiv.org/about/donate.html">Donate</a>
+    <span class="ds-site-header-divider" aria-hidden="true"></span>
+    
+    <a href="https://arxiv.org/login" class="ds-site-header-login">Log in</a>
+  </nav>
+  
+  
+</header>
+
+<div class="ds-search-overlay" id="ds-search-overlay" hidden>
+  <div class="ds-search-overlay-panel" role="search">
+    <form method="GET" action="https://arxiv.org/search">
+      <label for="ds-search-input" class="is-sr-only">Search arXiv</label>
+      <input type="text" name="query" id="ds-search-input" class="ds-input" autocomplete="off"
+        placeholder="Search papers by title, author, abstract, or ID...">
+      <input type="hidden" name="searchtype" value="all">
+      <input type="hidden" name="source" value="header">
+    </form>
+    <p class="ds-hint">
+      Press Enter to search &middot; <a href="https://arxiv.org/search/advanced">Advanced search</a>
+    </p>
+  </div>
+</div>
+
+
+  </header>
+  <main class="container" id="main-container">
+    
+
+
+    
+  <div class="level is-marginless">
+    <div class="level-left">
+      <h1 class="title is-clearfix">
+    
+        Showing 1&ndash;11 of 11 results for all: <span class="mathjax">ER=EPR wormhole information entanglement</span>
+    
+</h1>
+    </div>
+    <div class="level-right is-hidden-mobile">
+      <!-- feedback for mobile is moved to footer -->
+      <span class="help" style="display: inline-block;"><a href="https://github.com/arXiv/arxiv-search/releases">Search v0.5.6 released 2020-02-24</a>&nbsp;&nbsp;</span>
+    </div>
+  </div>
+    <div class="content">
+      
+  <form method="GET" action="/search/"  aria-role="search">
+    
+
+    
+    <div class="field has-addons-tablet">
+      <div class="control is-expanded">
+        <label for="query" class="hidden-label">Search term or terms</label>
+        
+          <input class="input is-medium" id="query" name="query" placeholder="Search term..." type="text" value="ER=EPR wormhole information entanglement">
+        
+        
+      </div>
+      <div class="select control is-medium">
+        <label class="is-hidden" for="searchtype">Field</label>
+        <select class="is-medium" id="searchtype" name="searchtype"><option selected value="all">All fields</option><option value="title">Title</option><option value="author">Author(s)</option><option value="abstract">Abstract</option><option value="comments">Comments</option><option value="journal_ref">Journal reference</option><option value="acm_class">ACM classification</option><option value="msc_class">MSC classification</option><option value="report_num">Report number</option><option value="paper_id">arXiv identifier</option><option value="doi">DOI</option><option value="orcid">ORCID</option><option value="license">License (URI)</option><option value="author_id">arXiv author ID</option><option value="help">Help pages</option><option value="full_text">Full text</option></select>
+      </div>
+      <div class="control">
+          <button class="button is-link is-medium">Search</button>
+      </div>
+    </div>
+    <div class="field">
+      <div class="control is-size-7">
+        
+        <label class="radio">
+          <input checked id="abstracts-0" name="abstracts" type="radio" value="show"> Show abstracts
+        </label>
+        
+        <label class="radio">
+          <input id="abstracts-1" name="abstracts" type="radio" value="hide"> Hide abstracts
+        </label>
+        
+      </div>
+    </div>
+    <div class="is-clearfix" style="height: 2.5em"> 
+      <div class="is-pulled-right">
+        
+        <a href="/search/advanced?terms-0-term=ER%3DEPR+wormhole+information+entanglement&amp;terms-0-field=all&amp;size=50&amp;order=-announced_date_first">Advanced Search</a>
+        
+      </div>
+    </div>
+    <input type="hidden" name="order" value="-announced_date_first">
+    <input type="hidden" name="size" value="50">
+  </form>
+
+  
+
+  
+      
+<div class="level breathe-horizontal">
+  <div class="level-left">
+    <form method="GET" action="/search/">
+      <div style="display: none;">
+        
+          
+            <select id="searchtype" name="searchtype"><option selected value="all">All fields</option><option value="title">Title</option><option value="author">Author(s)</option><option value="abstract">Abstract</option><option value="comments">Comments</option><option value="journal_ref">Journal reference</option><option value="acm_class">ACM classification</option><option value="msc_class">MSC classification</option><option value="report_num">Report number</option><option value="paper_id">arXiv identifier</option><option value="doi">DOI</option><option value="orcid">ORCID</option><option value="license">License (URI)</option><option value="author_id">arXiv author ID</option><option value="help">Help pages</option><option value="full_text">Full text</option></select>
+          
+        
+          
+            <input id="query" name="query" type="text" value="ER=EPR wormhole information entanglement">
+          
+        
+          
+        
+          
+        
+          
+            <ul id="abstracts"><li><input checked id="abstracts-0" name="abstracts" type="radio" value="show"> <label for="abstracts-0">Show abstracts</label></li><li><input id="abstracts-1" name="abstracts" type="radio" value="hide"> <label for="abstracts-1">Hide abstracts</label></li></ul>
+          
+        
+      </div>
+      <div class="box field is-grouped is-grouped-multiline level-item">
+        <div class="control">
+          <span class="select is-small">
+            <select id="size" name="size"><option value="25">25</option><option selected value="50">50</option><option value="100">100</option><option value="200">200</option></select>
+          </span>
+          <label for="size">results per page</label>.
+        </div>
+        <div class="control">
+          <label for="order">Sort results by</label>
+          <span class="select is-small">
+            <select id="order" name="order"><option selected value="-announced_date_first">Announcement date (newest first)</option><option value="announced_date_first">Announcement date (oldest first)</option><option value="-submitted_date">Submission date (newest first)</option><option value="submitted_date">Submission date (oldest first)</option><option value="">Relevance</option></select>
+          </span>
+        </div>
+        <div class="control">
+          <button class="button is-small is-link">Go</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+      
+
+
+
+
+<ol class="breathe-horizontal" start="1"> 
+
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2510.04005">arXiv:2510.04005</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2510.04005">pdf</a>, <a href="https://arxiv.org/ps/2510.04005">ps</a>, <a href="https://arxiv.org/format/2510.04005">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="General Relativity and Quantum Cosmology">gr-qc</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="High Energy Physics - Theory">hep-th</span>
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Quantum Physics">quant-ph</span>
+          
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        <span class="search-hit mathjax">Wormhole</span>-Induced correlation: A Link Between Two Universes
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Liu%2C+Z">Zhilong Liu</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Liu%2C+W">Wentao Liu</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Liu%2C+X">Xiaofang Liu</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Wang%2C+J">Jieci Wang</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2510.04005v3-abstract-short" style="display: inline;">
+        Motivated by the profound connection between quantum mechanics and spacetime geometry, particularly the conjectured correspondence between <span class="search-hit mathjax">wormholes</span> and quantum&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2510.04005v3-abstract-full').style.display = 'inline'; document.getElementById('2510.04005v3-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2510.04005v3-abstract-full" style="display: none;">
+        Motivated by the profound connection between quantum mechanics and spacetime geometry, particularly the conjectured correspondence between <span class="search-hit mathjax">wormholes</span> and quantum <span class="search-hit mathjax">entanglement</span> as proposed in the <span class="search-hit mathjax">ER</span>=<span class="search-hit mathjax">EPR</span> framework, this study investigate the influence of <span class="search-hit mathjax">wormhole</span> geometries on quantum <span class="search-hit mathjax">information</span> extraction. We examine the correlation-specifically mutual <span class="search-hit mathjax">information</span> (MI) and <span class="search-hit mathjax">entanglement</span>-extracted by two Unruh-DeWitt (UDW) detectors from the quantum vacuum field in the presence of a BTZ <span class="search-hit mathjax">wormhole</span> featuring a null-like throat, also known as an Einstein-Rosen bridge. First, we analyze how the detector&#39;s position relative to the <span class="search-hit mathjax">wormhole</span> throat and the throat&#39;s size affect the extracted MI. Our results indicate that the <span class="search-hit mathjax">wormhole</span> enhances MI extraction, with maximal MI achieved when the detectors are located at specific image-symmetric points connected by the <span class="search-hit mathjax">wormhole</span>. By analyzing the behavior of the nonlocal contribution term and the classical noise term, it is found that the correlations extracted contain genuine non-classical components. This work highlights the feasibility of extracting quantum correlations through null-like <span class="search-hit mathjax">wormhole</span> geometries and provides a novel perspective for probing the potential relationship between spacetime topology and the nonlocal characteristics of quantum mechanics.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2510.04005v3-abstract-full').style.display = 'none'; document.getElementById('2510.04005v3-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 4 January, 2026; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 4 October, 2025;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> October 2025.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">9 pages, 7 figures</span>
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2507.05363">arXiv:2507.05363</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2507.05363">pdf</a>, <a href="https://arxiv.org/ps/2507.05363">ps</a>, <a href="https://arxiv.org/format/2507.05363">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="High Energy Physics - Theory">hep-th</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="General Relativity and Quantum Cosmology">gr-qc</span>
+          
+        </div>
+      
+        
+          <div class="is-inline-block" style="margin-left: 0.5rem">
+            <div class="tags has-addons">
+              <span class="tag is-dark is-size-7">doi</span>
+              <span class="tag is-light is-size-7"><a class="" href="https://doi.org/10.21468/SciPostPhys.21.4.081">10.21468/SciPostPhys.21.4.081 <i class="fa fa-external-link" aria-hidden="true"></i></a></span>
+            </div>
+          </div>
+        
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Evaporating universes
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Gupta%2C+D">Divij Gupta</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2507.05363v3-abstract-short" style="display: inline;">
+        &hellip;flat spacetimes. I use this formula to construct a holographic model of black hole evaporation in four-dimensional asymptotically flat spacetimes using Brill-Lindquist (BL) <span class="search-hit mathjax">wormholes</span>. The&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2507.05363v3-abstract-full').style.display = 'inline'; document.getElementById('2507.05363v3-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2507.05363v3-abstract-full" style="display: none;">
+        Recent work by Headrick, Sasieta and myself provides an extension of the HRT formula for asymptotically flat spacetimes. I use this formula to construct a holographic model of black hole evaporation in four-dimensional asymptotically flat spacetimes using Brill-Lindquist (BL) <span class="search-hit mathjax">wormholes</span>. The <span class="search-hit mathjax">wormhole</span> is interpreted via <span class="search-hit mathjax">ER</span>=<span class="search-hit mathjax">EPR</span> to represent the <s
+
+... [OUTPUT TRUNCATED - 19,299 chars omitted out of 69,226 total] ...
+
+universes. The analytic continuation of this contribution involves a quotient by $\mathbb{Z}_n$ replica symmetry, giving a cylinder connecting the two universes. When <span class="search-hit mathjax">entanglement</span> is large, this configuration has an effective description as a &#34;swap <span class="search-hit mathjax">wormhole</span>&#34;, a geometry in which the boundaries of the two universes are glued together by a &#34;swaperator&#34;. This description allows precise computation of a generalized entropy-like formula for <span class="search-hit mathjax">entanglement</span> entropy. The quantum extremal surface computing the entropy lives on the Lorentzian continuation of the cylinder/swap <span class="search-hit mathjax">wormhole</span>, which has a connected Cauchy slice stretching between the universes -- a realization of the <span class="search-hit mathjax">ER</span>=<span class="search-hit mathjax">EPR</span> idea. The new <span class="search-hit mathjax">wormhole</span> restores unitarity of quantum <span class="search-hit mathjax">information</span>.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2104.13383v1-abstract-full').style.display = 'none'; document.getElementById('2104.13383v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 27 April, 2021; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> April 2021.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">39 pages, 11 figures</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+          <span class="has-text-black-bis has-text-weight-semibold">Report number:</span>
+          YITP-21-39
+        
+
+        
+
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2005.00021">arXiv:2005.00021</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2005.00021">pdf</a>, <a href="https://arxiv.org/format/2005.00021">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="High Energy Physics - Theory">hep-th</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="General Relativity and Quantum Cosmology">gr-qc</span>
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="High Energy Physics - Phenomenology">hep-ph</span>
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Quantum Physics">quant-ph</span>
+          
+        </div>
+      
+        
+          <div class="is-inline-block" style="margin-left: 0.5rem">
+            <div class="tags has-addons">
+              <span class="tag is-dark is-size-7">doi</span>
+              <span class="tag is-light is-size-7"><a class="" href="https://doi.org/10.1016/j.aop.2021.168402">10.1016/j.aop.2021.168402 <i class="fa fa-external-link" aria-hidden="true"></i></a></span>
+            </div>
+          </div>
+        
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Non-local <span class="search-hit mathjax">Entanglement</span> and Fast Scrambling in De-Sitter Holography
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Geng%2C+H">Hao Geng</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2005.00021v4-abstract-short" style="display: inline;">
+        We study holographic <span class="search-hit mathjax">entanglement</span> and&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2005.00021v4-abstract-full').style.display = 'inline'; document.getElementById('2005.00021v4-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2005.00021v4-abstract-full" style="display: none;">
+        We study holographic <span class="search-hit mathjax">entanglement</span> and <span class="search-hit mathjax">information</span> scrambling in de-Sitter (dS) space in the context of the DS/dS correspondence. We find that our previously identified non-local <span class="search-hit mathjax">entanglement</span> structure of dS vacua can be extended out of the time-reflection symmetric slice. We extend the geometry to a two-sided configuration and calculate the zero-time mutual <span class="search-hit mathjax">information</span> between two intervals on different sides when there is a localized shock wave in the bulk. Interestingly, we find that the <span class="search-hit mathjax">information</span> scrambling time saturates the fast scrambler bound proposed by Sekino and Susskind and that the shock wave renders a <span class="search-hit mathjax">wormhole</span> to be traversable. Furthermore, we calculate a two-sided out-of-time-ordered correlator (OTOC) in the late time regime and we see that, before scrambling, it exponentially grows with an exponent whose value saturates the maximal bound of chaos proposed by Maldacena, Shenker and Stanford. At the end, we provide an explanation why the exponential growing of the late-time OTOC with the maximal bound of chaos saturated and the traversability of the <span class="search-hit mathjax">wormhole</span> are simple results of the non-local <span class="search-hit mathjax">entanglement</span> structure and point out that this is a realization of the <span class="search-hit mathjax">ER</span>=<span class="search-hit mathjax">EPR</span> proposal.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2005.00021v4-abstract-full').style.display = 'none'; document.getElementById('2005.00021v4-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 26 August, 2020; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 30 April, 2020;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> May 2020.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">24 pages, 10 figures. v2 A typo is corrected and references are added. v3 a revised version.v4 references added Comments are welcomed!</span>
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1911.03402">arXiv:1911.03402</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1911.03402">pdf</a>, <a href="https://arxiv.org/format/1911.03402">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="High Energy Physics - Theory">hep-th</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="General Relativity and Quantum Cosmology">gr-qc</span>
+          
+        </div>
+      
+        
+          <div class="is-inline-block" style="margin-left: 0.5rem">
+            <div class="tags has-addons">
+              <span class="tag is-dark is-size-7">doi</span>
+              <span class="tag is-light is-size-7"><a class="" href="https://doi.org/10.1007/JHEP03(2020)152">10.1007/JHEP03(2020)152 <i class="fa fa-external-link" aria-hidden="true"></i></a></span>
+            </div>
+          </div>
+        
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        <span class="search-hit mathjax">Information</span> Flow in Black Hole Evaporation
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Chen%2C+H+Z">Hong Zhe Chen</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Fisher%2C+Z">Zachary Fisher</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Hernandez%2C+J">Juan Hernandez</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Myers%2C+R+C">Robert C. Myers</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Ruan%2C+S">Shan-Ming Ruan</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1911.03402v2-abstract-short" style="display: inline;">
+        Recently, new holographic models of black hole evaporation have given fresh insights into the <span class="search-hit mathjax">information</span> paradox [arXiv:1905.08255, arXiv:1905.08762, arXiv:1908.10996]. In these models, the black hole evaporates into an auxiliary bath space after a quantum quench, wherein the holographic theory and the bath are joined. One particularly exciting development&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1911.03402v2-abstract-full').style.display = 'inline'; document.getElementById('1911.03402v2-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1911.03402v2-abstract-full" style="display: none;">
+        Recently, new holographic models of black hole evaporation have given fresh insights into the <span class="search-hit mathjax">information</span> paradox [arXiv:1905.08255, arXiv:1905.08762, arXiv:1908.10996]. In these models, the black hole evaporates into an auxiliary bath space after a quantum quench, wherein the holographic theory and the bath are joined. One particularly exciting development is the appearance of &#34;<span class="search-hit mathjax">ER</span>=<span class="search-hit mathjax">EPR</span>&#34;-like <span class="search-hit mathjax">wormholes</span> in the (doubly) holographic model of [arXiv:1908.10996]. At late times, the <span class="search-hit mathjax">entanglement</span> wedge of the bath includes the interior of the black hole. In this paper, we employ both numerical and analytic methods to study how <span class="search-hit mathjax">information</span> about the black hole interior is encoded in the Hawking radiation. In particular, we systematically excise intervals from the bath from the system and study the corresponding Page transition. Repeating this process ad infinitum, we end up with a fractal structure on which the black hole interior is encoded, implementing the uberholography protocol of [arXiv:1612.00017].
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1911.03402v2-abstract-full').style.display = 'none'; document.getElementById('1911.03402v2-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 22 July, 2020; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 8 November, 2019;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> November 2019.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">56 pages, 22 figures; v2: published version, minor typos corrected</span>
+    </p>
+    
+
+    
+
+    
+      <p class="comments is-size-7">
+        <span class="has-text-black-bis has-text-weight-semibold">Journal ref:</span>
+        JHEP03(2020)152
+      </p>
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1707.04354">arXiv:1707.04354</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1707.04354">pdf</a>, <a href="https://arxiv.org/format/1707.04354">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="High Energy Physics - Theory">hep-th</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="General Relativity and Quantum Cosmology">gr-qc</span>
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Quantum Physics">quant-ph</span>
+          
+        </div>
+      
+        
+          <div class="is-inline-block" style="margin-left: 0.5rem">
+            <div class="tags has-addons">
+              <span class="tag is-dark is-size-7">doi</span>
+              <span class="tag is-light is-size-7"><a class="" href="https://doi.org/10.1103/PhysRevD.98.046016">10.1103/PhysRevD.98.046016 <i class="fa fa-external-link" aria-hidden="true"></i></a></span>
+            </div>
+          </div>
+        
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Teleportation Through the <span class="search-hit mathjax">Wormhole</span>
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Susskind%2C+L">Leonard Susskind</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Zhao%2C+Y">Ying Zhao</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1707.04354v1-abstract-short" style="display: inline;">
+        <span class="search-hit mathjax">ER</span>=&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1707.04354v1-abstract-full').style.display = 'inline'; document.getElementById('1707.04354v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1707.04354v1-abstract-full" style="display: none;">
+        <span class="search-hit mathjax">ER</span>=<span class="search-hit mathjax">EPR</span> allows us to think of quantum teleportation as communication of quantum <span class="search-hit mathjax">information</span> through space-time <span class="search-hit mathjax">wormholes</span> connecting <span class="search-hit mathjax">entangled</span> systems. The conditions for teleportation render the <span class="search-hit mathjax">wormhole</span> traversable so that a quantum system entering one end of the ERB will, after a suitable time, appear at the other end. Teleportation requires the transfer of classical <span class="search-hit mathjax">information</span> outside the horizon, but the classical bit-string carries no <span class="search-hit mathjax">information</span> about the teleported system; the teleported system passes through the ERB leaving no trace outside the horizon. In general the teleported system will retain a memory of what it encountered in the <span class="search-hit mathjax">wormhole</span>. This phenomenon could be observable in a laboratory equipped with quantum computers.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1707.04354v1-abstract-full').style.display = 'none'; document.getElementById('1707.04354v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 13 July, 2017; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> July 2017.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">34 pages</span>
+    </p>
+    
+
+    
+
+    
+      <p class="comments is-size-7">
+        <span class="has-text-black-bis has-text-weight-semibold">Journal ref:</span>
+        Phys. Rev. D 98, 046016 (2018)
+      </p>
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1606.08444">arXiv:1606.08444</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1606.08444">pdf</a>, <a href="https://arxiv.org/format/1606.08444">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="High Energy Physics - Theory">hep-th</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="General Relativity and Quantum Cosmology">gr-qc</span>
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Quantum Physics">quant-ph</span>
+          
+        </div>
+      
+        
+          <div class="is-inline-block" style="margin-left: 0.5rem">
+            <div class="tags has-addons">
+              <span class="tag is-dark is-size-7">doi</span>
+              <span class="tag is-light is-size-7"><a class="" href="https://doi.org/10.1103/PhysRevD.95.024031">10.1103/PhysRevD.95.024031 <i class="fa fa-external-link" aria-hidden="true"></i></a></span>
+            </div>
+          </div>
+        
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Space from Hilbert Space: Recovering Geometry from Bulk <span class="search-hit mathjax">Entanglement</span>
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Cao%2C+C">ChunJun Cao</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Carroll%2C+S+M">Sean M. Carroll</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Michalakis%2C+S">Spyridon Michalakis</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1606.08444v3-abstract-short" style="display: inline;">
+        We examine how to construct a spatial manifold and its geometry from the <span class="search-hit mathjax">entanglement</span> structure of an abstract quantum state in Hilbert space. Given a decomposition of Hilbert space $\mathcal{H}$ into a tensor product of factors, we consider a class of &#34;redundancy-constrained states&#34; in $\mathcal{H}$ that generalize the area-law behavior for&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1606.08444v3-abstract-full').style.display = 'inline'; document.getElementById('1606.08444v3-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1606.08444v3-abstract-full" style="display: none;">
+        We examine how to construct a spatial manifold and its geometry from the <span class="search-hit mathjax">entanglement</span> structure of an abstract quantum state in Hilbert space. Given a decomposition of Hilbert space $\mathcal{H}$ into a tensor product of factors, we consider a class of &#34;redundancy-constrained states&#34; in $\mathcal{H}$ that generalize the area-law behavior for <span class="search-hit mathjax">entanglement</span> entropy usually found in condensed-matter systems with gapped local Hamiltonians. Using mutual <span class="search-hit mathjax">information</span> to define a distance measure on the graph, we employ classical multidimensional scaling to extract the best-fit spatial dimensionality of the emergent geometry. We then show that <span class="search-hit mathjax">entanglement</span> perturbations on such emergent geometries naturally give rise to local modifications of spatial curvature which obey a (spatial) analog of Einstein&#39;s equation. The Hilbert space corresponding to a region of flat space is finite-dimensional and scales as the volume, though the entropy (and the maximum change thereof) scales like the area of the boundary. A version of the <span class="search-hit mathjax">ER</span>=<span class="search-hit mathjax">EPR</span> conjecture is recovered, in that perturbations that <span class="search-hit mathjax">entangle</span> distant parts of the emergent geometry generate a configuration that may be considered as a highly quantum <span class="search-hit mathjax">wormhole</span>.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1606.08444v3-abstract-full').style.display = 'none'; document.getElementById('1606.08444v3-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 15 December, 2016; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 27 June, 2016;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> June 2016.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">37 pages, 5 figures. Updated notation, references, and acknowledgement</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+          <span class="has-text-black-bis has-text-weight-semibold">Report number:</span>
+          CALT 2016-15
+        
+
+        
+
+        
+      </p>
+    
+
+    
+      <p class="comments is-size-7">
+        <span class="has-text-black-bis has-text-weight-semibold">Journal ref:</span>
+        Phys. Rev. D 95, 024031 (2017)
+      </p>
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1308.0289">arXiv:1308.0289</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1308.0289">pdf</a>, <a href="https://arxiv.org/format/1308.0289">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="High Energy Physics - Theory">hep-th</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Cosmology and Nongalactic Astrophysics">astro-ph.CO</span>
+          
+        </div>
+      
+        
+          <div class="is-inline-block" style="margin-left: 0.5rem">
+            <div class="tags has-addons">
+              <span class="tag is-dark is-size-7">doi</span>
+              <span class="tag is-light is-size-7"><a class="" href="https://doi.org/10.1103/PhysRevD.89.066001">10.1103/PhysRevD.89.066001 <i class="fa fa-external-link" aria-hidden="true"></i></a></span>
+            </div>
+          </div>
+        
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Are <span class="search-hit mathjax">entangled</span> particles connected by <span class="search-hit mathjax">wormholes</span>? Support for the <span class="search-hit mathjax">ER</span>=<span class="search-hit mathjax">EPR</span> conjecture from entropy inequalities
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Gharibyan%2C+H">Hrant Gharibyan</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Penna%2C+R+F">Robert F. Penna</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1308.0289v1-abstract-short" style="display: inline;">
+        If spacetime is built out of quantum bits, does the shape of space depend on how the bits are <span class="search-hit mathjax">entangled</span>? The&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1308.0289v1-abstract-full').style.display = 'inline'; document.getElementById('1308.0289v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1308.0289v1-abstract-full" style="display: none;">
+        If spacetime is built out of quantum bits, does the shape of space depend on how the bits are <span class="search-hit mathjax">entangled</span>? The <span class="search-hit mathjax">ER</span>=<span class="search-hit mathjax">EPR</span> conjecture relates the <span class="search-hit mathjax">entanglement</span> entropy of a collection of black holes to the cross sectional area of Einstein-Rosen (<span class="search-hit mathjax">ER</span>) bridges (or <span class="search-hit mathjax">wormholes</span>) connecting them. We show that the geometrical entropy of classical <span class="search-hit mathjax">ER</span> bridges satisfies the subadditivity, triangle, strong subadditivity, and CLW inequalities. These are nontrivial properties of <span class="search-hit mathjax">entanglement</span> entropy, so this is evidence for <span class="search-hit mathjax">ER</span>=<span class="search-hit mathjax">EPR</span>. We further show that the <span class="search-hit mathjax">entanglement</span> entropy associated to classical <span class="search-hit mathjax">ER</span> bridges has nonpositive interaction <span class="search-hit mathjax">information</span>. This is not a property of <span class="search-hit mathjax">entanglement</span> entropy, in general. For example, the <span class="search-hit mathjax">entangled</span> four qubit pure state |GHZ_4&gt;=(|0000&gt;+|1111&gt;)/\sqrt{2} has positive interaction <span class="search-hit mathjax">information</span>, so this state cannot be described by a classical <span class="search-hit mathjax">ER</span> bridge. Large black holes with massive amounts of <span class="search-hit mathjax">entanglement</span> between them can fail to have a classical <span class="search-hit mathjax">ER</span> bridge if they are built out of |GHZ_4&gt; states. States with nonpositive interaction <span class="search-hit mathjax">information</span> are called monogamous. We conclude that classical <span class="search-hit mathjax">ER</span> bridges require monogamous <span class="search-hit mathjax">EPR</span> correlations.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1308.0289v1-abstract-full').style.display = 'none'; document.getElementById('1308.0289v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 1 August, 2013; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> August 2013.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">11 pages, 4 figures</span>
+    </p>
+    
+
+    
+
+    
+      <p class="comments is-size-7">
+        <span class="has-text-black-bis has-text-weight-semibold">Journal ref:</span>
+        Phys. Rev. D 89, 066001 (2014)
+      </p>
+    
+  </li>
+
+</ol>
+
+
+  
+
+
+      <div class="is-hidden-tablet">
+        <!-- feedback for mobile only -->
+        <span class="help" style="display: inline-block;"><a href="https://github.com/arXiv/arxiv-search/releases">Search v0.5.6 released 2020-02-24</a>&nbsp;&nbsp;</span>
+      </div>
+    </div>
+
+  </main>
+  <footer>
+    <footer class="ds-site-footer">
+  <div class="ds-site-footer-grid">
+    <div class="ds-site-footer-main">
+      <div class="ds-site-footer-ack">
+        We gratefully acknowledge support from our <a href="https://info.arxiv.org/about/major_funders.html"><strong>major funders</strong></a>,
+        <a href="https://info.arxiv.org/about/ourmembers.html"><strong>member institutions</strong></a><span class="ack-member-inline" hidden>, <strong></strong></span>,
+        and all contributors.
+      </div>
+      <nav class="ds-site-footer-links" aria-label="Site navigation">
+        <a href="https://info.arxiv.org/about">About</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help">Help</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/contact.html">Contact</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/subscribe.html">Subscribe</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/license/index.html">Copyright</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/policies/privacy_policy.html">Privacy</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/web_accessibility.html">Accessibility</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://status.arxiv.org/" target="_blank" rel="noopener noreferrer">Operational Status<span class="is-sr-only"> (opens in new tab)</span></a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+  </footer>
+  <script src="https://static.arxiv.org/static/base/1.0.0a5/js/member_acknowledgement.js"></script>
+  </body>
+</html>

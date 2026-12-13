@@ -1,0 +1,164 @@
+{
+ "pysr2_api": [
+  {
+   "t": "pysr.ai",
+   "u": "https://pysr.ai/v2.7.0/options.md",
+   "d": "## Operators\nA list of operators can be found on the [operators page](operators.md).\nOne can define custom operators in Julia by passing a string:\n```python\n...\n```\n...\nOne can limit the complexity of"
+  },
+  {
+   "t": "API Reference | PySR",
+   "u": "https://pysr.ai/dev/api",
+   "d": "API Reference | PySR\n# API Reference ​\n...\n### The Algorithm ​\n#### Creating the Search Space ​\nList of strings for binary operators used in the search.\nSee the operators page for more details.\n...\n- "
+  },
+  {
+   "t": "pysr",
+   "u": "https://pypi.org/project/pysr/2.7.0/",
+   "d": "# pysr 2.7.0\n...\n- → Documentation\n...\nbinary_operators=[\"+\", \"*\"],\nunary_operators=[\n\"cos\",\n\"exp\",\n\"sin\",\n\"inv(x) = 1/x\",\n# ^ Custom operator (julia syntax)\n],\nextra_sympy_mappings={\"inv\": lambda x: "
+  },
+  {
+   "t": "pysr.ai",
+   "u": "https://pysr.ai/v2.7.2/api.md",
+   "d": "---\n# API Reference\n...\nList of strings for binary operators used in the search.\n...\n* **`operators`**\nGeneric operators by arity (number of arguments).\nKeys are integers\nrepresenting arity, values ar"
+  },
+  {
+   "t": "PySRDiscover Mathematical Laws from Data",
+   "u": "https://pysr.ai/v2.7.1/",
+   "d": "Customize everything: operators, loss functions, complexity, input types, optimizer, and more.\n...\nView /v2.7.1/llms.txt for optimized Markdown documentation, or /v2.7.1/llms-full.txt for full documen"
+  }
+ ],
+ "operon_paper": [
+  {
+   "t": "GECCO'2022 Symbolic Regression Competition: Post-Analysis of the Operon Framework",
+   "u": "https://dl.acm.org/doi/pdf/10.1145/3583133.3596390",
+   "d": "GECCO'2022 Symbolic Regression Competition: Post-Analysis of the Operon Framework\n...\nPost-analysis of the Operon Framework\n...\nABSTRACT\nOperon is a C++ framework for symbolic regression with the abil"
+  },
+  {
+   "t": "Contemporary Symbolic Regression Methods and their Relative Performance",
+   "u": "https://ar5iv.labs.arxiv.org/html/2107.14351",
+   "d": "# Contemporary Symbolic Regression Methods and their Relative Performance\nWilliam La Cava^*^^*^thanks: corresponding author Affiliation: Institute for Biomedical Informatics Affiliation: University of"
+  },
+  {
+   "t": "1",
+   "u": "https://arxiv.org/pdf/2304.01117v1",
+   "d": "1\n# Interpretable Symbolic Regression for Data Science: Analysis of the 2022 Competition\n...\nD. L. Randall x, P. Kamienny xi, H. Zhang xii, G. Dick xiii, A. Simon xiv, B. Burlacu¶, Jaan Kasak xv, Meer"
+  },
+  {
+   "t": "Enhancing Symbolic Regression with Quality-Diversity and Physics-Inspired Constraints",
+   "u": "https://arxiv.org/html/2503.19043",
+   "d": "## References\n- Burlacu et al. (2020) B.\nBurlacu, G. Kronberger, and M. Kommenda.\nOperon C++: an efficient genetic programming framework for symbolic regression.\nIn *Proceedings of the 2020 Genetic an"
+  },
+  {
+   "t": "rEGGression: an Interactive and Agnostic Tool for the ...",
+   "u": "https://arxiv.org/html/2501.17859v1",
+   "d": "The supported algorithms are:\n- **Operon (Burlacu et al., 2020)::**\nan efficient implementation of genetic programming for symbolic regression in C++ with state-of-the-art results (de Franca et al., 2"
+  }
+ ],
+ "sindy_pde": [
+  {
+   "t": "Data-driven discovery of the equations of turbulent ...",
+   "u": "https://arxiv.org/html/2505.10109v1",
+   "d": "In the former case, a weak-form implementation pySINDy is used.\n...\nThe methods we use are the pySINDy implementation of the Sparse Identification of\nNonlinear Dynamics (SINDy) algorithm\nand the Spars"
+  },
+  {
+   "t": "PySINDy: A comprehensive Python package for robust sparse system identification",
+   "u": "https://joss.theoj.org/papers/10.21105/joss.03994.pdf",
+   "d": "# PySINDy: A comprehensive Python package for robust sparse system identification\n...\n**Submitted:** 21 October 2021\n**Published:** 29 January 2022\n...\n## Summary\nPySINDy is a Python package that prov"
+  },
+  {
+   "t": "pysindy",
+   "u": "https://pypi.org/project/pysindy",
+   "d": "pysindy · PyPI\n# pysindy 2.0.0\nReleased: Aug 22, 2025\nSparse Identification of Nonlinear Dynamics\n...\n(2021), SINDy-PI from Kaheman et al. (2020), PDE-FIND from Rudy et al. (2017), and so on.\n...\n…\nTh"
+  },
+  {
+   "t": "Feature Overview - PySINDy - Read the Docs",
+   "u": "https://pysindy.readthedocs.io/en/latest/examples/1_feature_overview/example.html",
+   "d": "Feature Overview — pysindy 2.1.1.dev50+g3518a9b7f documentation\n- - - Feature Overview\n...\nThis notebook provides a simple overview of the basic functionality of PySINDy.\n...\n### PDEFIND Feature Overv"
+  },
+  {
+   "t": "pysindy 2.0.0rc2",
+   "u": "https://pypi.org/project/pysindy/2.0.0rc2/",
+   "d": "# pysindy 2.0.0rc2\nSparse Identification of Nonlinear Dynamics\n...\n**PySINDy** is a sparse regression package with several implementations for the Sparse Identification of Nonlinear Dynamical systems "
+  }
+ ],
+ "srbench_2025": [
+  {
+   "t": "Call for Action: Towards the Next Generation of Symbolic Regression Benchmark",
+   "u": "https://arxiv.org/html/2505.03977",
+   "d": "In this work, we present an updated version of SRBench.\nOur benchmark expands the previous one by nearly doubling the number of evaluated methods, refining evaluation metrics, and using improved visua"
+  },
+  {
+   "t": "Contemporary Symbolic Regression Methods and their ... - PMC",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11074949/",
+   "d": "# Contemporary Symbolic Regression Methods and their Relative Performance\n...\nTo achieve this, we incorporated 130 datasets with ground truth forms into the Penn Machine Learning Benchmark (PMLB) [13]"
+  },
+  {
+   "t": "SRBench: A Living Benchmark for Symbolic Regression",
+   "u": "https://cavalab.org/srbench/",
+   "d": "# SRBench: A Living Benchmark for Symbolic Regression\n...\nOur goal with this project is to keep a living benchmark of modern symbolic regression, in the context of state-of-the-art ML methods.\n...\nThe"
+  },
+  {
+   "t": "Call for Action: towards the next generation of symbolic ...",
+   "u": "https://dl.acm.org/doi/10.1145/3712255.3734309",
+   "d": "Call for Action: towards the next generation of symbolic regression benchmark | Proceedings of the Genetic and Evolutionary Computation Conference Companion\n...\n# Call for Action: towards the next gen"
+  },
+  {
+   "t": "List of Figures",
+   "u": "https://arxiv.org/html/2512.01682",
+   "d": "Building on this, ??) introduced SRBench, the first large-scale collaborative benchmark for SR, evaluating 14 modern algorithms (GP-based, deterministic, and deep learning) across hundreds of datasets"
+  }
+ ],
+ "llmsr": [
+  {
+   "t": "LLM-SR: Scientific Equation Discovery via Programming ...",
+   "u": "https://arxiv.org/html/2404.18400v1",
+   "d": "LLM-SR: Scientific Equation Discovery via Programming with Large Language Models\n...\nSpecifically, LLM-SR treats equations as programs with mathematical operators and combines LLMs’ scientific priors "
+  },
+  {
+   "t": "ICLR Oral LLM-SR: Scientific Equation Discovery via Programming with Large Language Models",
+   "u": "https://iclr.cc/virtual/2025/oral/31782",
+   "d": "ICLR Oral LLM-SR: Scientific Equation Discovery via Programming with Large Language Models ICLR 2025\n...\n# LLM-SR: Scientific Equation Discovery via Programming with Large Language Models\n...\n### Abst"
+  },
+  {
+   "t": "LLM-SR: Scientific Equation Discovery via Programming with ...",
+   "u": "https://arxiv.org/html/2404.18400?_immersive_translate_auto_translate=1",
+   "d": "They also employ limited representations such as expression trees, constraining the search space and expressiveness of equations.\n...\nSpecifically, LLM-SR treats equations as programs with mathematica"
+  },
+  {
+   "t": "Track: Oral Session 4B",
+   "u": "https://www.iclr.cc/virtual/2025/session/31954",
+   "d": "## Oral Session 4B\n##### LLM-SR: Scientific Equation Discovery via Programming with Large Language Models\nParshin Shojaee ⋅ Kazem Meidani ⋅ Shashank Gupta ⋅ Amir Barati Farimani ⋅ Chandan Reddy\n...\nHo"
+  },
+  {
+   "t": "Keynote #2: Toward Agentic AI Systems for Interpretable Scientific Equation Discovery",
+   "u": "https://iclr.cc/virtual/2025/36902",
+   "d": "Workshop: Towards Agentic AI for Science: Hypothesis Generation, Comprehension, Quantification, and Validation\n...\n### Abstract\nEquation discovery is a crucial aspect of computational scientific disco"
+  }
+ ],
+ "parallel_enum": [
+  {
+   "t": "Discovering physical laws with parallel symbolic enumeration",
+   "u": "https://www.nature.com/articles/s43588-025-00904-8",
+   "d": "Discovering physical laws with parallel symbolic enumeration | Nature Computational Science\n1. nature computational science\n...\n3. article\nDiscovering physical laws with parallel symbolic enumeration\n"
+  },
+  {
+   "t": "Discovering physical laws with parallel symbolic enumeration.",
+   "u": "https://europepmc.org/article/PMC/PMC12855010",
+   "d": "Discovering physical laws with parallel symbolic enumeration.\n- Abstract - Europe PMC Europe PMC\n...\n# Discovering physical laws with parallel symbolic enumeration.\n...\n## Author information\n### ORCID"
+  },
+  {
+   "t": "Applied mathematics | Nature Computational Science",
+   "u": "https://www.nature.com/subjects/applied-mathematics/natcomputsci",
+   "d": "Applied mathematics | Nature Computational Science\n1. nature computational science\n2. applied mathematics\n...\n# Applied mathematics articles within Nature Computational Science\n## Featured\n### NOEM: e"
+  },
+  {
+   "t": "Research articles | Nature Computational Science",
+   "u": "https://www.nature.com/natcomputsci/research-articles?year=2025",
+   "d": "Research articles | Nature Computational Science\n1. nature computational science\n2. research articles\n# Research articles\n## Filter By:\nYear\n2025 (82)\n...\n- 2025 (82)\n- ### MATTERIX: toward a digital "
+  },
+  {
+   "t": "Symbolic and Algebraic Manipulation - Latest research and news",
+   "u": "https://www.nature.com/subjects/symbolic-and-algebraic-manipulation",
+   "d": "Symbolic and Algebraic Manipulation - Latest research and news | Nature\n1. symbolic and algebraic manipulation\n# Symbolic and Algebraic Manipulation articles from across Nature Portfolio\n## Latest Res"
+  }
+ ]
+}

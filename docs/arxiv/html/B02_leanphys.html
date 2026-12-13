@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!-- new favicon config and versions by realfavicongenerator.net -->
+<link rel="apple-touch-icon" sizes="180x180" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/favicon-16x16.png">
+<link rel="manifest" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/site.webmanifest">
+<link rel="mask-icon" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/safari-pinned-tab.svg" color="#b31b1b">
+<link rel="shortcut icon" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/favicon.ico">
+<meta name="msapplication-TileColor" content="#b31b1b">
+<meta name="msapplication-config" content="images/icons/browserconfig.xml">
+<meta name="theme-color" content="#b31b1b">
+<!-- end favicon config -->
+<title>Search | arXiv e-print repository</title>
+<script defer src="https://static.arxiv.org/static/base/1.0.0a5/fontawesome-free-5.11.2-web/js/all.js"></script>
+<link rel="stylesheet" href="https://static.arxiv.org/static/base/1.0.0a5/css/arxivstyle.css" />
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    messageStyle: "none",
+    extensions: ["tex2jax.js"],
+    jax: ["input/TeX", "output/HTML-CSS"],
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+      processEscapes: true,
+      ignoreClass: '.*',
+      processClass: 'mathjax.*'
+    },
+    TeX: {
+        extensions: ["AMSmath.js", "AMSsymbols.js", "noErrors.js"],
+        noErrors: {
+          inlineDelimiters: ["$","$"],
+          multiLine: false,
+          style: {
+            "font-size": "normal",
+            "border": ""
+          }
+        }
+    },
+    "HTML-CSS": { availableFonts: ["TeX"] }
+  });
+</script>
+<script src='//static.arxiv.org/MathJax-2.7.3/MathJax.js'></script>
+<script src="https://static.arxiv.org/static/base/1.0.0a5/js/notification.js"></script>
+
+    
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="https://static.arxiv.org/static/design-system/latest/design-system-components.css">
+<link rel="stylesheet" href="https://static.arxiv.org/static/design-system/latest/fonts.css">
+  <link rel="stylesheet" href="https://static.arxiv.org/static/search/0.5.6/css/bulma-tooltip.min.css" />
+  <link rel="stylesheet" href="https://static.arxiv.org/static/search/0.5.6/css/search.css" />
+  <script
+    src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
+    integrity="sha256-k2WSCIexGzOj3Euiig+TlR8gA0EmPjuc79OEeY5L45g="
+    crossorigin="anonymous"></script>
+
+  <script src="https://static.arxiv.org/static/search/0.5.6/js/fieldset.js"></script>
+  <style>
+  radio#cf-customfield_11400 {
+    display: none;
+  }
+  /* Render the spinout .ds-site-footer standalone / full-bleed. search extends the
+     legacy base, whose bare wrapping <footer> (in base/base.html, outside any
+     overridable block — so it can't be removed from here) is styled by
+     arxivstyle.css with a grey background (hsl(0,0%,95%)) + 1em 2em padding,
+     boxing our warm-wash footer inside a second grey band. display:contents drops
+     the wrapper's box entirely (cleaner than zeroing individual properties) so
+     .ds-site-footer renders in its place; it inherits flex-shrink:0 from the same
+     legacy `footer` rule, so the sticky footer still works. Search-specific
+     legacy-base integration; the shared chrome CSS stays byte-identical to the SSOT. */
+  body > footer {
+    display: contents;
+  }
+  </style>
+
+  </head>
+  <body>
+  
+  
+  <header><a href="#main-container" class="is-sr-only">Skip to main content</a>
+    
+
+<div id="ds-announcement"></div>
+
+<script src="https://static.arxiv.org/static/design-system/latest/chrome/banner.js" defer></script>
+<script src="https://static.arxiv.org/static/design-system/latest/chrome/header.js" defer></script>
+<header class="ds-site-header ">
+  <a aria-hidden="true" tabindex="-1" href="https://arxiv.org/IgnoreMe" class="is-sr-only"></a>
+  <a href="https://arxiv.org/" class="ds-site-header-logo" aria-label="archive home">
+    <img src="https://static.arxiv.org/static/design-system/latest/logos/arxiv-logo.svg" alt="archive">
+  </a>
+  
+  <a id="ds-search-toggle" class="ds-site-header-search-link" href="https://arxiv.org/search" aria-controls="ds-search-overlay" aria-expanded="false">
+    <svg class="ds-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <circle cx="11" cy="11" r="8"/>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <span>Search</span>
+  </a>
+  
+  <button type="button" id="ds-nav-toggle" class="ds-site-header-nav-toggle"
+    aria-label="Open menu" aria-controls="ds-site-header-nav" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  
+  <nav class="ds-site-header-nav" id="ds-site-header-nav" aria-label="Main navigation">
+    <a href="https://arxiv.org/submit">Submit</a>
+    <a href="https://info.arxiv.org/about/donate.html">Donate</a>
+    <span class="ds-site-header-divider" aria-hidden="true"></span>
+    
+    <a href="https://arxiv.org/login" class="ds-site-header-login">Log in</a>
+  </nav>
+  
+  
+</header>
+
+<div class="ds-search-overlay" id="ds-search-overlay" hidden>
+  <div class="ds-search-overlay-panel" role="search">
+    <form method="GET" action="https://arxiv.org/search">
+      <label for="ds-search-input" class="is-sr-only">Search arXiv</label>
+      <input type="text" name="query" id="ds-search-input" class="ds-input" autocomplete="off"
+        placeholder="Search papers by title, author, abstract, or ID...">
+      <input type="hidden" name="searchtype" value="all">
+      <input type="hidden" name="source" value="header">
+    </form>
+    <p class="ds-hint">
+      Press Enter to search &middot; <a href="https://arxiv.org/search/advanced">Advanced search</a>
+    </p>
+  </div>
+</div>
+
+
+  </header>
+  <main class="container" id="main-container">
+    
+
+
+    
+  <div class="level is-marginless">
+    <div class="level-left">
+      <h1 class="title is-clearfix">
+    
+        Showing 1&ndash;29 of 29 results for all: <span class="mathjax">Lean 4 physics formalization theorem</span>
+    
+</h1>
+    </div>
+    <div class="level-right is-hidden-mobile">
+      <!-- feedback for mobile is moved to footer -->
+      <span class="help" style="display: inline-block;"><a href="https://github.com/arXiv/arxiv-search/releases">Search v0.5.6 released 2020-02-24</a>&nbsp;&nbsp;</span>
+    </div>
+  </div>
+    <div class="content">
+      
+  <form method="GET" action="/search/"  aria-role="search">
+    
+
+    
+    <div class="field has-addons-tablet">
+      <div class="control is-expanded">
+        <label for="query" class="hidden-label">Search term or terms</label>
+        
+          <input class="input is-medium" id="query" name="query" placeholder="Search term..." type="text" value="Lean 4 physics formalization theorem">
+        
+        
+      </div>
+      <div class="select control is-medium">
+        <label class="is-hidden" for="searchtype">Field</label>
+        <select class="is-medium" id="searchtype" name="searchtype"><option selected value="all">All fields</option><option value="title">Title</option><option value="author">Author(s)</option><option value="abstract">Abstract</option><option value="comments">Comments</option><option value="journal_ref">Journal reference</option><option value="acm_class">ACM classification</option><option value="msc_class">MSC classification</option><option value="report_num">Report number</option><option value="paper_id">arXiv identifier</option><option value="doi">DOI</option><option value="orcid">ORCID</option><option value="license">License (URI)</option><option value="author_id">arXiv author ID</option><option value="help">Help pages</option><option value="full_text">Full text</option></select>
+      </div>
+      <div class="control">
+          <button class="button is-link is-medium">Search</button>
+      </div>
+    </div>
+    <div class="field">
+      <div class="control is-size-7">
+        
+        <label class="radio">
+          <input checked id="abstracts-0" name="abstracts" type="radio" value="show"> Show abstracts
+        </label>
+        
+        <label class="radio">
+          <input id="abstracts-1" name="abstracts" type="radio" value="hide"> Hide abstracts
+        </label>
+        
+      </div>
+    </div>
+    <div class="is-clearfix" style="height: 2.5em"> 
+      <div class="is-pulled-right">
+        
+        <a href="/search/advanced?terms-0-term=Lean+4+physics+formalization+theorem&amp;terms-0-field=all&amp;size=50&amp;order=-announced_date_first">Advanced Search</a>
+        
+      </div>
+    </div>
+    <input type="hidden" name="order" value="-announced_date_first">
+    <input type="hidden" name="size" value="50">
+  </form>
+
+  
+
+  
+      
+<div class="level breathe-horizontal">
+  <div class="level-left">
+    <form method="GET" action="/search/">
+      <div style="display: none;">
+        
+          
+            <select id="searchtype" name="searchtype"><option selected value="all">All fields</option><option value="title">Title</option><option value="author">Author(s)</option><option value="abstract">Abstract</option><option value="comments">Comments</option><option value="journal_ref">Journal reference</option><option value="acm_class">ACM classification</option><option value="msc_class">MSC classification</option><option value="report_num">Report number</option><option value="paper_id">arXiv identifier</option><option value="doi">DOI</option><option value="orcid">ORCID</option><option value="license">License (URI)</option><option value="author_id">arXiv author ID</option><option value="help">Help pages</option><option value="full_text">Full text</option></select>
+          
+        
+          
+            <input id="query" name="query" type="text" value="Lean 4 physics formalization theorem">
+          
+        
+          
+        
+          
+        
+          
+            <ul id="abstracts"><li><input checked id="abstracts-0" name="abstracts" type="radio" value="show"> <label for="abstracts-0">Show abstracts</label></li><li><input id="abstracts-1" name="abstracts" type="radio" value="hide"> <label for="abstracts-1">Hide abstracts</label></li></ul>
+          
+        
+      </div>
+      <div class="box field is-grouped is-grouped-multiline level-item">
+        <div class="control">
+          <span class="select is-small">
+            <select id="size" name="size"><option value="25">25</option><option selected value="50">50</option><option value="100">100</option><option value="200">200</option></select>
+          </span>
+          <label for="size">results per page</label>.
+        </div>
+        <div class="control">
+          <label for="order">Sort results by</label>
+          <span class="select is-small">
+            <select id="order" name="order"><option selected value="-announced_date_first">Announcement date (newest first)</option><option value="announced_date_first">Announcement date (oldest first)</option><option value="-submitted_date">Submission date (newest first)</option><option value="submitted_date">Submission date (oldest first)</option><option value="">Relevance</option></select>
+          </span>
+        </div>
+        <div class="control">
+          <button class="button is-small is-link">Go</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+      
+
+
+
+
+<ol class="breathe-horizontal" start="1"> 
+
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2612.16509">arXiv:2612.16509</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2612.16509">pdf</a>, <a href="https://arxiv.org/ps/2612.16509">ps</a>, <a href="https://arxiv.org/format/2612.16509">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Artificial Intelligence">cs.AI</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Cryptography and Security">cs.CR</span>
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Computers and Society">cs.CY</span>
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Databases">cs.DB</span>
+          
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Observation-Rooted Digital Twins: A <span class="search-hit mathjax">Formal</span> Theory of Privacy and Decoupling
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Dube%2C+K">Kudakwashe Dube</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2612.16509v1-abstract-short" style="display: inline;">
+        As Digital Twins (DTs) evolve from virtual replicas of <span class="search-hit mathjax">physical</span> assets into autonomous counterparts for sovereign people, they must reason under uncertainty while obeying strict legal, safety, and privacy boundaries. Designing a minimal cognitive core for DTs that derives structured beliefs, causal inferences, and self-awareness without conflating empirical&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2612.16509v1-abstract-full').style.display = 'inline'; document.getElementById('2612.16509v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2612.16509v1-abstract-full" style="display: none;">
+        As Digital Twins (DTs) evolve from virtual replicas of <span class="search-hit mathjax">physical</span> assets into autonomous counterparts for sovereign people, they must reason under uncertainty while obeying strict legal, safety, and privacy boundaries. Designing a minimal cognitive core for DTs that derives structured beliefs, causal inferences, and self-awareness without conflating empirical evidence with exogenous norms remains an open problem. Current DT and cognitive-architecture literature either relies on opaque neural models lacking <span class="search-hit mathjax">formal</span> guarantees or assembles ad-hoc reasoning pipelines without proving faculty minimality, normative dominance, or self-model consistency. We introduce DTBrain, a seven-faculty cognitive framework comprising Raw Observation Sources (ROS), observations (Obs), a Knowledge Graph (KG), a Bayesian Network (BN), a Normative Reasoning Engine (NRE), Production Rules (PRE), and a Self-Model (SELF), partitioned across a Private ROS Compartment, a Public Epistemic Core, and a blind-to-ROS Shared Governance Spine. Using algebraic derivation, unclamped log-odds belief revision with temporal decay and 2-Wasserstein drift detection, and Kleene-Tarski fixed-point theory, we prove faculty minimality, generative sufficiency, and normative dominance. We <span class="search-hit mathjax">formally</span> verify twelve <span class="search-hit mathjax">theorems</span> and eleven lemmas in <span class="search-hit mathjax">Lean</span> <span class="search-hit mathjax">4</span> and evaluate a live engine across nine Digital Twin Query Language (DTQL) verbs on industrial (AI4I 2020), smart-home (Appliances Energy 2017), and human (Twin-2K-500) cohorts. All proofs check completely; experiments achieve a 0.1200 Brier score and 0.7994 area under the ROC curve (AUROC), deterministic NRE overrides over optimistic BN predictions, causal intervention, and HTTP 403 peer refusal, demonstrating that strict governance coexists with calibrated inference. This paper contributes a provably minimal seven-faculty DT architecture, verified proofs, and a reproducible artifact.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2612.16509v1-abstract-full').style.display = 'none'; document.getElementById('2612.16509v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 10 December, 2026; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> December 2026.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">29 pages, 8 figures, 14 tables; all 7 invariants machine-checked in <span class="search-hit mathjax">Lean</span> <span class="search-hit mathjax">4</span> (0 warnings, 0 sorrys)</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">ACM Class:</span>
+          I.2.4; D.4.6; H.2.7; K.4.1; I.2.11
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2612.16502">arXiv:2612.16502</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2612.16502">pdf</a>, <a href="https://arxiv.org/ps/2612.16502">ps</a>, <a href="https://arxiv.org/format/2612.16502">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Artificial Intelligence">cs.AI</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Cryptography and Security">cs.CR</span>
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Logic in Computer Science">cs.LO</span>
+          
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        DTBrain: A Seven-Faculty Cognitive Substrate, Multi-Faculty Derivation, and Self-Model Architecture for Sovereign Digital Twins
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Dube%2C+K">Kudakwashe Dube</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2612.16502v1-abstract-short" style="display: inline;">
+        As Digital Twins (DTs) evolve from virtual replicas of <span class="search-hit mathjax">physical</span> assets into autonomous counterparts for sovereign people, they must reason under uncertainty while obeying strict legal, safety, and privacy boundaries. Designing a minimal cognitive core for DTs that derives structured beliefs, causal inferences, and self-awareness without conflating empirical&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2612.16502v1-abstract-full').style.display = 'inline'; document.getElementById('2612.16502v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey
+
+... [OUTPUT TRUNCATED - 107,964 chars omitted out of 157,889 total] ...
+
+tooltip-top" data-tooltip="High Energy Physics - Theory">hep-th</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Logic in Computer Science">cs.LO</span>
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Mathematical Physics">math-ph</span>
+          
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        <span class="search-hit mathjax">Formalization</span> of QFT
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Douglas%2C+M+R">Michael R. Douglas</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Hoback%2C+S">Sarah Hoback</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Mei%2C+A">Anna Mei</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Nissim%2C+R">Ron Nissim</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2603.15770v1-abstract-short" style="display: inline;">
+        &hellip;field theory in four-dimensional Euclidean spacetime and the proof that it satisfies the Glimm-Jaffe axioms, a variant of the Osterwalder-Schrader axioms. We present a <span class="search-hit mathjax">formalization</span> of this result in the&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2603.15770v1-abstract-full').style.display = 'inline'; document.getElementById('2603.15770v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2603.15770v1-abstract-full" style="display: none;">
+        A foundational result in constructive quantum field theory is the construction of the free bosonic quantum field theory in four-dimensional Euclidean spacetime and the proof that it satisfies the Glimm-Jaffe axioms, a variant of the Osterwalder-Schrader axioms. We present a <span class="search-hit mathjax">formalization</span> of this result in the <span class="search-hit mathjax">Lean</span> <span class="search-hit mathjax">4</span> interactive <span class="search-hit mathjax">theorem</span> prover. The project is intended as a proof of concept that extended arguments in mathematical <span class="search-hit mathjax">physics</span> can be translated into machine-checked proofs using existing AI tools. We begin by introducing interactive <span class="search-hit mathjax">theorem</span> proving and constructive quantum field theory, then describe our <span class="search-hit mathjax">formalization</span> and the design decisions that shaped it. We also explain the methods we used, including coding assistants, and conclude by considering how AI assisted <span class="search-hit mathjax">formalization</span> may influence the future of theoretical <span class="search-hit mathjax">physics</span>.
+  Our original release assumed three results, Minlos&#39; <span class="search-hit mathjax">theorem</span>, the nuclear property of Schwartz space, and Goursat&#39;s <span class="search-hit mathjax">theorem</span>. In subsequent releases from our group and from contributors from the <span class="search-hit mathjax">Lean</span> community, these assumptions have been proven (or avoided), so that the OS/GJ axioms are now proven using only <span class="search-hit mathjax">Lean</span> and its library Mathlib.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2603.15770v1-abstract-full').style.display = 'none'; document.getElementById('2603.15770v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 16 March, 2026; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> March 2026.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">35 pages, 1 figure</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          81T08; 68V20; 81-08; 46N50
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">ACM Class:</span>
+          F.4.1
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2601.12032">arXiv:2601.12032</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2601.12032">pdf</a>, <a href="https://arxiv.org/ps/2601.12032">ps</a>, <a href="https://arxiv.org/format/2601.12032">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Neural and Evolutionary Computing">cs.NE</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Hardware Architecture">cs.AR</span>
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Cryptography and Security">cs.CR</span>
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Machine Learning">cs.LG</span>
+          
+        </div>
+      
+        
+          <div class="is-inline-block" style="margin-left: 0.5rem">
+            <div class="tags has-addons">
+              <span class="tag is-dark is-size-7">doi</span>
+              <span class="tag is-light is-size-7"><a class="" href="https://doi.org/10.13140/RG.2.2.17077.33765">10.13140/RG.2.2.17077.33765 <i class="fa fa-external-link" aria-hidden="true"></i></a></span>
+            </div>
+          </div>
+        
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Speaking to Silicon: Neural Communication with Bitcoin Mining ASICs
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=de+Lafuente%2C+F+A">Francisco Angulo de Lafuente</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Veselov%2C+V">Vladimir Veselov</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Goodman%2C+R">Richard Goodman</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2601.12032v1-abstract-short" style="display: inline;">
+        &hellip;frameworks: thermodynamic reservoir computing, hierarchical number system theory, algorithmic analysis, network latency optimization, and machine-checked mathematical <span class="search-hit mathjax">formalization</span>. We establish that obsolete cryptocurrency mining hardware exhibits emergent computational properties enabling bidirectional information exchange between AI systems and silicon su&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2601.12032v1-abstract-full').style.display = 'inline'; document.getElementById('2601.12032v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2601.12032v1-abstract-full" style="display: none;">
+        This definitive research memoria presents a comprehensive, mathematically verified paradigm for neural communication with Bitcoin mining Application-Specific Integrated Circuits (ASICs), integrating five complementary frameworks: thermodynamic reservoir computing, hierarchical number system theory, algorithmic analysis, network latency optimization, and machine-checked mathematical <span class="search-hit mathjax">formalization</span>. We establish that obsolete cryptocurrency mining hardware exhibits emergent computational properties enabling bidirectional information exchange between AI systems and silicon substrates. The research program demonstrates: (1) reservoir computing with NARMA-10 Normalized Root Mean Square Error (NRMSE) of 0.8661; (2) the Thermodynamic Probability Filter (TPF) achieving 92.19% theoretical energy reduction; (3) the Virtual Block Manager achieving +25% effective hashrate; and (<span class="search-hit mathjax">4</span>) hardware universality across multiple ASIC families including Antminer S9, Lucky Miner LV06, and Goldshell LB-Box. A significant contribution is the machine-checked mathematical <span class="search-hit mathjax">formalization</span> using <span class="search-hit mathjax">Lean</span> <span class="search-hit mathjax">4</span> and Mathlib, providing unambiguous definitions, machine-verified <span class="search-hit mathjax">theorems</span>, and reviewer-proof claims. Key <span class="search-hit mathjax">theorems</span> proven include: independence implies zero leakage, predictor beats baseline implies non-independence (the logical core of TPF), energy savings theoretical maximum, and <span class="search-hit mathjax">Physical</span> Unclonable Function (PUF) distinguishability witnesses. Vladimir Veselov&#39;s hierarchical number system theory explains why early-round information contains predictive power. This work establishes a new paradigm: treating ASICs not as passive computational substrates but as active conversational partners whose thermodynamic state encodes exploitable computational information.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2601.12032v1-abstract-full').style.display = 'none'; document.getElementById('2601.12032v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 17 January, 2026; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> January 2026.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">13 pages, 6 figures, 15 tables. Machine-checked <span class="search-hit mathjax">Lean</span> <span class="search-hit mathjax">4</span> proofs available at https://github.com/Abraxas1010/speaking-to-silicon. Validated across Antminer S9, Lucky Miner LV06, and Goldshell LB-Box platforms</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          68M20; 94A17; 68T05; 82C26
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">ACM Class:</span>
+          C.3; B.7.1; I.2.6; G.3
+        
+      </p>
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2511.06701">arXiv:2511.06701</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2511.06701">pdf</a>, <a href="https://arxiv.org/ps/2511.06701">ps</a>, <a href="https://arxiv.org/format/2511.06701">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Software Engineering">cs.SE</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Artificial Intelligence">cs.AI</span>
+          
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Structural Enforcement of Statistical Rigor in AI-Driven Discovery: A Functional Architecture
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Sargsyan%2C+K">Karen Sargsyan</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2511.06701v4-abstract-short" style="display: inline;">
+        &hellip;without updating the error budget, and a declarative scaffold that fixes the data flow and the statistical test, together with an OS-level sandbox that makes validation data <span class="search-hit mathjax">physically</span> absent from the environment in which LLM-generated code runs. We treat FDR control as a&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2511.06701v4-abstract-full').style.display = 'inline'; document.getElementById('2511.06701v4-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2511.06701v4-abstract-full" style="display: none;">
+        AI-Scientist systems risk manufacturing spurious discoveries through uncontrolled multiple testing. We present a functional architecture that enforces statistical rigor at two levels: a Haskell embedded domain-specific language (the Research monad) that makes it impossible to test a hypothesis without updating the error budget, and a declarative scaffold that fixes the data flow and the statistical test, together with an OS-level sandbox that makes validation data <span class="search-hit mathjax">physically</span> absent from the environment in which LLM-generated code runs. We treat FDR control as a <span class="search-hit mathjax">formal</span> requirement and trace it to the implementation. We ground the design in a machine-checked <span class="search-hit mathjax">Lean</span>~<span class="search-hit mathjax">4</span> <span class="search-hit mathjax">formalization</span> of LORD online false-discovery-rate (FDR) control: we derive its error budget and prove marginal FDR control, and full FDR control when thresholds do not adapt to earlier rejections. We then verify in SPARK/Ada that the LORD thresholds, computed in IEEE~754 arithmetic, never exceed the available wealth, given a margin condition that our configurations meet by a factor of at least eight; without a margin the property fails. To our knowledge this is the first machine-checked proof of an online FDR control <span class="search-hit mathjax">theorem</span>. In simulation, the architecture holds the false discovery rate near 1\% against a 5\% target, where a naive approach reaches 41\%. In end-to-end case studies, a valid test avoids the false discoveries a flawed one produces, yet still finds real effects when the data allow. An adversarial evaluation confirms that, inside the sandbox, generated code cannot read the held-out data even when given its exact path.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2511.06701v4-abstract-full').style.display = 'none'; document.getElementById('2511.06701v4-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 25 September, 2026; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 9 November, 2025;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> November 2025.
+      
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2509.13142">arXiv:2509.13142</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2509.13142">pdf</a>, <a href="https://arxiv.org/ps/2509.13142">ps</a>, <a href="https://arxiv.org/format/2509.13142">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Chemical Physics">physics.chem-ph</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        <span class="search-hit mathjax">Formalizing</span> dimensional analysis using the <span class="search-hit mathjax">Lean</span> <span class="search-hit mathjax">theorem</span> prover
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Bobbin%2C+M+P">Maxwell P. Bobbin</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Jones%2C+C">Colin Jones</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Velkey%2C+J">John Velkey</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Josephson%2C+T+R">Tyler R. Josephson</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2509.13142v1-abstract-short" style="display: inline;">
+        Dimensional analysis is fundamental to the formulation and validation of <span class="search-hit mathjax">physical</span> laws, ensuring that equations are dimensionally homogeneous and scientifically meaningful. In this work, we use&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2509.13142v1-abstract-full').style.display = 'inline'; document.getElementById('2509.13142v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2509.13142v1-abstract-full" style="display: none;">
+        Dimensional analysis is fundamental to the formulation and validation of <span class="search-hit mathjax">physical</span> laws, ensuring that equations are dimensionally homogeneous and scientifically meaningful. In this work, we use <span class="search-hit mathjax">Lean</span> <span class="search-hit mathjax">4</span> to <span class="search-hit mathjax">formalize</span> the mathematics of dimensional analysis. We define <span class="search-hit mathjax">physical</span> dimensions as mappings from base dimensions to exponents, prove that they form an Abelian group under multiplication, and implement derived dimensions and dimensional homogeneity <span class="search-hit mathjax">theorems</span>. Building on this foundation, we introduce a definition of <span class="search-hit mathjax">physical</span> variables that combines numeric values with dimensions, extend the framework to incorporate SI base units and fundamental constants, and implement the Buckingham Pi <span class="search-hit mathjax">Theorem</span>. Finally, we demonstrate the approach on an example: the Lennard-Jones potential, where our framework enforces dimensional consistency and enables <span class="search-hit mathjax">formal</span> proofs of <span class="search-hit mathjax">physical</span> properties such as zero-energy separation and the force law. This work establishes a reusable, <span class="search-hit mathjax">formally</span> verified framework for dimensional analysis in <span class="search-hit mathjax">Lean</span>, providing a foundation for future libraries in <span class="search-hit mathjax">formalized</span> science and a pathway toward scientific computing environments with built-in guarantees of dimensional correctness.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2509.13142v1-abstract-full').style.display = 'none'; document.getElementById('2509.13142v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 16 September, 2025; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> September 2025.
+      
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2411.07667">arXiv:2411.07667</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2411.07667">pdf</a>, <a href="https://arxiv.org/format/2411.07667">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Logic in Computer Science">cs.LO</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="High Energy Physics - Phenomenology">hep-ph</span>
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="High Energy Physics - Theory">hep-th</span>
+          
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        <span class="search-hit mathjax">Formalization</span> of <span class="search-hit mathjax">physics</span> index notation in <span class="search-hit mathjax">Lean</span> <span class="search-hit mathjax">4</span>
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Tooby-Smith%2C+J">Joseph Tooby-Smith</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2411.07667v1-abstract-short" style="display: inline;">
+        The <span class="search-hit mathjax">physics</span> community relies on index notation to effectively manipulate types of tensors. This paper introduces the first&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2411.07667v1-abstract-full').style.display = 'inline'; document.getElementById('2411.07667v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2411.07667v1-abstract-full" style="display: none;">
+        The <span class="search-hit mathjax">physics</span> community relies on index notation to effectively manipulate types of tensors. This paper introduces the first <span class="search-hit mathjax">formally</span> verified implementation of index notation in the interactive <span class="search-hit mathjax">theorem</span> prover <span class="search-hit mathjax">Lean</span> <span class="search-hit mathjax">4</span>. By integrating index notation into <span class="search-hit mathjax">Lean</span>, we bridge the gap between traditional <span class="search-hit mathjax">physics</span> notation and <span class="search-hit mathjax">formal</span> verification tools, making it more accessible for physicists to write and prove results within <span class="search-hit mathjax">Lean</span>. We also open up a new avenue through which AI tools can be used to prove results related to tensors in <span class="search-hit mathjax">physics</span>. Behind the scenes our implementation leverages a novel application of category theory.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2411.07667v1-abstract-full').style.display = 'none'; document.getElementById('2411.07667v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 12 November, 2024; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> November 2024.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">24 pages. Comments are welcome</span>
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2112.05881">arXiv:2112.05881</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2112.05881">pdf</a>, <a href="https://arxiv.org/ps/2112.05881">ps</a>, <a href="https://arxiv.org/format/2112.05881">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Probability">math.PR</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Mathematical Physics">math-ph</span>
+          
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Optimal local laws and CLT for the circular Riesz gas
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Boursier%2C+J">Jeanne Boursier</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="has-text-black-bis has-text-weight-semibold">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2112.05881v6-abstract-short" style="display: inline;">
+        &hellip;system of particles with long-range power-law repulsion. We establish near-optimal rigidity estimates for the gaps at all scales. We then prove a quantitative central limit <span class="search-hit mathjax">theorem</span> for linear statistics, combining Stein&#39;s method with a mean-field transport. The main difficulty is to control the fluctuations of the local error terms left by the transport,&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2112.05881v6-abstract-full').style.display = 'inline'; document.getElementById('2112.05881v6-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2112.05881v6-abstract-full" style="display: none;">
+        We study the circular Riesz gas, a one-dimensional system of particles with long-range power-law repulsion. We establish near-optimal rigidity estimates for the gaps at all scales. We then prove a quantitative central limit <span class="search-hit mathjax">theorem</span> for linear statistics, combining Stein&#39;s method with a mean-field transport. The main difficulty is to control the fluctuations of the local error terms left by the transport, which we do using the rigidity estimates, convexity and monotonicity. In particular, a comparison principle for the Helffer--Sjöstrand equation allows us to treat test functions with low regularity, including indicators of intervals.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2112.05881v6-abstract-full').style.display = 'none'; document.getElementById('2112.05881v6-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 23 October, 2026; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 10 December, 2021;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> December 2021.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">51 pages. <span class="search-hit mathjax">Lean</span> <span class="search-hit mathjax">4</span> <span class="search-hit mathjax">formalization</span> available at https://github.com/jboursier/circular-riesz-gas-<span class="search-hit mathjax">lean</span></span>
+    </p>
+    
+
+    
+
+    
+  </li>
+
+</ol>
+
+
+  
+
+
+      <div class="is-hidden-tablet">
+        <!-- feedback for mobile only -->
+        <span class="help" style="display: inline-block;"><a href="https://github.com/arXiv/arxiv-search/releases">Search v0.5.6 released 2020-02-24</a>&nbsp;&nbsp;</span>
+      </div>
+    </div>
+
+  </main>
+  <footer>
+    <footer class="ds-site-footer">
+  <div class="ds-site-footer-grid">
+    <div class="ds-site-footer-main">
+      <div class="ds-site-footer-ack">
+        We gratefully acknowledge support from our <a href="https://info.arxiv.org/about/major_funders.html"><strong>major funders</strong></a>,
+        <a href="https://info.arxiv.org/about/ourmembers.html"><strong>member institutions</strong></a><span class="ack-member-inline" hidden>, <strong></strong></span>,
+        and all contributors.
+      </div>
+      <nav class="ds-site-footer-links" aria-label="Site navigation">
+        <a href="https://info.arxiv.org/about">About</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help">Help</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/contact.html">Contact</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/subscribe.html">Subscribe</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/license/index.html">Copyright</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/policies/privacy_policy.html">Privacy</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/web_accessibility.html">Accessibility</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://status.arxiv.org/" target="_blank" rel="noopener noreferrer">Operational Status<span class="is-sr-only"> (opens in new tab)</span></a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+  </footer>
+  <script src="https://static.arxiv.org/static/base/1.0.0a5/js/member_acknowledgement.js"></script>
+  </body>
+</html>

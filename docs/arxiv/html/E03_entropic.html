@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!-- new favicon config and versions by realfavicongenerator.net -->
+<link rel="apple-touch-icon" sizes="180x180" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/favicon-16x16.png">
+<link rel="manifest" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/site.webmanifest">
+<link rel="mask-icon" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/safari-pinned-tab.svg" color="#b31b1b">
+<link rel="shortcut icon" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/favicon.ico">
+<meta name="msapplication-TileColor" content="#b31b1b">
+<meta name="msapplication-config" content="images/icons/browserconfig.xml">
+<meta name="theme-color" content="#b31b1b">
+<!-- end favicon config -->
+<title>Search | arXiv e-print repository</title>
+<script defer src="https://static.arxiv.org/static/base/1.0.0a5/fontawesome-free-5.11.2-web/js/all.js"></script>
+<link rel="stylesheet" href="https://static.arxiv.org/static/base/1.0.0a5/css/arxivstyle.css" />
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    messageStyle: "none",
+    extensions: ["tex2jax.js"],
+    jax: ["input/TeX", "output/HTML-CSS"],
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+      processEscapes: true,
+      ignoreClass: '.*',
+      processClass: 'mathjax.*'
+    },
+    TeX: {
+        extensions: ["AMSmath.js", "AMSsymbols.js", "noErrors.js"],
+        noErrors: {
+          inlineDelimiters: ["$","$"],
+          multiLine: false,
+          style: {
+            "font-size": "normal",
+            "border": ""
+          }
+        }
+    },
+    "HTML-CSS": { availableFonts: ["TeX"] }
+  });
+</script>
+<script src='//static.arxiv.org/MathJax-2.7.3/MathJax.js'></script>
+<script src="https://static.arxiv.org/static/base/1.0.0a5/js/notification.js"></script>
+
+    
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="https://static.arxiv.org/static/design-system/latest/design-system-components.css">
+<link rel="stylesheet" href="https://static.arxiv.org/static/design-system/latest/fonts.css">
+  <link rel="stylesheet" href="https://static.arxiv.org/static/search/0.5.6/css/bulma-tooltip.min.css" />
+  <link rel="stylesheet" href="https://static.arxiv.org/static/search/0.5.6/css/search.css" />
+  <script
+    src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
+    integrity="sha256-k2WSCIexGzOj3Euiig+TlR8gA0EmPjuc79OEeY5L45g="
+    crossorigin="anonymous"></script>
+
+  <script src="https://static.arxiv.org/static/search/0.5.6/js/fieldset.js"></script>
+  <style>
+  radio#cf-customfield_11400 {
+    display: none;
+  }
+  /* Render the spinout .ds-site-footer standalone / full-bleed. search extends the
+     legacy base, whose bare wrapping <footer> (in base/base.html, outside any
+     overridable block — so it can't be removed from here) is styled by
+     arxivstyle.css with a grey background (hsl(0,0%,95%)) + 1em 2em padding,
+     boxing our warm-wash footer inside a second grey band. display:contents drops
+     the wrapper's box entirely (cleaner than zeroing individual properties) so
+     .ds-site-footer renders in its place; it inherits flex-shrink:0 from the same
+     legacy `footer` rule, so the sticky footer still works. Search-specific
+     legacy-base integration; the shared chrome CSS stays byte-identical to the SSOT. */
+  body > footer {
+    display: contents;
+  }
+  </style>
+
+  </head>
+  <body>
+  
+  
+  <header><a href="#main-container" class="is-sr-only">Skip to main content</a>
+    
+
+<div id="ds-announcement"></div>
+
+<script src="https://static.arxiv.org/static/design-system/latest/chrome/banner.js" defer></script>
+<script src="https://static.arxiv.org/static/design-system/latest/chrome/header.js" defer></script>
+<header class="ds-site-header ">
+  <a aria-hidden="true" tabindex="-1" href="https://arxiv.org/IgnoreMe" class="is-sr-only"></a>
+  <a href="https://arxiv.org/" class="ds-site-header-logo" aria-label="archive home">
+    <img src="https://static.arxiv.org/static/design-system/latest/logos/arxiv-logo.svg" alt="archive">
+  </a>
+  
+  <a id="ds-search-toggle" class="ds-site-header-search-link" href="https://arxiv.org/search" aria-controls="ds-search-overlay" aria-expanded="false">
+    <svg class="ds-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <circle cx="11" cy="11" r="8"/>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <span>Search</span>
+  </a>
+  
+  <button type="button" id="ds-nav-toggle" class="ds-site-header-nav-toggle"
+    aria-label="Open menu" aria-controls="ds-site-header-nav" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  
+  <nav class="ds-site-header-nav" id="ds-site-header-nav" aria-label="Main navigation">
+    <a href="https://arxiv.org/submit">Submit</a>
+    <a href="https://info.arxiv.org/about/donate.html">Donate</a>
+    <span class="ds-site-header-divider" aria-hidden="true"></span>
+    
+    <a href="https://arxiv.org/login" class="ds-site-header-login">Log in</a>
+  </nav>
+  
+  
+</header>
+
+<div class="ds-search-overlay" id="ds-search-overlay" hidden>
+  <div class="ds-search-overlay-panel" role="search">
+    <form method="GET" action="https://arxiv.org/search">
+      <label for="ds-search-input" class="is-sr-only">Search arXiv</label>
+      <input type="text" name="query" id="ds-search-input" class="ds-input" autocomplete="off"
+        placeholder="Search papers by title, author, abstract, or ID...">
+      <input type="hidden" name="searchtype" value="all">
+      <input type="hidden" name="source" value="header">
+    </form>
+    <p class="ds-hint">
+      Press Enter to search &middot; <a href="https://arxiv.org/search/advanced">Advanced search</a>
+    </p>
+  </div>
+</div>
+
+
+  </header>
+  <main class="container" id="main-container">
+    
+
+
+    
+  <div class="level is-marginless">
+    <div class="level-left">
+      <h1 class="title is-clearfix">
+    
+        Showing 1&ndash;9 of 9 results for all: <span class="mathjax">entropic gravity emergent spacetime thermodynamics</span>
+    
+</h1>
+    </div>
+    <div class="level-right is-hidden-mobile">
+      <!-- feedback for mobile is moved to footer -->
+      <span class="help" style="display: inline-block;"><a href="https://github.com/arXiv/arxiv-search/releases">Search v0.5.6 released 2020-02-24</a>&nbsp;&nbsp;</span>
+    </div>
+  </div>
+    <div class="content">
+      
+  <form method="GET" action="/search/"  aria-role="search">
+    
+
+    
+    <div class="field has-addons-tablet">
+      <div class="control is-expanded">
+        <label for="query" class="hidden-label">Search term or terms</label>
+        
+          <input class="input is-medium" id="query" name="query" placeholder="Search term..." type="text" value="entropic gravity emergent spacetime thermodynamics">
+        
+        
+      </div>
+      <div class="select control is-medium">
+        <label class="is-hidden" for="searchtype">Field</label>
+        <select class="is-medium" id="searchtype" name="searchtype"><option selected value="all">All fields</option><option value="title">Title</option><option value="author">Author(s)</option><option value="abstract">Abstract</option><option value="comments">Comments</option><option value="journal_ref">Journal reference</option><option value="acm_class">ACM classification</option><option value="msc_class">MSC classification</option><option value="report_num">Report number</option><option value="paper_id">arXiv identifier</option><option value="doi">DOI</option><option value="orcid">ORCID</option><option value="license">License (URI)</option><option value="author_id">arXiv author ID</option><option value="help">Help pages</option><option value="full_text">Full text</option></select>
+      </div>
+      <div class="control">
+          <button class="button is-link is-medium">Search</button>
+      </div>
+    </div>
+    <div class="field">
+      <div class="control is-size-7">
+        
+        <label class="radio">
+          <input checked id="abstracts-0" name="abstracts" type="radio" value="show"> Show abstracts
+        </label>
+        
+        <label class="radio">
+          <input id="abstracts-1" name="abstracts" type="radio" value="hide"> Hide abstracts
+        </label>
+        
+      </div>
+    </div>
+    <div class="is-clearfix" style="height: 2.5em"> 
+      <div class="is-pulled-right">
+        
+        <a href="/search/advanced?terms-0-term=entropic+gravity+emergent+spacetime+thermodynamics&amp;terms-0-field=all&amp;size=50&amp;order=-announced_date_first">Advanced Search</a>
+        
+      </div>
+    </div>
+    <input type="hidden" name="order" value="-announced_date_first">
+    <input type="hidden" name="size" value="50">
+  </form>
+
+  
+
+  
+      
+<div class="level breathe-horizontal">
+  <div class="level-left">
+    <form method="GET" action="/search/">
+      <div style="display: none;">
+        
+          
+            <select id="searchtype" name="searchtype"><option selected value="all">All fields</option><option value="title">Title</option><option value="author">Author(s)</option><option value="abstract">Abstract</option><option value="comments">Comments</option><option value="journal_ref">Journal reference</option><option value="acm_class">ACM classification</option><option value="msc_class">MSC classification</option><option value="report_num">Report number</option><option value="paper_id">arXiv identifier</option><option value="doi">DOI</option><option value="orcid">ORCID</option><option value="license">License (URI)</option><option value="author_id">arXiv author ID</option><option value="help">Help pages</option><option value="full_text">Full text</option></select>
+          
+        
+          
+            <input id="query" name="query" type="text" value="entropic gravity emergent spacetime thermodynamics">
+          
+        
+          
+        
+          
+        
+          
+            <ul id="abstracts"><li><input checked id="abstracts-0" name="abstracts" type="radio" value="show"> <label for="abstracts-0">Show abstracts</label></li><li><input id="abstracts-1" name="abstracts" type="radio" value="hide"> <label for="abstracts-1">Hide abstracts</label></li></ul>
+          
+        
+      </div>
+      <div class="box field is-grouped is-grouped-multiline level-item">
+        <div class="control">
+          <span class="select is-small">
+            <select id="size" name="size"><option value="25">25</option><option selected value="50">50</option><option value="100">100</option><option value="200">200</option></select>
+          </span>
+          <label for="size">results per page</label>.
+        </div>
+        <div class="control">
+          <label for="order">Sort results by</label>
+          <span class="select is-small">
+            <select id="order" name="order"><option selected value="-announced_date_first">Announcement date (newest first)</option><option value="announced_date_first">Announcement date (oldest first)</option><option value="-submitted_date">Submission date (newest first)</option><option value="submitted_date">Submission date (oldest first)</option><option value="">Relevance</option></select>
+          </span>
+        </div>
+        <div class="control">
+          <button class="button is-small is-link">Go</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+      
+
+
+
+
+<ol class="breathe-horizontal" start="1"> 
+
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2609.28331">arXiv:2609.28331</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2609.28331">pdf</a>, <a href="https://arxiv.org/ps/2609.28331">ps</a>, <a href="https://arxiv.org/format/2609.28331">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Cosmology and Nongalactic Astrophysics">astro-ph.CO</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="General Relativity and Quantum Cosmology">gr-qc</span>
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="High Energy Physics - Theory">hep-th</span>
+          
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Entropy applications in cosmology: <span class="search-hit mathjax">spacetime</span> <span class="search-hit mathjax">thermodynamics</span>, holographic dark energy, <span class="search-hit mathjax">entropic</span> <span class="search-hit mathjax">gravity</span> and beyond - a review
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Saridakis%2C+E+N">Emmanuel N. Saridakis</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Luciano%2C+G+G">Giuseppe Gaetano Luciano</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Lymperis%2C+A">Andreas Lymperis</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Telali%2C+E+C">Eirini C. Telali</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2609.28331v1-abstract-short" style="display: inline;">
+        Entropy has <span class="search-hit mathjax">emerged</span> as a key concept at the intersection of&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2609.28331v1-abstract-full').style.display = 'inline'; document.getElementById('2609.28331v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2609.28331v1-abstract-full" style="display: none;">
+        Entropy has <span class="search-hit mathjax">emerged</span> as a key concept at the intersection of <span class="search-hit mathjax">gravity</span>, quantum theory, and cosmology, revealing deep connections between geometry, information, and <span class="search-hit mathjax">thermodynamics</span>. The realization that black holes are <span class="search-hit mathjax">thermodynamic</span> systems, characterized by an entropy proportional to their horizon area, has provided evidence that <span class="search-hit mathjax">spacetime</span> itself may possess a microscopic structure. Since then, entropy has acquired a central role across quantum field theory, holography, quantum <span class="search-hit mathjax">gravity</span>, and cosmology. In this review, we present a unified account of entropy in gravitational and cosmological contexts. We first survey entropy in gravitational systems, focusing on black-hole <span class="search-hit mathjax">thermodynamics</span>, entropy bounds, the holographic principle, entanglement entropy, and the area law, together with the main corrections and generalizations arising from quantum field theory, generalized uncertainty principles, modified statistics, and extended theories of <span class="search-hit mathjax">gravity</span>. We then discuss three conceptually distinct ways in which entropy is employed in cosmology. The first is through the <span class="search-hit mathjax">spacetime</span>-<span class="search-hit mathjax">thermodynamics</span> conjecture, in which gravitational dynamics <span class="search-hit mathjax">emerge</span> from <span class="search-hit mathjax">thermodynamic</span> relations applied to cosmological horizons, and generalized entropy forms consequently lead to modified cosmological evolution. The second is the holographic approach, in which entropy bounds constrain the vacuum energy of the Universe, giving rise to the holographic dark energy scenario and its various extensions. The third is <span class="search-hit mathjax">entropic</span> <span class="search-hit mathjax">gravity</span>, where <span class="search-hit mathjax">gravity</span> is interpreted as an <span class="search-hit mathjax">emergent</span> phenomenon of <span class="search-hit mathjax">entropic</span> origin, leading to interesting cosmological phenomenology. By reviewing the theoretical foundations and cosmological implications of these <span class="search-hit mathjax">entropic</span> frameworks, we aim to clarify the role of entropy, discuss open issues and outline directions toward a deeper <span class="search-hit mathjax">thermodynamic</span> and informational understanding of <span class="search-hit mathjax">gravity</span> and cosmology.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2609.28331v1-abstract-full').style.display = 'none'; document.getElementById('2609.28331v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 23 September, 2026; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> September 2026.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">132 pages, 26 figures</span>
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2511.04613">arXiv:2511.04613</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2511.04613">pdf</a>, <a href="https://arxiv.org/ps/2511.04613">ps</a>, <a href="https://arxiv.org/format/2511.04613">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="General Relativity and Quantum Cosmology">gr-qc</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Cosmology and Nongalactic Astrophysics">astro-ph.CO</span>
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="High Energy Physics - Theory">hep-th</span>
+          
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Effective matter sectors from modified entropies
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Anand%2C+A">Ankit Anand</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Devdutt%2C+S">Sahil Devdutt</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Jusufi%2C+K">Kimet Jusufi</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Saridakis%2C+E+N">Emmanuel N. Saridakis</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2511.04613v3-abstract-short" style="display: inline;">
+        We present a general formalism linking modified entropy functions directly to a modified <span class="search-hit mat
+
+... [OUTPUT TRUNCATED - 12,129 chars omitted out of 62,056 total] ...
+
+ropy, relative and conditional entropy, mutual information, etc. There are analyzed certain important inequalities and possible applications of G. Perelman and related entanglement and Rényi entropies to theories of KK QGIFs and <span class="search-hit mathjax">emergent</span> gravitational and electromagnetic interactions. New classes of exact cosmological solutions for GIFs and respective quasiperiodic evolution scenarios are elaborated. We show how classical and quantum <span class="search-hit mathjax">thermodynamic</span> values can be computed for cosmological quasiperiodic solutions and speculate how such constructions can be used for explaining structure formation in dark energy and dark matter physics.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1907.05847v4-abstract-full').style.display = 'none'; document.getElementById('1907.05847v4-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 12 January, 2021; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 9 July, 2019;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> July 2019.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">latex2e 11pt, v4 on 43 pages, with minor modifications requested by the referee, version accepted by EPJP</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          53C44; 53C50; 53C80; 81P45; 83C15; 83C55; 83C99; 83D99; 35Q75; 37J60; 37D35
+        
+
+        
+      </p>
+    
+
+    
+      <p class="comments is-size-7">
+        <span class="has-text-black-bis has-text-weight-semibold">Journal ref:</span>
+        Eur. Phys. J. Plus 136 (2021) 149
+      </p>
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1904.05149">arXiv:1904.05149</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1904.05149">pdf</a>, <a href="https://arxiv.org/ps/1904.05149">ps</a>, <a href="https://arxiv.org/format/1904.05149">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="General Physics">physics.gen-ph</span>
+        </div>
+      
+        
+          <div class="is-inline-block" style="margin-left: 0.5rem">
+            <div class="tags has-addons">
+              <span class="tag is-dark is-size-7">doi</span>
+              <span class="tag is-light is-size-7"><a class="" href="https://doi.org/10.1140/epjc/s10052-020-08798-8">10.1140/epjc/s10052-020-08798-8 <i class="fa fa-external-link" aria-hidden="true"></i></a></span>
+            </div>
+          </div>
+        
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Off-diagonal cosmological solutions in <span class="search-hit mathjax">emergent</span> <span class="search-hit mathjax">gravity</span> theories and Grigory Perelman entropy for geometric flows
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Vacaru%2C+S+I">Sergiu I. Vacaru</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Veliev%2C+E+V">Elşen Veli Veliev</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Bubuianu%2C+L">Laurenţiu Bubuianu</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1904.05149v3-abstract-short" style="display: inline;">
+        We develop an approach to the theory of relativistic geometric flows and <span class="search-hit mathjax">emergent</span>&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1904.05149v3-abstract-full').style.display = 'inline'; document.getElementById('1904.05149v3-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1904.05149v3-abstract-full" style="display: none;">
+        We develop an approach to the theory of relativistic geometric flows and <span class="search-hit mathjax">emergent</span> <span class="search-hit mathjax">gravity</span> defined by entropy functionals and related statistical <span class="search-hit mathjax">thermodynamics</span> models. Nonholonomic deformations of G. Perelman&#39;s functionals and related <span class="search-hit mathjax">entropic</span> values are used for deriving relativistic geometric evolution flow equations. For self-similar configurations, such equations describe generalized Ricci solitons defining modified Einstein equations. We analyze possible connections between relativistic models of nonholonomic Ricci flows and <span class="search-hit mathjax">emergent</span> modified <span class="search-hit mathjax">gravity</span> theories. We prove that corresponding systems of nonlinear partial differential equations, PDEs, for <span class="search-hit mathjax">entropic</span> flows and modified <span class="search-hit mathjax">gravity</span> possess certain general decoupling and integration properties. There are constructed new classes of exact and parametric solutions for nonstationary configurations and locally anisotropic cosmological metrics in modified <span class="search-hit mathjax">gravity</span> theories and general relativity. Such solutions describe scenarios of nonlinear geometric evolution and gravitational and matter field dynamics with pattern-forming and quasiperiodic structure and various space quasicrystal and deformed <span class="search-hit mathjax">spacetime</span> crystal models. We analyze new classes of generic off-diagonal solutions for <span class="search-hit mathjax">entropic</span> <span class="search-hit mathjax">gravity</span> theories and show how such solutions can be used for explaining structure formation in modern cosmology. Finally, we speculate why the approaches with Perelman-Lyapunov type functionals are more general or complementary to the constructions elaborated using the concept of Bekenstein-Hawking entropy.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1904.05149v3-abstract-full').style.display = 'none'; document.getElementById('1904.05149v3-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 23 December, 2020; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 9 March, 2019;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> April 2019.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">accepted to EPJC; latex2e 11pt, 35 pages with a table of contents; v3 is substantially modified with a new title and a new co-author</span>
+    </p>
+    
+
+    
+      <p class="comments is-size-7">
+        
+
+        
+          <span class="has-text-black-bis has-text-weight-semibold">MSC Class:</span>
+          53C44; 53C50; 53C80; 82D99; 83C15; 83C55; 83C99; 83D99; 35Q75; 37J60; 37D35
+        
+
+        
+      </p>
+    
+
+    
+      <p class="comments is-size-7">
+        <span class="has-text-black-bis has-text-weight-semibold">Journal ref:</span>
+        Eur. Phys. J. C 81 (2021) 81
+      </p>
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1807.06451">arXiv:1807.06451</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1807.06451">pdf</a>, <a href="https://arxiv.org/format/1807.06451">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="General Physics">physics.gen-ph</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="High Energy Physics - Theory">hep-th</span>
+          
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        On the nature of quantum <span class="search-hit mathjax">gravity</span>
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Kiosses%2C+V+I">Vasileios I. Kiosses</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1807.06451v2-abstract-short" style="display: inline;">
+        It was recently advanced the argument that Unruh effect <span class="search-hit mathjax">emerges</span> from the study of quantum field theory in quantum space-time. Quantum space-time is identified with the Hilbert space of a new kind of quantum fields, the accelerated fields, which are defined in momentum space. In this work, we argue that the interactions between such fields offer a clear disti&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1807.06451v2-abstract-full').style.display = 'inline'; document.getElementById('1807.06451v2-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1807.06451v2-abstract-full" style="display: none;">
+        It was recently advanced the argument that Unruh effect <span class="search-hit mathjax">emerges</span> from the study of quantum field theory in quantum space-time. Quantum space-time is identified with the Hilbert space of a new kind of quantum fields, the accelerated fields, which are defined in momentum space. In this work, we argue that the interactions between such fields offer a clear distinction between flat and curved space-times. Free accelerated fields are associated with flat <span class="search-hit mathjax">spacetime</span>, while interacting accelerated fields with curved <span class="search-hit mathjax">spacetimes</span>. Our intuition that quantum <span class="search-hit mathjax">gravity</span> arises via field interactions is verified by invoking quantum statistics. Studying the Unruh-like effect of accelerated fields, we show that any massive object behaves as a black body at temperature which is inversely proportional to its mass, radiating space-time quanta. With a heuristic argument, it is shown that Hawking radiation naturally arises in a theory in which space-time is quantized. Finally, in terms of <span class="search-hit mathjax">thermodynamics</span>, <span class="search-hit mathjax">gravity</span> can be identified with an <span class="search-hit mathjax">entropic</span> force guaranteed by the second law of <span class="search-hit mathjax">thermodynamics</span>.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1807.06451v2-abstract-full').style.display = 'none'; document.getElementById('1807.06451v2-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 5 December, 2018; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 14 July, 2018;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> July 2018.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">10 papges, 1 figure. Revised version</span>
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1010.5837">arXiv:1010.5837</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1010.5837">pdf</a>, <a href="https://arxiv.org/ps/1010.5837">ps</a>, <a href="https://arxiv.org/format/1010.5837">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="General Relativity and Quantum Cosmology">gr-qc</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="High Energy Physics - Theory">hep-th</span>
+          
+        </div>
+      
+        
+          <div class="is-inline-block" style="margin-left: 0.5rem">
+            <div class="tags has-addons">
+              <span class="tag is-dark is-size-7">doi</span>
+              <span class="tag is-light is-size-7"><a class="" href="https://doi.org/10.1142/S0218271811019049">10.1142/S0218271811019049 <i class="fa fa-external-link" aria-hidden="true"></i></a></span>
+            </div>
+          </div>
+        
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        <span class="search-hit mathjax">Gravity</span> and Nonequilibrium <span class="search-hit mathjax">Thermodynamics</span> of Classical Matter
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Hu%2C+B+L">B. L. Hu</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1010.5837v1-abstract-short" style="display: inline;">
+        Renewed interest in deriving <span class="search-hit mathjax">gravity</span> (more precisely, the Einstein equations) from&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1010.5837v1-abstract-full').style.display = 'inline'; document.getElementById('1010.5837v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1010.5837v1-abstract-full" style="display: none;">
+        Renewed interest in deriving <span class="search-hit mathjax">gravity</span> (more precisely, the Einstein equations) from <span class="search-hit mathjax">thermodynamics</span> considerations [1, 2] is stirred up by a recent proposal that &#39;<span class="search-hit mathjax">gravity</span> is an <span class="search-hit mathjax">entropic</span> force&#39; [3] (see also [4]). Even though I find the arguments justifying such a claim in this latest proposal rather ad hoc and simplistic compared to the original one I would unreservedly support the call to explore deeper the relation between <span class="search-hit mathjax">gravity</span> and <span class="search-hit mathjax">thermodynamics</span>, this having the same spirit as my long-held view that general relativity is the hydrodynamic limit [5, 6] of some underlying theories for the microscopic structure of <span class="search-hit mathjax">spacetime</span> - all these proposals, together with that of [7, 8], attest to the <span class="search-hit mathjax">emergent</span> nature of <span class="search-hit mathjax">gravity</span> [9]. In this first paper of two we set the modest goal of studying the nonequilibrium <span class="search-hit mathjax">thermodynamics</span> of classical matter only, bringing afore some interesting prior results, without invoking any quantum considerations such as Bekenstein-Hawking entropy, holography or Unruh effect. This is for the sake of understanding the nonequilibrium nature of classical <span class="search-hit mathjax">gravity</span> which is at the root of many salient features of black hole physics. One important property of gravitational systems, from self-gravitating gas to black holes, is their negative heat capacity, which is the source of many out-of-the ordinary dynamical and <span class="search-hit mathjax">thermodynamic</span> features such as the non-existence in isolated systems of <span class="search-hit mathjax">thermodynamically</span> stable configurations, which actually provides the condition for gravitational stability. A related property is that, being systems with long range interaction, they are nonextensive and relax extremely slowly towards equilibrium. Here we explore how much of the known features of black hole <span class="search-hit mathjax">thermodynamics</span> can be derived from this classical nonequilibrium perspective. A sequel paper will address <span class="search-hit mathjax">gravity</span> and nonequilibrium <span class="search-hit mathjax">thermodynamics</span> of quantum fields [10].
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1010.5837v1-abstract-full').style.display = 'none'; document.getElementById('1010.5837v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 27 October, 2010; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> October 2010.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">25 pages essay. Invited Talk at Mariofest, March 2010, Rosario, Argentina. Festschrift to appear as an issue of IJMPD</span>
+    </p>
+    
+
+    
+
+    
+      <p class="comments is-size-7">
+        <span class="has-text-black-bis has-text-weight-semibold">Journal ref:</span>
+        Int.J.Mod.Phys.D20:697-716,2011
+      </p>
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1005.2996">arXiv:1005.2996</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1005.2996">pdf</a>, <a href="https://arxiv.org/ps/1005.2996">ps</a>, <a href="https://arxiv.org/format/1005.2996">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="General Relativity and Quantum Cosmology">gr-qc</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="High Energy Physics - Theory">hep-th</span>
+          
+        </div>
+      
+        
+          <div class="is-inline-block" style="margin-left: 0.5rem">
+            <div class="tags has-addons">
+              <span class="tag is-dark is-size-7">doi</span>
+              <span class="tag is-light is-size-7"><a class="" href="https://doi.org/10.1103/PhysRevD.82.044030">10.1103/PhysRevD.82.044030 <i class="fa fa-external-link" aria-hidden="true"></i></a></span>
+            </div>
+          </div>
+        
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        <span class="search-hit mathjax">Entropic</span> force, noncommutative <span class="search-hit mathjax">gravity</span> and ungravity
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Nicolini%2C+P">Piero Nicolini</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1005.2996v3-abstract-short" style="display: inline;">
+        After recalling the basic concepts of <span class="search-hit mathjax">gravity</span> as an&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1005.2996v3-abstract-full').style.display = 'inline'; document.getElementById('1005.2996v3-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1005.2996v3-abstract-full" style="display: none;">
+        After recalling the basic concepts of <span class="search-hit mathjax">gravity</span> as an <span class="search-hit mathjax">emergent</span> phenomenon, we analyze the recent derivation of Newton&#39;s law in terms of <span class="search-hit mathjax">entropic</span> force proposed by Verlinde. By reviewing some points of the procedure, we extend it to the case of a generic quantum <span class="search-hit mathjax">gravity</span> <span class="search-hit mathjax">entropic</span> correction to get compelling deviations to the Newton&#39;s law. More specifically, we study: (1) noncommutative geometry deviations and (2) ungraviton corrections. As a special result in the noncommutative case, we find that the noncommutative character of the manifold would be equivalent to the temperature of a <span class="search-hit mathjax">thermodynamic</span> system. Therefore, in analogy to the zero temperature configuration, the description of <span class="search-hit mathjax">spacetime</span> in terms of a differential manifold could be obtained only asymptotically. Finally, we extend the Verlinde&#39;s derivation to a general case, which includes all possible effects, noncommutativity, ungravity, asymptotically safe <span class="search-hit mathjax">gravity</span>, electrostatic energy, and extra dimensions, showing that the procedure is solid versus such modifications.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1005.2996v3-abstract-full').style.display = 'none'; document.getElementById('1005.2996v3-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 13 August, 2010; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 17 May, 2010;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> May 2010.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">8 pages, final version published on Physical Review D</span>
+    </p>
+    
+
+    
+
+    
+      <p class="comments is-size-7">
+        <span class="has-text-black-bis has-text-weight-semibold">Journal ref:</span>
+        Phys.Rev.D82:044030,2010
+      </p>
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1002.2668">arXiv:1002.2668</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1002.2668">pdf</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="General Physics">physics.gen-ph</span>
+        </div>
+      
+        
+          <div class="is-inline-block" style="margin-left: 0.5rem">
+            <div class="tags has-addons">
+              <span class="tag is-dark is-size-7">doi</span>
+              <span class="tag is-light is-size-7"><a class="" href="https://doi.org/10.3390/e13050936">10.3390/e13050936 <i class="fa fa-external-link" aria-hidden="true"></i></a></span>
+            </div>
+          </div>
+        
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Is <span class="search-hit mathjax">Gravity</span> an <span class="search-hit mathjax">Entropic</span> Force?
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Gao%2C+S">Shan Gao</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1002.2668v2-abstract-short" style="display: inline;">
+        The remarkable connections between <span class="search-hit mathjax">gravity</span> and&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1002.2668v2-abstract-full').style.display = 'inline'; document.getElementById('1002.2668v2-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1002.2668v2-abstract-full" style="display: none;">
+        The remarkable connections between <span class="search-hit mathjax">gravity</span> and <span class="search-hit mathjax">thermodynamics</span> seem to imply that <span class="search-hit mathjax">gravity</span> is not fundamental but <span class="search-hit mathjax">emergent</span>, and in particular, as Verlinde suggested, <span class="search-hit mathjax">gravity</span> is probably an <span class="search-hit mathjax">entropic</span> force. In this paper, we will argue that the idea of <span class="search-hit mathjax">gravity</span> as an <span class="search-hit mathjax">entropic</span> force is debatable. It is shown that there is no convincing analogy between <span class="search-hit mathjax">gravity</span> and <span class="search-hit mathjax">entropic</span> force in Verlinde&#39;s example. Neither holographic screen nor test particle satisfies all requirements for the existence of <span class="search-hit mathjax">entropic</span> force in a <span class="search-hit mathjax">thermodynamics</span> system. Furthermore, we show that the entropy increase of the screen is not caused by its statistical tendency to increase entropy as required by the existence of <span class="search-hit mathjax">entropic</span> force, but in fact caused by <span class="search-hit mathjax">gravity</span>. Therefore, Verlinde&#39;s argument for the <span class="search-hit mathjax">entropic</span> origin of <span class="search-hit mathjax">gravity</span> is problematic. In addition, we argue that the existence of a minimum size of <span class="search-hit mathjax">spacetime</span>, together with the Heisenberg uncertainty principle in quantum theory, may imply the fundamental existence of <span class="search-hit mathjax">gravity</span> as a geometric property of <span class="search-hit mathjax">spacetime</span>. This may provide a further support for the conclusion that <span class="search-hit mathjax">gravity</span> is not an <span class="search-hit mathjax">entropic</span> force.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1002.2668v2-abstract-full').style.display = 'none'; document.getElementById('1002.2668v2-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 16 July, 2011; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 12 February, 2010;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> February 2010.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">12 pages</span>
+    </p>
+    
+
+    
+
+    
+      <p class="comments is-size-7">
+        <span class="has-text-black-bis has-text-weight-semibold">Journal ref:</span>
+        Entropy 13:936-948,2011
+      </p>
+    
+  </li>
+
+</ol>
+
+
+  
+
+
+      <div class="is-hidden-tablet">
+        <!-- feedback for mobile only -->
+        <span class="help" style="display: inline-block;"><a href="https://github.com/arXiv/arxiv-search/releases">Search v0.5.6 released 2020-02-24</a>&nbsp;&nbsp;</span>
+      </div>
+    </div>
+
+  </main>
+  <footer>
+    <footer class="ds-site-footer">
+  <div class="ds-site-footer-grid">
+    <div class="ds-site-footer-main">
+      <div class="ds-site-footer-ack">
+        We gratefully acknowledge support from our <a href="https://info.arxiv.org/about/major_funders.html"><strong>major funders</strong></a>,
+        <a href="https://info.arxiv.org/about/ourmembers.html"><strong>member institutions</strong></a><span class="ack-member-inline" hidden>, <strong></strong></span>,
+        and all contributors.
+      </div>
+      <nav class="ds-site-footer-links" aria-label="Site navigation">
+        <a href="https://info.arxiv.org/about">About</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help">Help</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/contact.html">Contact</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/subscribe.html">Subscribe</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/license/index.html">Copyright</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/policies/privacy_policy.html">Privacy</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/web_accessibility.html">Accessibility</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://status.arxiv.org/" target="_blank" rel="noopener noreferrer">Operational Status<span class="is-sr-only"> (opens in new tab)</span></a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+  </footer>
+  <script src="https://static.arxiv.org/static/base/1.0.0a5/js/member_acknowledgement.js"></script>
+  </body>
+</html>

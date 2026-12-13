@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!-- new favicon config and versions by realfavicongenerator.net -->
+<link rel="apple-touch-icon" sizes="180x180" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/favicon-16x16.png">
+<link rel="manifest" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/site.webmanifest">
+<link rel="mask-icon" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/safari-pinned-tab.svg" color="#b31b1b">
+<link rel="shortcut icon" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/favicon.ico">
+<meta name="msapplication-TileColor" content="#b31b1b">
+<meta name="msapplication-config" content="images/icons/browserconfig.xml">
+<meta name="theme-color" content="#b31b1b">
+<!-- end favicon config -->
+<title>Search | arXiv e-print repository</title>
+<script defer src="https://static.arxiv.org/static/base/1.0.0a5/fontawesome-free-5.11.2-web/js/all.js"></script>
+<link rel="stylesheet" href="https://static.arxiv.org/static/base/1.0.0a5/css/arxivstyle.css" />
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    messageStyle: "none",
+    extensions: ["tex2jax.js"],
+    jax: ["input/TeX", "output/HTML-CSS"],
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+      processEscapes: true,
+      ignoreClass: '.*',
+      processClass: 'mathjax.*'
+    },
+    TeX: {
+        extensions: ["AMSmath.js", "AMSsymbols.js", "noErrors.js"],
+        noErrors: {
+          inlineDelimiters: ["$","$"],
+          multiLine: false,
+          style: {
+            "font-size": "normal",
+            "border": ""
+          }
+        }
+    },
+    "HTML-CSS": { availableFonts: ["TeX"] }
+  });
+</script>
+<script src='//static.arxiv.org/MathJax-2.7.3/MathJax.js'></script>
+<script src="https://static.arxiv.org/static/base/1.0.0a5/js/notification.js"></script>
+
+    
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="https://static.arxiv.org/static/design-system/latest/design-system-components.css">
+<link rel="stylesheet" href="https://static.arxiv.org/static/design-system/latest/fonts.css">
+  <link rel="stylesheet" href="https://static.arxiv.org/static/search/0.5.6/css/bulma-tooltip.min.css" />
+  <link rel="stylesheet" href="https://static.arxiv.org/static/search/0.5.6/css/search.css" />
+  <script
+    src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
+    integrity="sha256-k2WSCIexGzOj3Euiig+TlR8gA0EmPjuc79OEeY5L45g="
+    crossorigin="anonymous"></script>
+
+  <script src="https://static.arxiv.org/static/search/0.5.6/js/fieldset.js"></script>
+  <style>
+  radio#cf-customfield_11400 {
+    display: none;
+  }
+  /* Render the spinout .ds-site-footer standalone / full-bleed. search extends the
+     legacy base, whose bare wrapping <footer> (in base/base.html, outside any
+     overridable block — so it can't be removed from here) is styled by
+     arxivstyle.css with a grey background (hsl(0,0%,95%)) + 1em 2em padding,
+     boxing our warm-wash footer inside a second grey band. display:contents drops
+     the wrapper's box entirely (cleaner than zeroing individual properties) so
+     .ds-site-footer renders in its place; it inherits flex-shrink:0 from the same
+     legacy `footer` rule, so the sticky footer still works. Search-specific
+     legacy-base integration; the shared chrome CSS stays byte-identical to the SSOT. */
+  body > footer {
+    display: contents;
+  }
+  </style>
+
+  </head>
+  <body>
+  
+  
+  <header><a href="#main-container" class="is-sr-only">Skip to main content</a>
+    
+
+<div id="ds-announcement"></div>
+
+<script src="https://static.arxiv.org/static/design-system/latest/chrome/banner.js" defer></script>
+<script src="https://static.arxiv.org/static/design-system/latest/chrome/header.js" defer></script>
+<header class="ds-site-header ">
+  <a aria-hidden="true" tabindex="-1" href="https://arxiv.org/IgnoreMe" class="is-sr-only"></a>
+  <a href="https://arxiv.org/" class="ds-site-header-logo" aria-label="archive home">
+    <img src="https://static.arxiv.org/static/design-system/latest/logos/arxiv-logo.svg" alt="archive">
+  </a>
+  
+  <a id="ds-search-toggle" class="ds-site-header-search-link" href="https://arxiv.org/search" aria-controls="ds-search-overlay" aria-expanded="false">
+    <svg class="ds-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <circle cx="11" cy="11" r="8"/>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <span>Search</span>
+  </a>
+  
+  <button type="button" id="ds-nav-toggle" class="ds-site-header-nav-toggle"
+    aria-label="Open menu" aria-controls="ds-site-header-nav" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  
+  <nav class="ds-site-header-nav" id="ds-site-header-nav" aria-label="Main navigation">
+    <a href="https://arxiv.org/submit">Submit</a>
+    <a href="https://info.arxiv.org/about/donate.html">Donate</a>
+    <span class="ds-site-header-divider" aria-hidden="true"></span>
+    
+    <a href="https://arxiv.org/login" class="ds-site-header-login">Log in</a>
+  </nav>
+  
+  
+</header>
+
+<div class="ds-search-overlay" id="ds-search-overlay" hidden>
+  <div class="ds-search-overlay-panel" role="search">
+    <form method="GET" action="https://arxiv.org/search">
+      <label for="ds-search-input" class="is-sr-only">Search arXiv</label>
+      <input type="text" name="query" id="ds-search-input" class="ds-input" autocomplete="off"
+        placeholder="Search papers by title, author, abstract, or ID...">
+      <input type="hidden" name="searchtype" value="all">
+      <input type="hidden" name="source" value="header">
+    </form>
+    <p class="ds-hint">
+      Press Enter to search &middot; <a href="https://arxiv.org/search/advanced">Advanced search</a>
+    </p>
+  </div>
+</div>
+
+
+  </header>
+  <main class="container" id="main-container">
+    
+
+
+    
+  <div class="level is-marginless">
+    <div class="level-left">
+      <h1 class="title is-clearfix">
+    
+        Showing 1&ndash;38 of 38 results for all: <span class="mathjax">Szilard engine information work extraction</span>
+    
+</h1>
+    </div>
+    <div class="level-right is-hidden-mobile">
+      <!-- feedback for mobile is moved to footer -->
+      <span class="help" style="display: inline-block;"><a href="https://github.com/arXiv/arxiv-search/releases">Search v0.5.6 released 2020-02-24</a>&nbsp;&nbsp;</span>
+    </div>
+  </div>
+    <div class="content">
+      
+  <form method="GET" action="/search/"  aria-role="search">
+    
+
+    
+    <div class="field has-addons-tablet">
+      <div class="control is-expanded">
+        <label for="query" class="hidden-label">Search term or terms</label>
+        
+          <input class="input is-medium" id="query" name="query" placeholder="Search term..." type="text" value="Szilard engine information work extraction">
+        
+        
+      </div>
+      <div class="select control is-medium">
+        <label class="is-hidden" for="searchtype">Field</label>
+        <select class="is-medium" id="searchtype" name="searchtype"><option selected value="all">All fields</option><option value="title">Title</option><option value="author">Author(s)</option><option value="abstract">Abstract</option><option value="comments">Comments</option><option value="journal_ref">Journal reference</option><option value="acm_class">ACM classification</option><option value="msc_class">MSC classification</option><option value="report_num">Report number</option><option value="paper_id">arXiv identifier</option><option value="doi">DOI</option><option value="orcid">ORCID</option><option value="license">License (URI)</option><option value="author_id">arXiv author ID</option><option value="help">Help pages</option><option value="full_text">Full text</option></select>
+      </div>
+      <div class="control">
+          <button class="button is-link is-medium">Search</button>
+      </div>
+    </div>
+    <div class="field">
+      <div class="control is-size-7">
+        
+        <label class="radio">
+          <input checked id="abstracts-0" name="abstracts" type="radio" value="show"> Show abstracts
+        </label>
+        
+        <label class="radio">
+          <input id="abstracts-1" name="abstracts" type="radio" value="hide"> Hide abstracts
+        </label>
+        
+      </div>
+    </div>
+    <div class="is-clearfix" style="height: 2.5em"> 
+      <div class="is-pulled-right">
+        
+        <a href="/search/advanced?terms-0-term=Szilard+engine+information+work+extraction&amp;terms-0-field=all&amp;size=50&amp;order=-announced_date_first">Advanced Search</a>
+        
+      </div>
+    </div>
+    <input type="hidden" name="order" value="-announced_date_first">
+    <input type="hidden" name="size" value="50">
+  </form>
+
+  
+
+  
+      
+<div class="level breathe-horizontal">
+  <div class="level-left">
+    <form method="GET" action="/search/">
+      <div style="display: none;">
+        
+          
+            <select id="searchtype" name="searchtype"><option selected value="all">All fields</option><option value="title">Title</option><option value="author">Author(s)</option><option value="abstract">Abstract</option><option value="comments">Comments</option><option value="journal_ref">Journal reference</option><option value="acm_class">ACM classification</option><option value="msc_class">MSC classification</option><option value="report_num">Report number</option><option value="paper_id">arXiv identifier</option><option value="doi">DOI</option><option value="orcid">ORCID</option><option value="license">License (URI)</option><option value="author_id">arXiv author ID</option><option value="help">Help pages</option><option value="full_text">Full text</option></select>
+          
+        
+          
+            <input id="query" name="query" type="text" value="Szilard engine information work extraction">
+          
+        
+          
+        
+          
+        
+          
+            <ul id="abstracts"><li><input checked id="abstracts-0" name="abstracts" type="radio" value="show"> <label for="abstracts-0">Show abstracts</label></li><li><input id="abstracts-1" name="abstracts" type="radio" value="hide"> <label for="abstracts-1">Hide abstracts</label></li></ul>
+          
+        
+      </div>
+      <div class="box field is-grouped is-grouped-multiline level-item">
+        <div class="control">
+          <span class="select is-small">
+            <select id="size" name="size"><option value="25">25</option><option selected value="50">50</option><option value="100">100</option><option value="200">200</option></select>
+          </span>
+          <label for="size">results per page</label>.
+        </div>
+        <div class="control">
+          <label for="order">Sort results by</label>
+          <span class="select is-small">
+            <select id="order" name="order"><option selected value="-announced_date_first">Announcement date (newest first)</option><option value="announced_date_first">Announcement date (oldest first)</option><option value="-submitted_date">Submission date (newest first)</option><option value="submitted_date">Submission date (oldest first)</option><option value="">Relevance</option></select>
+          </span>
+        </div>
+        <div class="control">
+          <button class="button is-small is-link">Go</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+      
+
+
+
+
+<ol class="breathe-horizontal" start="1"> 
+
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2607.16186">arXiv:2607.16186</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2607.16186">pdf</a>, <a href="https://arxiv.org/ps/2607.16186">ps</a>, <a href="https://arxiv.org/format/2607.16186">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Statistical Mechanics">cond-mat.stat-mech</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Nonequilibrium thermodynamics of feedback-control: a phase-space perspective
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Almanza-Marrero%2C+J+A">José A. Almanza-Marrero</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2607.16186v1-abstract-short" style="display: inline;">
+        Maxwell demons can convert knowledge into thermodynamic advantage by using measurement-acquired <span class="search-hit mathjax">information</span>. However, standard formulations of this problem assume that the demon has access to the system&#39;s entire phase space, an assumption that fails in many practical applications. Here, I address this problem by deriving fluctuation relations for general&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2607.16186v1-abstract-full').style.display = 'inline'; document.getElementById('2607.16186v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2607.16186v1-abstract-full" style="display: none;">
+        Maxwell demons can convert knowledge into thermodynamic advantage by using measurement-acquired <span class="search-hit mathjax">information</span>. However, standard formulations of this problem assume that the demon has access to the system&#39;s entire phase space, an assumption that fails in many practical applications. Here, I address this problem by deriving fluctuation relations for general feedback-controlled systems, including such singular cases. The central quantity is a generalized notion of unavailable <span class="search-hit mathjax">information</span>: a portion of the acquired <span class="search-hit mathjax">information</span> that cannot be used to <span class="search-hit mathjax">extract</span> useful <span class="search-hit mathjax">work</span>. Finally, a <span class="search-hit mathjax">Szilard</span> <span class="search-hit mathjax">engine</span> with finite resolution illustrates these results. In the high-resolution limit, the <span class="search-hit mathjax">information</span> acquired by the demon may diverge, yet the <span class="search-hit mathjax">extractable</span> <span class="search-hit mathjax">work</span> remains finite. This <span class="search-hit mathjax">work</span> shows that this occurs because an equally divergent amount of <span class="search-hit mathjax">information</span> becomes unavailable.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2607.16186v1-abstract-full').style.display = 'none'; document.getElementById('2607.16186v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 17 July, 2026; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> July 2026.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">4+5 pages, 3 figures</span>
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2603.06160">arXiv:2603.06160</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2603.06160">pdf</a>, <a href="https://arxiv.org/ps/2603.06160">ps</a>, <a href="https://arxiv.org/format/2603.06160">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Soft Condensed Matter">cond-mat.soft</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Statistical Mechanics">cond-mat.stat-mech</span>
+          
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        <span class="search-hit mathjax">Extracting</span> <span class="search-hit mathjax">work</span> from hidden degrees of freedom
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Muruga%2C+L">Lokesh Muruga</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Ginot%2C+F">Felix Ginot</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Loos%2C+S+A+M">Sarah A. M. Loos</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Bechinger%2C+C">Clemens Bechinger</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2603.06160v1-abstract-short" style="display: inline;">
+        Thermodynamics establishes that <span class="search-hit mathjax">information</span> acquired through measurement can be converted into&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2603.06160v1-abstract-full').style.display = 'inline'; document.getElementById('2603.06160v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2603.06160v1-abstract-full" style="display: none;">
+        Thermodynamics establishes that <span class="search-hit mathjax">information</span> acquired through measurement can be converted into <span class="search-hit mathjax">work</span>, as exemplified by Maxwell&#39;s demon and <span class="search-hit mathjax">Szilard</span> <span class="search-hit mathjax">engines</span>. Most experimental realizations of <span class="search-hit mathjax">information</span> <span class="search-hit mathjax">engines</span>, however, implicitly assume Markovian environments, in which <span class="search-hit mathjax">information</span> exchanged with the surroundings is irreversibly lost. Many physical systems instead exhibit environmental memory, with hidden degrees of freedom retaining correlations with the system&#39;s past and giving rise to non Markovian dynamics. Whether and how such concealed memory can be harnessed as a thermodynamic resource has remained an open question. Here we experimentally demonstrate <span class="search-hit mathjax">work</span> <span class="search-hit mathjax">extraction</span> from environmental memory. Using time resolved measurements on an optically trapped Brownian particle in equilibrium, we implement a time delayed double measurement protocol that retrieves <span class="search-hit mathjax">information</span> via backflow from hidden bath degrees of freedom. We show that this <span class="search-hit mathjax">information</span> backflow alters relaxation dynamics, can be quantified independently of initial state effects, and when appropriately exploited enhances <span class="search-hit mathjax">work</
+
+... [OUTPUT TRUNCATED - 144,967 chars omitted out of 194,892 total] ...
+
+ss="search-hit mathjax">information</span>. If the answer is yes, what is its mathematical formula? First, by using a bipartite memory we show that the <span class="search-hit mathjax">work</span> <span class="search-hit mathjax">extractable</span> from a heat <span class="search-hit mathjax">engine</span> is bounded not only by the free energy change and the sum of the entropy change of an individual memory but also by the change of quantum mutual <span class="search-hit mathjax">information</span> contained inside the memory. We then find that the <span class="search-hit mathjax">engine</span> can be driven by purely quantum <span class="search-hit mathjax">information</span>, expressed as the so-called quantum discord, forming a part of the quantum mutual <span class="search-hit mathjax">information</span>. To confirm it, as a physical example we present the <span class="search-hit mathjax">Szilard</span> <span class="search-hit mathjax">engine</span> containing a diatomic molecule with a semi-permeable wall.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1302.3011v2-abstract-full').style.display = 'none'; document.getElementById('1302.3011v2-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 5 August, 2013; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 13 February, 2013;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> February 2013.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">5 pages, 2 figures</span>
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1208.3985">arXiv:1208.3985</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1208.3985">pdf</a>, <a href="https://arxiv.org/ps/1208.3985">ps</a>, <a href="https://arxiv.org/format/1208.3985">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Quantum Physics">quant-ph</span>
+        </div>
+      
+        
+          <div class="is-inline-block" style="margin-left: 0.5rem">
+            <div class="tags has-addons">
+              <span class="tag is-dark is-size-7">doi</span>
+              <span class="tag is-light is-size-7"><a class="" href="https://doi.org/10.1016/j.aop.2012.08.008">10.1016/j.aop.2012.08.008 <i class="fa fa-external-link" aria-hidden="true"></i></a></span>
+            </div>
+          </div>
+        
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Revisiting the quantum <span class="search-hit mathjax">Szilard</span> <span class="search-hit mathjax">engine</span> with fully quantum considerations
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Li%2C+H">Hai Li</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Zou%2C+J">Jian Zou</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Li%2C+J">Jun-Gang Li</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Shao%2C+B">Bin Shao</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Wu%2C+L">Lian-Ao Wu</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1208.3985v2-abstract-short" style="display: inline;">
+        By considering level shifting during the insertion process we revisit the quantum <span class="search-hit mathjax">Szilard</span>&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1208.3985v2-abstract-full').style.display = 'inline'; document.getElementById('1208.3985v2-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1208.3985v2-abstract-full" style="display: none;">
+        By considering level shifting during the insertion process we revisit the quantum <span class="search-hit mathjax">Szilard</span> <span class="search-hit mathjax">engine</span> (QSZE) with fully quantum consideration. We derive the general expressions of the heat absorbed from thermal bath and the total <span class="search-hit mathjax">work</span> done to the environment by the system in a cycle with two different cyclic strategies. We find that only the quantum <span class="search-hit mathjax">information</span> contributes to the absorbed heat, and the classical <span class="search-hit mathjax">information</span> acts like a feedback controller and has no direct effect on the absorbed heat. This is the first demonstration of the different effects of quantum <span class="search-hit mathjax">information</span> and classical <span class="search-hit mathjax">information</span> for <span class="search-hit mathjax">extracting</span> heat from the bath in the QSZE. Moreover, when the well width $L\rightarrow \infty $ or the temperature of the bath $T\rightarrow \infty $ the QSZE reduces to the classical <span class="search-hit mathjax">Szilard</span> <span class="search-hit mathjax">engine</span> (CSZE), and the total <span class="search-hit mathjax">work</span> satisfies the relation $W_{\mathtt{tot}}=k_{B}T \mathtt{ln}2$ as obtained by Sang Wook Kim et al. [Phys. Rev. Lett. 106, 070401 (2011)] for one particle case.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1208.3985v2-abstract-full').style.display = 'none'; document.getElementById('1208.3985v2-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 29 August, 2012; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 20 August, 2012;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> August 2012.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">17 pages, 3 figures, to be published in Annals of Physics(NY)</span>
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1203.0469">arXiv:1203.0469</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1203.0469">pdf</a>, <a href="https://arxiv.org/ps/1203.0469">ps</a>, <a href="https://arxiv.org/format/1203.0469">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Quantum Physics">quant-ph</span>
+        </div>
+      
+        
+          <div class="is-inline-block" style="margin-left: 0.5rem">
+            <div class="tags has-addons">
+              <span class="tag is-dark is-size-7">doi</span>
+              <span class="tag is-light is-size-7"><a class="" href="https://doi.org/10.1038/srep06995">10.1038/srep06995 <i class="fa fa-external-link" aria-hidden="true"></i></a></span>
+            </div>
+          </div>
+        
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Measurement and Particle Statistics in the <span class="search-hit mathjax">Szilard</span> <span class="search-hit mathjax">Engine</span>
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Plesch%2C+M">Martin Plesch</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Dahlsten%2C+O">Oscar Dahlsten</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Goold%2C+J">John Goold</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Vedral%2C+V">Vlatko Vedral</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1203.0469v1-abstract-short" style="display: inline;">
+        A <span class="search-hit mathjax">Szilard</span>&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1203.0469v1-abstract-full').style.display = 'inline'; document.getElementById('1203.0469v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1203.0469v1-abstract-full" style="display: none;">
+        A <span class="search-hit mathjax">Szilard</span> <span class="search-hit mathjax">Engine</span> is a hypothetical device which is able to <span class="search-hit mathjax">extract</span> <span class="search-hit mathjax">work</span> from a single thermal reservoir by measuring the position of particles within the <span class="search-hit mathjax">engine</span>. We derive the amount of <span class="search-hit mathjax">work</span> that can be <span class="search-hit mathjax">extracted</span> from such a device in the low temperature limit. Interestingly, we show this <span class="search-hit mathjax">work</span> is determined by the <span class="search-hit mathjax">information</span> gain of the initial measurement rather than by the number and type of particles which constitute the <span class="search-hit mathjax">working</span> substance. Our <span class="search-hit mathjax">work</span> provides another clear connection between <span class="search-hit mathjax">information</span> gain and <span class="search-hit mathjax">extractable</span> <span class="search-hit mathjax">work</span> in thermodynamical processes.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1203.0469v1-abstract-full').style.display = 'none'; document.getElementById('1203.0469v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 2 March, 2012; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> March 2012.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">4 pages</span>
+    </p>
+    
+
+    
+
+    
+      <p class="comments is-size-7">
+        <span class="has-text-black-bis has-text-weight-semibold">Journal ref:</span>
+        Scientific Reports 4, Article number: 6995 (2014)
+      </p>
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1112.0462">arXiv:1112.0462</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1112.0462">pdf</a>, <a href="https://arxiv.org/ps/1112.0462">ps</a>, <a href="https://arxiv.org/format/1112.0462">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Statistical Mechanics">cond-mat.stat-mech</span>
+        </div>
+      
+        
+          <div class="is-inline-block" style="margin-left: 0.5rem">
+            <div class="tags has-addons">
+              <span class="tag is-dark is-size-7">doi</span>
+              <span class="tag is-light is-size-7"><a class="" href="https://doi.org/10.1103/PhysRevE.84.061110">10.1103/PhysRevE.84.061110 <i class="fa fa-external-link" aria-hidden="true"></i></a></span>
+            </div>
+          </div>
+        
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        The thermodynamic cost of measurements
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Granger%2C+L">Léo Granger</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Kantz%2C+H">Holger Kantz</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1112.0462v1-abstract-short" style="display: inline;">
+        The measurement of thermal fluctuations provides <span class="search-hit mathjax">information</span> about the microscopic state of a thermodynamic system and can be used in order to&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1112.0462v1-abstract-full').style.display = 'inline'; document.getElementById('1112.0462v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1112.0462v1-abstract-full" style="display: none;">
+        The measurement of thermal fluctuations provides <span class="search-hit mathjax">information</span> about the microscopic state of a thermodynamic system and can be used in order to <span class="search-hit mathjax">extract</span> <span class="search-hit mathjax">work</span> from a single heat bath in a suitable cyclic process. We present a minimal framework for the modeling of a measurement device and we propose a protocol for the measurement of thermal fluctuations. In this framework, the measurement of thermal fluctuations naturally leads to the dissipation of <span class="search-hit mathjax">work</span>. We illustrate this framework on a simple two states system inspired by the <span class="search-hit mathjax">Szilard&#39;s</span> <span class="search-hit mathjax">information</span> <span class="search-hit mathjax">engine</span>.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1112.0462v1-abstract-full').style.display = 'none'; document.getElementById('1112.0462v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 2 December, 2011; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> December 2011.
+      
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1110.6808">arXiv:1110.6808</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1110.6808">pdf</a>, <a href="https://arxiv.org/ps/1110.6808">ps</a>, <a href="https://arxiv.org/format/1110.6808">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Statistical Mechanics">cond-mat.stat-mech</span>
+        </div>
+      
+        
+          <div class="is-inline-block" style="margin-left: 0.5rem">
+            <div class="tags has-addons">
+              <span class="tag is-dark is-size-7">doi</span>
+              <span class="tag is-light is-size-7"><a class="" href="https://doi.org/10.1088/1367-2630/13/12/123019">10.1088/1367-2630/13/12/123019 <i class="fa fa-external-link" aria-hidden="true"></i></a></span>
+            </div>
+          </div>
+        
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Designing optimal discrete-feedback thermodynamic <span class="search-hit mathjax">engines</span>
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Horowitz%2C+J+M">Jordan M. Horowitz</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Parrondo%2C+J+M+R">Juan M. R. Parrondo</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1110.6808v1-abstract-short" style="display: inline;">
+        Feedback can be utilized to convert <span class="search-hit mathjax">information</span> into useful&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1110.6808v1-abstract-full').style.display = 'inline'; document.getElementById('1110.6808v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1110.6808v1-abstract-full" style="display: none;">
+        Feedback can be utilized to convert <span class="search-hit mathjax">information</span> into useful <span class="search-hit mathjax">work</span>, making it an effective tool for increasing the performance of thermodynamic <span class="search-hit mathjax">engines</span>. Using feedback reversibility as a guiding principle, we devise a method for designing optimal feedback protocols for thermodynamic <span class="search-hit mathjax">engines</span> that <span class="search-hit mathjax">extract</span> all the <span class="search-hit mathjax">information</span> gained during feedback as <span class="search-hit mathjax">work</span>. Our method is based on the observation that in a feedback-reversible process the measurement and the time-reversal of the ensuing protocol both prepare the system in the same probabilistic state. We illustrate the utility of our method with two examples of the multi-particle <span class="search-hit mathjax">Szilard</span> <span class="search-hit mathjax">engine</span>.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1110.6808v1-abstract-full').style.display = 'none'; document.getElementById('1110.6808v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 31 October, 2011; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> October 2011.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">15 pages, 5 figures, submitted to New J. Phys</span>
+    </p>
+    
+
+    
+
+    
+      <p class="comments is-size-7">
+        <span class="has-text-black-bis has-text-weight-semibold">Journal ref:</span>
+        New J. Phys. 13, 123019 (2011)
+      </p>
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/1006.1471">arXiv:1006.1471</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/1006.1471">pdf</a>, <a href="https://arxiv.org/ps/1006.1471">ps</a>, <a href="https://arxiv.org/format/1006.1471">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Quantum Physics">quant-ph</span>
+        </div>
+      
+        
+          <div class="is-inline-block" style="margin-left: 0.5rem">
+            <div class="tags has-addons">
+              <span class="tag is-dark is-size-7">doi</span>
+              <span class="tag is-light is-size-7"><a class="" href="https://doi.org/10.1103/PhysRevLett.106.070401">10.1103/PhysRevLett.106.070401 <i class="fa fa-external-link" aria-hidden="true"></i></a></span>
+            </div>
+          </div>
+        
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Quantum <span class="search-hit mathjax">Szilard</span> <span class="search-hit mathjax">Engine</span>
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Kim%2C+S+W">Sang Wook Kim</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Sagawa%2C+T">Takahiro Sagawa</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=De+Liberato%2C+S">Simone De Liberato</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Ueda%2C+M">Masahito Ueda</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="1006.1471v2-abstract-short" style="display: inline;">
+        The <span class="search-hit mathjax">Szilard</span>&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1006.1471v2-abstract-full').style.display = 'inline'; document.getElementById('1006.1471v2-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="1006.1471v2-abstract-full" style="display: none;">
+        The <span class="search-hit mathjax">Szilard</span> <span class="search-hit mathjax">engine</span> (SZE) is the quintessence of Maxwell&#39;s demon, which can <span class="search-hit mathjax">extract</span> the <span class="search-hit mathjax">work</span> from a heat bath by utilizing <span class="search-hit mathjax">information</span>. We present the first complete quantum analysis of the SZE, and derive an analytic expression of the quantum-mechanical <span class="search-hit mathjax">work</span> performed by a quantum SZE containing an arbitrary number of molecules, where it is crucial to regard the process of insertion or removal of a wall as a legitimate thermodynamic process. We find that more (less) <span class="search-hit mathjax">work</span> can be <span class="search-hit mathjax">extracted</span> from the bosonic (fermionic) SZE due to the indistinguishability of identical particles.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('1006.1471v2-abstract-full').style.display = 'none'; document.getElementById('1006.1471v2-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 7 January, 2011; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 8 June, 2010;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> June 2010.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">4 pages, 3 figures + supplementary <span class="search-hit mathjax">information</span></span>
+    </p>
+    
+
+    
+
+    
+      <p class="comments is-size-7">
+        <span class="has-text-black-bis has-text-weight-semibold">Journal ref:</span>
+        Phys.Rev.Lett.106:070401,2011
+      </p>
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/physics/9802036">arXiv:physics/9802036</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/physics/9802036">pdf</a>, <a href="https://arxiv.org/ps/physics/9802036">ps</a>, <a href="https://arxiv.org/format/physics/9802036">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Classical Physics">physics.class-ph</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Statistical Mechanics">cond-mat.stat-mech</span>
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Chaotic Dynamics">nlin.CD</span>
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="General Physics">physics.gen-ph</span>
+          
+        </div>
+      
+        
+          <div class="is-inline-block" style="margin-left: 0.5rem">
+            <div class="tags has-addons">
+              <span class="tag is-dark is-size-7">doi</span>
+              <span class="tag is-light is-size-7"><a class="" href="https://doi.org/10.1143/PTP.100.695">10.1143/PTP.100.695 <i class="fa fa-external-link" aria-hidden="true"></i></a></span>
+            </div>
+          </div>
+        
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Numerical simulations on <span class="search-hit mathjax">Szilard&#39;s</span> <span class="search-hit mathjax">engine</span> and <span class="search-hit mathjax">information</span> erasure
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Hatano%2C+T">Takahiro Hatano</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Sasa%2C+S">Shin-ichi Sasa</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="physics/9802036v1-abstract-short" style="display: inline;">
+        We present a computational model for <span class="search-hit mathjax">Szilard&#39;s</span>&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('physics/9802036v1-abstract-full').style.display = 'inline'; document.getElementById('physics/9802036v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="physics/9802036v1-abstract-full" style="display: none;">
+        We present a computational model for <span class="search-hit mathjax">Szilard&#39;s</span> <span class="search-hit mathjax">engine</span> and the <span class="search-hit mathjax">information</span> discarding process. Taking advantage of a fact that the one is essentially the reversed cycle of the other, we can discuss the both by employing the same model. Through numerical simulations we calculate the <span class="search-hit mathjax">work</span> <span class="search-hit mathjax">extracted</span> by the <span class="search-hit mathjax">engine</span> and the heat generation in the <span class="search-hit mathjax">information</span> discarding process. It is found that these quantities depend on some realistic ingredients, which means that the <span class="search-hit mathjax">work</span> done by the <span class="search-hit mathjax">engine</span> is no longer canceled by the heat generation in the <span class="search-hit mathjax">information</span> erasure.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('physics/9802036v1-abstract-full').style.display = 'none'; document.getElementById('physics/9802036v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 19 February, 1998; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> February 1998.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">8 pages, 6 figures. submitted to Phys. Rev. Lett</span>
+    </p>
+    
+
+    
+
+    
+      <p class="comments is-size-7">
+        <span class="has-text-black-bis has-text-weight-semibold">Journal ref:</span>
+        Prog. Theor. Phys. vol.100 no.4 p695-702.
+      </p>
+    
+  </li>
+
+</ol>
+
+
+  
+
+
+      <div class="is-hidden-tablet">
+        <!-- feedback for mobile only -->
+        <span class="help" style="display: inline-block;"><a href="https://github.com/arXiv/arxiv-search/releases">Search v0.5.6 released 2020-02-24</a>&nbsp;&nbsp;</span>
+      </div>
+    </div>
+
+  </main>
+  <footer>
+    <footer class="ds-site-footer">
+  <div class="ds-site-footer-grid">
+    <div class="ds-site-footer-main">
+      <div class="ds-site-footer-ack">
+        We gratefully acknowledge support from our <a href="https://info.arxiv.org/about/major_funders.html"><strong>major funders</strong></a>,
+        <a href="https://info.arxiv.org/about/ourmembers.html"><strong>member institutions</strong></a><span class="ack-member-inline" hidden>, <strong></strong></span>,
+        and all contributors.
+      </div>
+      <nav class="ds-site-footer-links" aria-label="Site navigation">
+        <a href="https://info.arxiv.org/about">About</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help">Help</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/contact.html">Contact</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/subscribe.html">Subscribe</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/license/index.html">Copyright</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/policies/privacy_policy.html">Privacy</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/web_accessibility.html">Accessibility</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://status.arxiv.org/" target="_blank" rel="noopener noreferrer">Operational Status<span class="is-sr-only"> (opens in new tab)</span></a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+  </footer>
+  <script src="https://static.arxiv.org/static/base/1.0.0a5/js/member_acknowledgement.js"></script>
+  </body>
+</html>

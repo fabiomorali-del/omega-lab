@@ -1,0 +1,190 @@
+
+### bh_info
+2026-12-08 http://arxiv.org/abs/2612.13853v1 Nonlinear dynamics of black-hole microstates
+2026-12-08 http://arxiv.org/abs/2612.13646v1 Dynamical BTZ black holes surrounded by an anisotropic null fluid
+2026-12-08 http://arxiv.org/abs/2612.12710v1 The fate for the interior content of a Black Hole from one-quarter entropy area-law
+2026-12-06 http://arxiv.org/abs/2612.09307v1 Squashed Black Hole with Scalar Hair
+2026-11-30 http://arxiv.org/abs/2612.00142v1 AdS$_\mathbf{7}$ black holes with arbitrarily small isoperimetric ratio
+2026-11-30 http://arxiv.org/abs/2611.40904v1 A Bonnor dihole in a swirling universe: equilibrium of oppositely charged extremal black holes
+2026-11-30 http://arxiv.org/abs/2611.40866v2 Stochastic Thermodynamics of Black Hole Phase Transition in Extended Phase Space
+2026-11-25 http://arxiv.org/abs/2611.34924v4 An algebraic quantization of gravity from the null cone
+2026-10-19 http://arxiv.org/abs/2611.32438v1 Entanglement island and Page curve for one-sided rotating Kerr black holes
+2026-10-19 http://arxiv.org/abs/2610.26981v1 Rotating Barrow entropy-inspired wormholes versus black holes: null trajectories, shadow morphology, and exotic matter
+2026-10-12 http://arxiv.org/abs/2610.17438v1 Evading the Swampland de Sitter Obstruction via Thermodynamic Duality-Induced Horizon Corrections in Unimodular Gravity
+2026-10-11 http://arxiv.org/abs/2610.15970v1 Probing black holes extremality bounds with non-extensive entropies
+2026-10-08 http://arxiv.org/abs/2610.11616v1 Holographic dark energy from generalized entropies and extended infrared cut-offs
+2026-09-30 http://arxiv.org/abs/2609.39930v2 Large gaps and BTZ entropy in modular spectra with positive integer degeneracies
+2026-09-22 http://arxiv.org/abs/2609.26575v1 Radial quantization of the Schwarzschild geometry: relational observables, evaporation, and remnant state
+2026-09-18 http://arxiv.org/abs/2609.21471v4 A Geodesic Route toward Holography beyond AdS: Tessellating the Schwarzschild Black Hole
+2026-09-16 http://arxiv.org/abs/2609.18028v2 Central charge and black hole entropy for regular extremal black-bounce spacetimes
+2026-09-11 http://arxiv.org/abs/2609.13036v3 Thermodynamics of Lorentzian Taub-NUT spacetimes in Einstein-Gauss-Bonnet AdS gravity
+2026-09-11 http://arxiv.org/abs/2609.17588v1 First-Law Entropy and a Degenerate Extremal Remnant in a Minimal-Length Simpson--Visser-Type Regular Black Hole: Geometrothermodynamics, Phase Structure, and Observational Discriminants
+2026-09-08 http://arxiv.org/abs/2609.17583v1 Non-equilibrium thermodynamics of an expanding Swiss-Cheese braneworld cosmology with a matter bounce
+2026-09-08 http://arxiv.org/abs/2609.08304v1 Particle Dynamics and Thermodynamics of a Charged-Like Hairy Black Hole in Extended Gravitational Decoupling
+
+### dtc
+2026-12-10 http://arxiv.org/abs/2612.16299v1 Proposal of a Topological Space-Time Crystal in the Honeycomb Lattice Fermion System Driven by Surface Acoustic Waves
+2026-12-08 http://arxiv.org/abs/2612.13670v1 Time crystal based on negative moment of inertia
+2026-12-04 http://arxiv.org/abs/2612.07639v1 Observation of a Space-Glass Time Crystal
+2026-12-01 http://arxiv.org/abs/2612.01973v1 Revisiting "Edge States" in Photonic Time Crystals: The Role of Dispersion
+2026-11-26 http://arxiv.org/abs/2611.36437v1 Diffusion among degenerate orbits and phase timekeeping in a boundary time crystal
+2026-11-26 http://arxiv.org/abs/2611.35416v1 Phase memory in a dissipative time crystal
+2026-11-23 http://arxiv.org/abs/2611.31370v1 Ground-State Chiral Quantum Clusters
+2026-11-23 http://arxiv.org/abs/2611.30747v1 Dephasing-Powered Autonomous Quantum Engine with Time-Crystalline Work Cycles
+2026-11-16 http://arxiv.org/abs/2611.21332v1 Experimentally relevant witness for non-Markovianity in discrete time crystals
+2026-11-12 http://arxiv.org/abs/2611.17333v1 Discrete Time Crystals from Anti-Unitary Floquet Driving and Dynamical Freezing
+2026-10-23 http://arxiv.org/abs/2611.12400v1 Discrete time crystals stabilized by bounded measurement noise
+2026-10-23 http://arxiv.org/abs/2610.32199v1 Magnonic time crystal with lasing coherence
+2026-10-22 http://arxiv.org/abs/2610.31230v1 Local Dephasing Sustains Continuous Time Crystals in a Spin-1/2 Ensemble
+2026-10-21 http://arxiv.org/abs/2610.30266v1 Discrete time liquids
+2026-10-20 http://arxiv.org/abs/2610.28336v1 Floquet ground state order
+2026-10-20 http://arxiv.org/abs/2610.27589v1 Fate of Discrete Time Crystals in Finite-Size Cavity QED Systems
+2026-10-16 http://arxiv.org/abs/2610.23043v1 Discrete time crystals and classical logic gates in coupled open Dicke models
+2026-10-13 http://arxiv.org/abs/2610.18124v1 Local error correction prolongs time-crystalline memory
+2026-10-12 http://arxiv.org/abs/2610.16609v1 Emergent quantum algebras in dissipative time crystals
+2026-10-09 http://arxiv.org/abs/2610.13538v1 Aubry-André transition in photonic time quasicrystals
+2026-10-06 http://arxiv.org/abs/2610.09097v1 Achieving a long lifetime synchronized state in a thermal vapor Rydberg time crystal
+2026-09-30 http://arxiv.org/abs/2609.39201v2 Piecewise Parabolic Kinetic Energies and Classical Time Crystals
+2026-09-27 http://arxiv.org/abs/2609.33574v1 Interactions Protect Periodically Driven Time Crystals Against Dephasing but Destabilise Multipolar-Driven Order
+2026-09-25 http://arxiv.org/abs/2609.31824v1 Microwave Power-to-Frequency Transduction in a Magnetically Initiated Rydberg Dissipative Time Crystal
+
+### dtc_exp
+
+### info_engine
+2026-12-05 http://arxiv.org/abs/2612.08815v1 Calculation of eddy current time constants of a conductive cylindrical shell
+2026-12-02 http://arxiv.org/abs/2612.04599v1 Efficient transduction of information into stored free energy
+2026-11-25 http://arxiv.org/abs/2611.33984v1 Universal Work Extraction from Individual Sequences by Finite--State Information Engines
+2026-11-05 http://arxiv.org/abs/2611.08564v1 Thermodynamics of Speed and Efficiency with Quantum Feedback
+2026-10-29 http://arxiv.org/abs/2610.39632v1 Temporal Correlations and Optimal Feedback Control of an Active Information Engine
+2026-09-30 http://arxiv.org/abs/2609.39597v1 Thermodynamics of Ahn--Doherty--Landahl Continuous Quantum Error Correction
+2026-09-30 http://arxiv.org/abs/2610.03778v1 Harnessing Measurement Error as a Thermodynamic Resource in Two-Reservoir Information Engines
+2026-09-22 http://arxiv.org/abs/2609.25709v1 Zephyron: Integrated Design and Analytical Evaluation of a Solar-Assisted Mobile Manipulator for Multimodal Environmental Reconnaissance and Distributed Visual Inference
+2026-09-21 http://arxiv.org/abs/2609.24558v1 Collective advantage from a minimal record in a quantum information engine
+2026-07-29 http://arxiv.org/abs/2609.22831v1 Unbounded Work Extraction and Zero Work Fluctuations in a Super-Carnot Otto Information Engine
+2026-07-29 http://arxiv.org/abs/2607.27299v1 When trajectory-based bounds fail: information thermodynamics under noisy feedback
+2026-07-26 http://arxiv.org/abs/2609.05442v2 Role differentiation as ignition of a collective information engine: Structuration in Agent Populations
+2026-07-18 http://arxiv.org/abs/2607.16639v2 Passive Entropy Rate Bounds the Information Required for Feedback Control
+2026-07-16 http://arxiv.org/abs/2607.14973v1 Pareto-optimal work extraction and the thermodynamic cost of precision in quantum information engines
+2026-07-01 http://arxiv.org/abs/2607.01404v2 First passage time for an underdamped harmonic oscillator and application to the power of an information engine
+2026-06-29 http://arxiv.org/abs/2606.30836v1 Partition-Guided Distance Saliency: Bridging Decision and Objective Spaces in Many-Objective Optimization
+2026-06-18 http://arxiv.org/abs/2606.20231v1 Thermodynamic Measure of Intelligence
+2026-06-11 http://arxiv.org/abs/2606.13500v1 Thermoelectric information engine driven by an autonomous Maxwell demon across quantum-to-classical transitions
+2026-05-23 http://arxiv.org/abs/2605.24554v1 Manipulation of information flow and thermodynamic performance in nonreciprocal quantum dot information engines
+2026-05-08 http://arxiv.org/abs/2605.08331v1 Characterisation of the Thermoflow due to the Dry Nitrogen Flushing Scheme in the ATLAS Inner Tracker using Computational Fluid Dynamics
+2026-04-17 http://arxiv.org/abs/2604.15953v2 Finite-Time Thermodynamics of an Autonomous Information Machine
+2026-03-31 http://arxiv.org/abs/2603.29804v3 Optimal Control of a Mesoscopic Information Engine
+
+### landauer
+2026-11-28 http://arxiv.org/abs/2611.38575v1 Reinforcement Learning Control of Information Erasure in Quantum Error Correction
+2026-11-13 http://arxiv.org/abs/2611.18879v1 Landauer erasure and horizon information in an expanding universe
+2026-11-05 http://arxiv.org/abs/2611.08564v1 Thermodynamics of Speed and Efficiency with Quantum Feedback
+2026-10-30 http://arxiv.org/abs/2610.41599v1 Underdamped Stochastic Optimal Transport with Landauer boundary conditions: machine learning and analytical solution
+2026-10-27 http://arxiv.org/abs/2610.37753v1 Approaching Landauer's limit in a single superconducting vortex memory bit
+2026-09-10 http://arxiv.org/abs/2609.11473v1 Work as a function of protocol duration for the efficient erasure of an underdamped memory: isothermal to adiabatic transition
+2026-08-20 http://arxiv.org/abs/2608.20487v1 Energetics in daemonic work extraction protocols via non-ideal QND-energy measurement
+2026-08-17 http://arxiv.org/abs/2608.16254v1 Quantum Mpemba Speedups in the Thermodynamics of Landauer Erasure
+2026-08-13 http://arxiv.org/abs/2608.12810v1 Reeb-Wolf Improved Landauer Principle for Hairy Black Holes via Gravitational Decoupling
+2026-04-21 http://arxiv.org/abs/2604.20897v2 Watts-per-Intelligence Part II: Algorithmic Catalysis
+2026-02-13 http://arxiv.org/abs/2602.13410v2 Evolutionary design of thermodynamic logic gates and their heat emission
+2026-02-06 http://arxiv.org/abs/2602.06560v2 Fooling the Landauer bound with a demon biased thermal bath
+2026-01-28 http://arxiv.org/abs/2601.20155v1 Universal thermodynamic implementation of a process with a variable work cost
+2026-01-12 http://arxiv.org/abs/2601.07522v2 Thermodynamic Recycling of Algorithmic Failure Branches: Quantum-Computer Demonstration with Quantum Error Correction
+2025-12-29 http://arxiv.org/abs/2602.06046v2 The Preservation Tradeoff: A Thermodynamic Bound in the Diminishing-Returns Regime
+2025-12-18 http://arxiv.org/abs/2512.16823v1 Numerically exact open quantum system work statistics with process tensors
+2025-12-05 http://arxiv.org/abs/2512.05761v2 Exclusive Control of Quantum Memory Erasure
+2025-12-01 http://arxiv.org/abs/2512.02086v3 Disentangling Brillouin's negentropy law of information and Landauer's law on data erasure
+2025-09-21 http://arxiv.org/abs/2509.17060v3 Quantum information-cost relations and fluctuations beyond thermal environments: A thermodynamic inference approach
+2025-09-15 http://arxiv.org/abs/2509.11655v5 Improving the efficiency of finite-time memory erasure with potential barrier shaping
+2025-08-27 http://arxiv.org/abs/2508.19894v2 Kullback-Leibler Potential for Non-Ergodic Replication Dynamics:An Information-Theoretic Second Law
+2025-06-30 http://arxiv.org/abs/2506.24021v1 Minimally dissipative multi-bit logical operations
+
+### maxwell_demon
+
+### sr_benchmark
+2026-12-07 http://arxiv.org/abs/2612.12021v1 Interpretable AI for Physics-Constrained Reduced Density Matrix Functional Discovery
+2026-12-03 http://arxiv.org/abs/2612.06056v1 Bio-CSM: Constitutive-Set Mechanics for Anisotropic Hyperelastic Biological Soft Tissues
+2026-12-01 http://arxiv.org/abs/2612.01412v1 FinchGE: A Modular Python Library for Grammatical Evolution
+2026-11-27 http://arxiv.org/abs/2611.38355v1 Data-derived extrapolation priors for post-hoc Pareto reranking in symbolic regression
+2026-11-25 http://arxiv.org/abs/2611.34106v1 SysBio-SR: Benchmarking Symbolic Regression for Trajectory Fidelity and Mechanism Recovery in Systems Biology
+2026-11-23 http://arxiv.org/abs/2611.30896v1 Distillation of a Normalising Flow into a Compact Symbolic Expression for Real-Time Anomaly Detection at the LHC Level-1 Trigger
+2026-11-23 http://arxiv.org/abs/2611.30886v1 Vitrify Exact Learning: exact differential equations, changes of variable and closed forms from numerical data
+2026-11-14 http://arxiv.org/abs/2611.19542v1 Func-JEPA: Learning a Sobolev Space of Functions as Latent Vectors
+2026-09-29 http://arxiv.org/abs/2611.17997v1 Symbolic Regression Fitting for Roche Lobe Radius
+2026-09-28 http://arxiv.org/abs/2609.35515v2 MechBench: Can AI Scientific Agents Discover Mechanisms Beyond Phenomenal Laws?
+2026-09-28 http://arxiv.org/abs/2609.35113v1 SymbolicArena: A Unified Infrastructure for Benchmark Distillation and Dynamic Evaluation in Symbolic Regression
+2026-09-27 http://arxiv.org/abs/2609.33594v2 SymbolicLM: Training Language Models as Symbolic Regressors
+2026-09-26 http://arxiv.org/abs/2609.32597v1 Not Every Term Adds New Structure: Sobolev Novelty for Symbolic Regression
+2026-09-23 http://arxiv.org/abs/2609.28087v1 Discovery of fully efficient fault indicators along a data-based diagnosis process
+2026-09-22 http://arxiv.org/abs/2609.26657v1 Agent-E2MD: Autonomous Translation of Interatomic Potential Equations into Physically Validated Pair Styles for Molecular Dynamics in LAMMPS
+2026-09-17 http://arxiv.org/abs/2609.20997v1 MOSAIC-SR: Transformer-Guided Symbolic Regression for Scientific Equation Recovery
+2026-09-15 http://arxiv.org/abs/2609.16526v1 Symbolic Ensemble Learning Enables Discovery of Fast Accurate Physics-Based Interatomic Potentials
+2026-09-13 http://arxiv.org/abs/2609.14260v1 Recursive Self-Improvement LLM Agents for Inverter Dynamic Model Identification
+2026-09-08 http://arxiv.org/abs/2609.09273v1 Constant Maps and Exponentially Small Sectors in ABJM Bethe Observables
+2026-09-03 http://arxiv.org/abs/2609.03352v1 Efficient Constant Optimization for Symbolic Regression with GPU-Accelerated Tree-Based Genetic Programming
+
+### sr_lean
+2026-12-10 http://arxiv.org/abs/2612.17001v1 Threshold Amplitudes and Twilight Times for Half-line Tunnelling
+2026-12-10 http://arxiv.org/abs/2612.16713v1 LeanNTBench: A Lean 4 Benchmark of Textbook and Monograph Number Theory
+2026-12-09 http://arxiv.org/abs/2612.15219v1 Diffo: Differential Auditing of Formalizations of Code
+2026-12-09 http://arxiv.org/abs/2612.14168v1 LePallas: Lean-Assisted Formal Verification of TPU Pallas Kernels
+2026-12-03 http://arxiv.org/abs/2612.06013v1 Who Checks the Model Checkers: Hardened Testing of TLA+ Tools
+2026-12-03 http://arxiv.org/abs/2612.05654v1 TensorLean: Formal Verification of Production GPU Kernels
+2026-12-02 http://arxiv.org/abs/2612.03391v1 Sharp Threshold for Non-Monotonicity of Closed Convexity and Locally Good Non-Convex Neural Codes
+2026-11-19 http://arxiv.org/abs/2612.01482v1 SpecBridge: Learning Natural-Language Formalization Plans for the Formal Specification Synthesis Task
+2026-11-16 http://arxiv.org/abs/2611.21421v1 AuXSpec: Learning to Autoformalize Program Specifications via Executable Postconditions
+2026-11-14 http://arxiv.org/abs/2612.15577v1 Classification of Five-Dimensional Reflexive Polytopes Arising from Single Weight Systems
+2026-11-10 http://arxiv.org/abs/2611.13872v1 LongTails: Automated Research in Optimization
+2026-11-09 http://arxiv.org/abs/2611.12685v2 Sharpness of the Martin-O'Bryant autoconvolution inequality
+2026-11-08 http://arxiv.org/abs/2611.11049v1 Bridging Gaps with Tensor Networks: From the Haldane Gap and Beyond
+2026-11-05 http://arxiv.org/abs/2611.07395v1 Rigorously Certified Neural-Network Computation of Nonlinear Water Waves at Near-Machine Precision
+2026-11-04 http://arxiv.org/abs/2611.06962v1 Formalizing inverse problems in the age of AI: possibilities, pitfalls, and an invitation
+2026-10-29 http://arxiv.org/abs/2610.39354v2 Construction and formal verification of a special topology on {\mathbb{Z}}^{n}: characterization of connected subsets
+2026-10-28 http://arxiv.org/abs/2610.38870v1 An asymptotic Jensen-Polya criterion for GRH
+2026-10-27 http://arxiv.org/abs/2610.36494v1 Counting by the Book: Verifying Alaska's Ranked-Choice Elections
+2026-10-26 http://arxiv.org/abs/2610.34723v1 Connecting Quantum Proof Systems and Hoare Logic
+2026-10-25 http://arxiv.org/abs/2610.34309v3 Beyond Brown's radial tests: admissibility, parabolicity, and a doubling-Poincaré prior that neither test decides
+2026-10-25 http://arxiv.org/abs/2610.35962v2 h1: A Taste of the Bitter Lesson in Automated Theorem Proving
+
+### sr_llm
+2026-12-07 http://arxiv.org/abs/2612.12021v1 Interpretable AI for Physics-Constrained Reduced Density Matrix Functional Discovery
+2026-11-15 http://arxiv.org/abs/2611.19946v1 CoSyDelay: Cognitive Symbolic Regression for Traffic Delay Estimation
+2026-11-02 http://arxiv.org/abs/2611.02634v1 Evolving Explanations: Complexity-Adaptive Refinement of Faithful Explanations for Symbolic Regression
+2026-10-30 http://arxiv.org/abs/2610.42024v1 Know When the Equation Is Wrong: Structural Uncertainty for LLM-Guided Symbolic Regression under Extrapolation
+2026-10-12 http://arxiv.org/abs/2610.16966v3 Learning to Design SR Solvers: Harness Optimization for Symbolic Regression
+2026-10-12 http://arxiv.org/abs/2610.16891v1 AI-Assisted Tumor-Growth Law Discovery from Sparse Data: Refitting and LLM-Based Ranking
+2026-10-08 http://arxiv.org/abs/2610.11387v1 RISR: Residual-Informed Scientific Equation Discovery with Large Language Models
+2026-09-28 http://arxiv.org/abs/2609.36187v1 EvoMO-SR: Multiobjective LLM-based Evolution of Symbolic Expressions with substructure guidance
+2026-07-26 http://arxiv.org/abs/2609.35501v2 SRHarness: A Harness for Agentic Symbolic Regression
+2026-07-15 http://arxiv.org/abs/2607.13608v1 Automatic Ordinary Differential Equations Discovery For Biological Systems Using Large Language Model Powered Agentic System
+2026-07-12 http://arxiv.org/abs/2607.10546v1 LLM-PDESR: Robust PDE Discovery via Subdomain Weighted Residuals and LLM-Guided Symbolic Hypothesis Generation
+2026-07-11 http://arxiv.org/abs/2607.10127v1 GAE: Graph-Augmented Evolution for Scientific Discovery via Reinforcement Optimization
+2026-06-07 http://arxiv.org/abs/2606.09930v1 Compile Once, Differentiate Everywhere: A Differentiable Meta-Circular Interpreter
+2026-05-27 http://arxiv.org/abs/2605.29184v1 Influence-Guided Symbolic Regression: Scientific Discovery via LLM-Driven Equation Search with Granular Feedback
+2026-05-26 http://arxiv.org/abs/2607.18269v2 Wisdom of LLM Crowds: Aggregation and Contamination in Language Model Ensembles
+2026-05-11 http://arxiv.org/abs/2605.11280v2 Discovery of Interpretable Surrogates via Agentic AI: Application to Gravitational Waves
+2026-05-11 http://arxiv.org/abs/2605.10556v2 EnergyLens: Interpretable Closed-Form Energy Models for Multimodal LLM Inference Serving
+2026-05-07 http://arxiv.org/abs/2605.06839v1 LLM-Guided Open Hypothesis Learning from Autonomous Scanning Probe Microscopy Experiments
+2026-05-04 http://arxiv.org/abs/2605.03101v1 Programmatic Context Augmentation for LLM-based Symbolic Regression
+2026-04-14 http://arxiv.org/abs/2604.12806v1 Interpretable Relational Inference with LLM-Guided Symbolic Dynamics Modeling
+
+### sr_physics
+2026-12-08 http://arxiv.org/abs/2612.13789v1 Interpretable Machine Learning and First-Principles Design of Single-Atom MXene Electrocatalysts for Selective Methane-to-Methanol Conversion
+2026-12-07 http://arxiv.org/abs/2612.12021v1 Interpretable AI for Physics-Constrained Reduced Density Matrix Functional Discovery
+2026-12-05 http://arxiv.org/abs/2612.09171v1 Quantum-inspired symbolic regression of flapping-foil thrust
+2026-12-03 http://arxiv.org/abs/2612.06056v1 Bio-CSM: Constitutive-Set Mechanics for Anisotropic Hyperelastic Biological Soft Tissues
+2026-12-03 http://arxiv.org/abs/2612.06053v1 A New Analytic Interpolation Ansatz for the Homogeneous Electron Gas and its Consequences for Non-Empirical Density Functionals
+2026-12-02 http://arxiv.org/abs/2612.04541v1 Conditional latent factorisation for equation discovery: Discovering interpretable stellar mass equations from representations of galaxy spectra
+2026-11-30 http://arxiv.org/abs/2611.41500v1 Is Dark Energy Dynamical? A Symbolic Regression Analysis
+2026-11-09 http://arxiv.org/abs/2611.36301v1 Modeling the CMB Optical Depth from Reionization Physics: A Symbolic Regression Approach
+2026-11-04 http://arxiv.org/abs/2611.07215v1 Fractional physics-informed neural networks to model social media virality
+2026-11-02 http://arxiv.org/abs/2611.03210v1 CFD-driven symbolic regression of RANS transition models
+2026-10-26 http://arxiv.org/abs/2610.35276v1 Physics-Constrained Symbolic Regression for Mean-Velocity and Mixing-Length Scaling in Zero-Pressure-Gradient Turbulent Boundary Layers
+2026-10-26 http://arxiv.org/abs/2610.35016v2 Calibrated Transfer of Single-Center Spin Hamiltonians to Ensemble NV Spectroscopy
+2026-10-13 http://arxiv.org/abs/2610.18938v3 Beyond Equation Search: Conjecture-Guided Discovery with SCOPE and ClosureBench
+2026-10-12 http://arxiv.org/abs/2610.16966v3 Learning to Design SR Solvers: Harness Optimization for Symbolic Regression
+2026-10-12 http://arxiv.org/abs/2610.16891v1 AI-Assisted Tumor-Growth Law Discovery from Sparse Data: Refitting and LLM-Based Ranking
+2026-10-09 http://arxiv.org/abs/2610.13292v2 Recovering Irreducible Three-Body Interactions with Lagrangian Neural Networks
+2026-10-08 http://arxiv.org/abs/2610.11387v1 RISR: Residual-Informed Scientific Equation Discovery with Large Language Models
+2026-10-07 http://arxiv.org/abs/2610.10807v1 Symbolic Density Estimators for Unnormalized Distributions
+2026-10-02 http://arxiv.org/abs/2610.03947v1 Synthesizing Physics Formulae with Transformers
+2026-10-01 http://arxiv.org/abs/2610.01701v1 Thermodynamic signatures do not uniquely identify deconfinement in neutron stars

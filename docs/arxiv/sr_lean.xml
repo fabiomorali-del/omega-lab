@@ -1,0 +1,505 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/HMfn5Wu3e4sr4PICZfj8s+TsDAQ</id>
+  <title>arXiv Query: search_query=all:Lean AND (all:autoformalization OR all:"formal verification")&amp;id_list=&amp;start=0&amp;max_results=30</title>
+  <updated>2026-12-13T01:28:33Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:Lean+AND+(all:autoformalization+OR+all:%22formal+verification%22)&amp;start=0&amp;max_results=30&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>30</opensearch:itemsPerPage>
+  <opensearch:totalResults>201</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2612.17001v1</id>
+    <title>Threshold Amplitudes and Twilight Times for Half-line Tunnelling</title>
+    <updated>2026-12-10T16:07:06Z</updated>
+    <link href="https://arxiv.org/abs/2612.17001v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.17001v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the late time at which the envelope of a resonance equals that of the leading continuum-threshold term. For a regular square-root threshold, under a one-time integrability condition on the tail, we characterize when the branch amplitude has a nonzero $t^{-3/2}$ coefficient. If $S\to\infty$ and $Γ=\exp(-2S+o(S))$, the late envelope crossing satisfies $Γt_\times/S\to10$ if and only if $\log(A/d_0)=2S+o(S)$, where $A$ and $d_0$ are the pole and threshold weights. On the Dirichlet half-line we consider a barrier $q^2U$ with zero potential in the well and exterior. For nonnegative $U$ piecewise continuous on a finite partition with positive integral on every subinterval of the barrier, we derive the width law from the potential. For the normalized boxed mode and capped ground state we prove that the pole and threshold terms approximate the exact evolution in the well uniformly on $8S\leΓt\le12S$. This interval contains their late crossing. We specialize the result to the square barrier, and compute the envelope crossings for a rectangular barrier with an exterior offset and for a displaced Pöschl-Teller barrier. In the last model the survival amplitude uses the full energy spectrum, while the spatial threshold limit uses a local energy window on the classically allowed left well. Finally we treat the mean number in the well for fixed occupations $w_n\ge0$ of the box modes with $w_1&gt;0$ and $\sum_nn^6w_n&lt;\infty$, which include filled orbitals and Fermi-Dirac occupations. The pole and threshold terms of the individual modes approximate it with a relative error that tends to zero uniformly on the same interval, and in lifetime units $Γt$ its late crossing differs from that of the boxed mode by $-\log(W/w_1)+o(1)$, where $W=\sum_nw_n/n^2$. The companion Lean~4 project formalizes these results.</summary>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-10T16:07:06Z</published>
+    <arxiv:comment>Formal verification, see https://github.com/Arendelle-ftl/twilight-moving-window-lean4</arxiv:comment>
+    <arxiv:primary_category term="math-ph"/>
+    <author>
+      <name>Tinglong Feng</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.16713v1</id>
+    <title>LeanNTBench: A Lean 4 Benchmark of Textbook and Monograph Number Theory</title>
+    <updated>2026-12-10T13:07:06Z</updated>
+    <link href="https://arxiv.org/abs/2612.16713v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.16713v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Evaluating mathematical reasoning within a single subject requires problems that span different mathematical objects, prerequisites, and proof methods. We introduce \bench{}, a Lean~4 benchmark of 474 source-attributed problems with 707 public proof obligations from 12 textbooks and monographs. The collection covers elementary and analytic number theory, algebraic and local number theory, elliptic curves, Iwasawa theory, and $p$-adic Hodge theory, together with supporting commutative algebra. Every problem includes paired informal and formal statements and reference proofs, supporting statement autoformalization, informal and formal proof generation, and proof autoformalization on the same mathematical content. Our experiments evaluate formal proof generation in a fixed supplied context, with reference proofs withheld and success requiring completion of every public obligation of a problem, including constructions and instances. Four proof-generating systems achieve whole-problem coverage of 54.9--92.4\% under a two-hour per-problem solving budget. All four solve all 46 divisibility, congruence, and residue problems, whereas 33 of the 36 problems left unsolved by all four belong to algebraic number theory or arithmetic geometry. The strongest system solves every problem solved by any of the other three. These results identify differences and remaining gaps in coverage within number theory under the evaluated system configurations and supplied contexts. The accompanying materials provide source attribution, formal targets, reference proofs, and problem-level solver outcomes and checkpoint evidence.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-10T13:07:06Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Dakai Guo</name>
+    </author>
+    <author>
+      <name>Ruichen Qiu</name>
+    </author>
+    <author>
+      <name>Yunfei Li</name>
+    </author>
+    <author>
+      <name>Yichuan Cao</name>
+    </author>
+    <author>
+      <name>Jiaqi Wang</name>
+    </author>
+    <author>
+      <name>Junqi Liu</name>
+    </author>
+    <author>
+      <name>Jinzhao Pan</name>
+    </author>
+    <author>
+      <name>Lilu Zhao</name>
+    </author>
+    <author>
+      <name>David Kurniadi Angdinata</name>
+    </author>
+    <author>
+      <name>Filippo A. E. Nuccio Mortarino Majno di Capriglio</name>
+    </author>
+    <author>
+      <name>Jujian Zhang</name>
+    </author>
+    <author>
+      <name>Sirui Liu</name>
+    </author>
+    <author>
+      <name>Ruyong Feng</name>
+    </author>
+    <author>
+      <name>Lihong Zhi</name>
+    </author>
+    <author>
+      <name>Xiao-Shan Gao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.15219v1</id>
+    <title>Diffo: Differential Auditing of Formalizations of Code</title>
+    <updated>2026-12-09T16:06:50Z</updated>
+    <link href="https://arxiv.org/abs/2612.15219v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.15219v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Developers and coding agents increasingly label existing software "verified in Lean" after writing a formal verification model in a proof assistant and proving theorems about the model. Yet "verified in Lean" does not mean the program is correct: Lean checks only the model, and without evidence that theorems transfer, valid proofs routinely coexist with bugs in both the model and the original program. We formulate this transfer problem: a theorem about a model transfers to the original at an input if its statement holds of the original's outcome there. We give three conditions under which proved theorems rule out a discrepancy between the model and the original, derive five exhaustive, minimal reasons why proved theorems and a discrepancy can coexist (mechanized in Lean), and characterize what proofs, translators, and tests establish. We survey 279 public Lean repositories that formalize software and find that only 20 (7.2%) run the original and an executable model on shared inputs. Existing checks fail outside the inputs or definitions their authors chose. We present Diffo, which audits a finished formalization of an original in any language by pairing every executable Lean definition (including every copy) with its counterpart, validating test harnesses against silent agreement, running property-based differential testing, and classifying discrepancies against proved theorems. Across 34 public Lean models, Diffo finds 148 distinct errors in 19 repositories (138 in models and 10 across six originals, spanning all five reasons). We reported 144 of them, and maintainers have fixed 37 and confirmed six more so far.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-09T16:06:50Z</published>
+    <arxiv:comment>Code: https://github.com/pae-labs/Diffo</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Yifeng He</name>
+    </author>
+    <author>
+      <name>Yinzhe Zhao</name>
+    </author>
+    <author>
+      <name>Hao Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.14168v1</id>
+    <title>LePallas: Lean-Assisted Formal Verification of TPU Pallas Kernels</title>
+    <updated>2026-12-09T01:52:53Z</updated>
+    <link href="https://arxiv.org/abs/2612.14168v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.14168v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>While custom TPU Pallas kernels are widely deployed to drive the performance of large-scale machine learning workloads, they are vulnerable to subtle defects in block tiling, output-block revisits, asynchronous Direct Memory Access (DMA) synchronization, or discrepancies with JAX references. We present LePallas, a Lean 4 formal verification framework that verifies TPU Pallas kernels against these defects directly on their Mosaic MLIR through two complementary workflows. First, for standalone execution safety, LePallas parses the lowered IR into an AST and proves, against a Lean 4 execution model of TPU grids, VMEM memory, and asynchronous DMA, that the kernel respects tiling and on-chip memory rules and that its DMA transfers are race-free. Second, for functional equivalence against a JAX reference, LePallas encodes the kernel's Mosaic MLIR and the reference program through two independent translators into a common Lean 4 value model, and proves that they agree functionally and numerically. For the execution safety workflow, across 202 open source TPU Pallas kernels supported, the framework certifies the reliability of 138 kernel implementations. Among the 64 kernels without LePallas's certification, 26 are confirmed to have violations. For the JAX equivalence workflow, across 240 open source TPU Pallas kernels supported, the framework certifies the reliability of 155 kernel implementations. Among the 85 kernels without LePallas's certification, 39 are confirmed to have violations.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.PF" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-09T01:52:53Z</published>
+    <arxiv:comment>12 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Tianle Liu</name>
+    </author>
+    <author>
+      <name>Zeyu Wang</name>
+    </author>
+    <author>
+      <name>Sihan Liu</name>
+    </author>
+    <author>
+      <name>Yiheng Duan</name>
+    </author>
+    <author>
+      <name>Chuan He</name>
+    </author>
+    <author>
+      <name>Liang Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.06013v1</id>
+    <title>Who Checks the Model Checkers: Hardened Testing of TLA+ Tools</title>
+    <updated>2026-12-03T16:25:17Z</updated>
+    <link href="https://arxiv.org/abs/2612.06013v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.06013v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In 2026, frontier AI tools have adopted the TLA+ trifecta (TLC, Apalache, and TLAPS) for protocol verification, alongside Lean 4. As LLMs rely on the verdicts of model checkers and proof assistants to guide specification and verification, these formal verification tools must themselves be as free of bugs as possible. Until recently, soundness and completeness issues in these tools were mostly found by human experts. A bug in a verification tool has two consequences: (1) a false negative may misguide AI-driven proof search, and, more importantly, (2) a false positive may give designers false confidence in a protocol, which an attacker's AI tool can exploit.
+  We present FuzzTLA -- a framework for systematic, hardened testing of the two TLA+ model checkers, TLC and Apalache. Following differential testing, we run both checkers on generated inputs and cross-check their results; for features unsupported by Apalache, we compare single-worker TLC against multi-worker TLC. Test generation combines property-based, mutation, and metamorphic testing with random graph generation. Running the framework in August-December 2026, while building it, we found 110 issues, including 4 parsing bugs in SANY (one regression), 4 defects causing incorrect verdicts in TLC (one a race condition), 17 in Apalache, 21 issues in Manyan (one causing incorrect verdicts), 2 issues in the Java overrides of the TLA+ Community Modules, and 9 performance issues.
+  This work would not have been feasible for a single researcher in several months without frontier AI tools. We report how we used Anthropic Claude Code, OpenAI Codex, and Moonshot Kimi to develop the framework and triage the findings.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-03T16:25:17Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Igor Konnov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.05654v1</id>
+    <title>TensorLean: Formal Verification of Production GPU Kernels</title>
+    <updated>2026-12-03T13:13:12Z</updated>
+    <link href="https://arxiv.org/abs/2612.05654v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.05654v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>GPU kernels are the computational core of modern AI, yet a single correctness bug can silently corrupt frontier models and ML frameworks, putting training and inference at risk. Formal verification promises correctness across all inputs, launch configurations, and schedules, but it has never reached production GPU kernels. We present TensorLean, the first framework to formally verify production GPU kernels. To reduce manual effort, TensorLean verifies the kernel's compiled PTX against tensor-level specifications that can be shared across kernels and their thousands of instances. Given the kernel's PTX, TensorLean builds a symbolic happens-before graph over formalized PTX semantics to capture all valid inputs, launch configurations, and concurrent schedules in a single run. On this graph, it first verifies data-race freedom and termination, thereby reducing concurrent executions to finite, sequential ones. It then uses a push/pull model to compute PTX memory updates and proves their functional correctness against the specification over reals with SMT solvers. Finally, TensorLean extends the correctness guarantee to the kernel's actual floating-point PTX via inductive round-off bound inference. For scalability, TensorLean further automatically infers tile-loop invariants and decomposes proof goals via user-provided assertion hints. We mechanize the PTX semantics and soundness proofs in Lean 4 and evaluate TensorLean on 2,078 kernel instances covering all 143 kernels in FlashAttention-2, -3, and -4, DeepSeek DeepGEMM, and LinkedIn Liger Kernel. It proves 1,180 instances correct and uncovers 66 unique, previously unknown correctness bugs in 888 of the remaining instances, all reported to developers.</summary>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-03T13:13:12Z</published>
+    <arxiv:comment>Wei Qiang and Ganxiang Yang contributed equally</arxiv:comment>
+    <arxiv:primary_category term="cs.PL"/>
+    <author>
+      <name>Wei Qiang</name>
+    </author>
+    <author>
+      <name>Ganxiang Yang</name>
+    </author>
+    <author>
+      <name>Yi Rong</name>
+    </author>
+    <author>
+      <name>Ronghui Gu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.03391v1</id>
+    <title>Sharp Threshold for Non-Monotonicity of Closed Convexity and Locally Good Non-Convex Neural Codes</title>
+    <updated>2026-12-02T08:26:02Z</updated>
+    <link href="https://arxiv.org/abs/2612.03391v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.03391v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Gambacini, Jeffs, Macdonald, and Shiu (2022) proved on $n = 8$ neurons that closed convexity of neural codes is not monotone under adding non-maximal codewords, and gave an $8$-neuron, $21$-codeword locally good code that is neither open nor closed convex. They conjectured (Conjecture 3.13) that every locally good code on at most $7$ neurons is open or closed convex, and asked (Remark 3.4) whether non-monotonicity of closed convexity occurs on fewer than $8$ neurons or with all codewords of size at most $4$. We settle all of these questions at the exact sharp threshold $n = 5$ via a single pair $C_4 \subsetneq C_5'$ of $12$ and $13$ codewords with $Δ(C_4) = Δ(C_5')$ and max codeword size $4$: $C_4 = \{2345, 123, 134, 145, 13, 14, 23, 34, 45, 3, 4, \emptyset\}$ (the Lienkaemper-Shiu-Woodstock code) and $C_5' = C_4 \cup \{25\}$. We prove: (i) $C_4$ has an explicit compact (hence closed) convex realization in $\mathbb{R}^2$; (ii) $C_5'$ is locally good, with all $11$ missing nonempty faces having elementary collapsible links; and (iii) $C_5'$ admits neither an open nor a closed convex realization in $\mathbb{R}^d$ for any $d \ge 1$. Since for $n \le 4$ every locally good code is max-intersection-complete (hence open and closed convex, with closed convexity monotone), $n = 5$ is the exact minimal threshold for both phenomena, yielding a locally good non-convex code on the sole remaining $5$-neuron complex $Δ(C_4)$ left open by Goldrup and Phillipson (2020). Theorem 1.2 for $C_4 \subsetneq C_5'$ is fully verified in Lean 4 (0 sorry, standard axioms only); the $n \le 4$ and $13$-codeword minimality bounds (Proposition 3.3, Corollary 1.3) are proved in prose.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.MG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-02T08:26:02Z</published>
+    <arxiv:comment>8 pages, 1 figure, 2 tables. Companion Lean 4 (4.33.1 + Mathlib) formal verification of Theorem 1.2 available at https://github.com/liuweid95-hash/neural-codes-six-neurons (Zenodo Concept DOI: 10.5281/zenodo.24598229)</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Weida Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.01482v1</id>
+    <title>SpecBridge: Learning Natural-Language Formalization Plans for the Formal Specification Synthesis Task</title>
+    <updated>2026-12-01T10:26:08Z</updated>
+    <link href="https://arxiv.org/abs/2612.01482v1" rel="alternate" type="text/html"
+
+... [OUTPUT TRUNCATED - 22,687 chars omitted out of 72,614 total] ...
+
+eges. Existing defense mechanisms rely on either LLM-based monitors, which lack provable safety guarantees, or stateless policy enforcement layers, which miss multi-step data flows and execution side-effects unmodeled by the policy language (e.g., network calls initiated inside a Python script). We introduce Tether, a framework for runtime enforcement of stateful security policies over the observed side-effects of an agent's actions. Tether executes each proposed action in an ephemeral, isolated sandbox, inferring abstract action semantics from observed system calls. Tether then enforces stateful policies over these inferred semantics, permitting actions to proceed only if they comply with the policy. Policies and action semantics are defined in an embedded DSL in Lean 4 capable of expressing diverse constraints, including information flow control (IFC), access control, and network security policies. Because actions can propagate labels from sources to destinations, a single rule can enforce fine-grained IFC policies across multi-step execution flows of arbitrary length. Expressing policies in Lean enables formal verification that they satisfy global security invariants (e.g., preventing network access after reading a sensitive file). We evaluate Tether on realistic coding-agent benchmarks across both benign and adversarial trajectories. With a single policy shared across all tasks, Tether blocks 100% of in-scope attacks while maintaining a benign false-positive rate under 5%.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-19T06:46:27Z</published>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Meghana Aparna Sistla</name>
+    </author>
+    <author>
+      <name>Alaia Solko-Breslin</name>
+    </author>
+    <author>
+      <name>Somesh Jha</name>
+    </author>
+    <author>
+      <name>Aditya Kanade</name>
+    </author>
+    <author>
+      <name>Krishnamurthy Dj Dvijotham</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.21421v1</id>
+    <title>AuXSpec: Learning to Autoformalize Program Specifications via Executable Postconditions</title>
+    <updated>2026-11-16T17:11:59Z</updated>
+    <link href="https://arxiv.org/abs/2611.21421v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.21421v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Formal specifications define intended program behavior and underpin verification, but writing them in theorem provers such as Lean is slow and expertise-intensive, making specification a major bottleneck to scaling formally correct code. Autoformalization from natural-language problems is promising, yet training specification models requires scalable feedback on whether generated specifications capture intended behavior. Prior approaches obtain this feedback through explicit proofs or separately implemented code with formal correspondence proofs, both expensive. We introduce AuXSpec, a Lean framework that pairs declarative postconditions with executable counterparts, obtained through type class resolution when possible and otherwise defined separately with an equivalence proof. Test cases can then evaluate declarative specifications by execution, letting us use agreement as a reinforcement-learning reward. Using AuXSpec, we synthesize 3,037 LeetCode problems and expand training to 19.5K samples through expert iteration on Codeforces. Experiments show that training Qwen3.5-9B and Qwen3.8-27B with the execution-based reward improves SpecGen pass@4 on AuXSpec-Test 0.7% $\to$ 82.7% and 14.3% $\to$ 84.3%, and the 27B model outperforms all frontier models. On the out-of-domain Verina benchmark with its original prompts, both models improve 7.0% $\to$ 90.5% and 21.9% $\to$ 90.5% and surpass VeriSpecGen-30B-A3B, the prior state of the art among open-source specification models, on pass@1 (theirs 47.6% vs. ours 73.7% and 84.5%) and pass@4 (theirs 63.9% at pass@10 vs. ours 90.5%). We release the weights of the trained 9B and 27B models and the 3,037 problems with test cases, including the 300-problem AuXSpec-Test benchmark with expert review and correctness proofs for future evaluation. Models and data: https://huggingface.co/collections/eth-algopt/auxspec. Website: https://auxspec.org</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-16T17:11:59Z</published>
+    <arxiv:comment>62 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Haocheng Wang</name>
+    </author>
+    <author>
+      <name>Weixuan Yuan</name>
+    </author>
+    <author>
+      <name>Florian Hübler</name>
+    </author>
+    <author>
+      <name>Yinya Huang</name>
+    </author>
+    <author>
+      <name>Zhijiang Guo</name>
+    </author>
+    <author>
+      <name>Sorrachai Yingchareonthawornchai</name>
+    </author>
+    <author>
+      <name>Rasmus Kyng</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.15577v1</id>
+    <title>Classification of Five-Dimensional Reflexive Polytopes Arising from Single Weight Systems</title>
+    <updated>2026-11-14T23:28:23Z</updated>
+    <link href="https://arxiv.org/abs/2612.15577v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.15577v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a computational pipeline, along with two layers of formal verification, for the complete $\mathrm{GL}(5,\mathbb{Z})$-classification of the Newton polytopes of single weight systems in dimension five. This is one of the two input layers of the Kreuzer-Skarke reduction in dimension five; the combined-weight-system (CWS) census and the subsequent reflexive-subpolytope search lie outside the scope of this work, so the catalogues reported here are complete for the single-weight-system sector and are not a classification of all five-dimensional reflexive polytopes.
+  Starting from the Schoeller-Skarke dataset of approximately 185 billion reflexive and 137 billion IP weight systems, we compute the $\mathrm{GL}(5,\mathbb{Z})$ normal form of each associated polytope, hash the resulting canonical matrix, and deduplicate across the full dataset using a two-phase sort-merge algorithm. The pipeline processes the 4.7 TB input dataset across distributed compute nodes, producing two single-weight-system catalogues: 2,377,115,412 unique reflexive polytopes and 11,469,405,637 unique IP polytopes (non-reflexive), each with frequency counts and associated geometric invariants.
+  Correctness is established at two levels. At the theoretical level, we report a Lean 4 formalization of the Kreuzer-Skarke classification chain whose main result is the completeness of the single-weight-system enumeration algorithm. At the level of the implementation, bounded model checking (CBMC) and abstract interpretation (Frama-C) establish the correctness of the C/C++ models and routines.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-14T23:28:23Z</published>
+    <arxiv:comment>47 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.DC"/>
+    <arxiv:journal_ref>AppliedMath 2026, 6(11), 194</arxiv:journal_ref>
+    <author>
+      <name>Andreas Hatziiliou</name>
+    </author>
+    <author>
+      <name>Eldar Sultanow</name>
+    </author>
+    <author>
+      <name>Malik Amir</name>
+    </author>
+    <arxiv:doi>10.3390/appliedmath6110194</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.3390/appliedmath6110194" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.13872v1</id>
+    <title>LongTails: Automated Research in Optimization</title>
+    <updated>2026-11-10T10:32:09Z</updated>
+    <link href="https://arxiv.org/abs/2611.13872v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.13872v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce LongTails, a framework for discovering and improving oracle-complexity bounds with formal verification in Lean 4. Using LongTails, we have already obtained more than 100 new results across a broad range of optimization problems, including generalized smoothness, heavy-tailed noise, finite-sum and composite optimization, and higher-order and zeroth-order methods. Our goal is to scale discovery and continually develop new methods with non-trivial and valuable theoretical guarantees using modern agentic systems. The framework is specialized for optimization, where we separate a Setup, specifying the problem class, assumptions, available information, and success criterion, from a Complexity, specifying a sufficient oracle-call budget. Once a Setup is fixed (e.g., $L$-smooth convex optimization with the goal of finding $x_{\mathrm{out}}$ such that $f(x_{\mathrm{out}}) - f(x^\star) \leq \varepsilon$), agents search for better Complexities (e.g., $O(\sqrt{L R^2 / \varepsilon})$, where $R \geq \|x_0 - x^\star\|$) by designing algorithms and proving their convergence. The framework then checks the proofs and guarantees that every accepted Complexity can indeed be attained under the given Setup. This turns the search for new methods into an ongoing effort to improve their theoretical guarantees. To the best of our knowledge, LongTails is the first framework to scale automated research in optimization across such a broad range of problems with formally verified theoretical guarantees.</summary>
+    <category term="math.OC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-10T10:32:09Z</published>
+    <arxiv:primary_category term="math.OC"/>
+    <author>
+      <name>Alexander Tyurin</name>
+    </author>
+    <author>
+      <name>QuocViet Pham</name>
+    </author>
+    <author>
+      <name>Valentin Khrulkov</name>
+    </author>
+    <author>
+      <name>Ivan Oseledets</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.12685v2</id>
+    <title>Sharpness of the Martin-O'Bryant autoconvolution inequality</title>
+    <updated>2026-11-23T19:17:36Z</updated>
+    <link href="https://arxiv.org/abs/2611.12685v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.12685v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We show that there does not exist a constant $c&lt;1$ such that ${\lVert f\ast f\rVert}_{L^{2}}^2\le c\,{\lVert f\ast f\rVert}_{L^{1}}{\lVert f\ast f\rVert}_{L^{\infty}}$ holds for every nonnegative $f\in L^1(\mathbb{R})\cap L^2(\mathbb{R})$.</summary>
+    <category term="math.CA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-09T16:47:53Z</published>
+    <arxiv:comment>v2: 10 pages, 2 figures, improved exposition, added formal verification in Lean</arxiv:comment>
+    <arxiv:primary_category term="math.CA"/>
+    <author>
+      <name>Tonći Crmarić</name>
+    </author>
+    <author>
+      <name>Vjekoslav Kovač</name>
+    </author>
+    <author>
+      <name>Jelena Rupčić</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.11049v1</id>
+    <title>Bridging Gaps with Tensor Networks: From the Haldane Gap and Beyond</title>
+    <updated>2026-11-08T01:03:58Z</updated>
+    <link href="https://arxiv.org/abs/2611.11049v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.11049v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Proofs generated by large language models are often difficult to understand, generalize, or formalize directly. Here we verify, digest, and formalize OpenAI's computer-assisted proof of a uniform gap in the periodic spin-1 Heisenberg chain using tensor-network diagrams and Lean 4. Reading the partition-function network along space and imaginary time shows how finite-ring bounds propagate across doubled lengths and inverse temperatures to all longer even rings, sharpening the spin-1 bound from the same finite inputs by a factor of 19 to $Δ_L &gt; 0.0729$ for all even $L \geq 36$. We identify reflection positivity as the general condition behind the proof and certify uniform gaps in seven additional spin chains and ladders. More broadly, digesting machine-generated proofs into transparent physical mechanisms yields sharper bounds, broader theorems, and reusable formal verifications.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-08T01:03:58Z</published>
+    <arxiv:comment>5+33 pages (main text: 1 figure, 1 table; Supplemental Material: 6 tables, about 25 tensor-network diagrams). Companion to the KITP talk "Bridging Gaps with Tensor Networks" (Intermediate-Scale AI for Physics, Oct 20, 2026): https://online.kitp.ucsb.edu/online/physicsai-m26/lu/ . Code, certificates, Lean 4 formalization: https://github.com/LionSR/CertifiedGaps</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Sirui Lu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.07395v1</id>
+    <title>Rigorously Certified Neural-Network Computation of Nonlinear Water Waves at Near-Machine Precision</title>
+    <updated>2026-11-05T03:44:55Z</updated>
+    <link href="https://arxiv.org/abs/2611.07395v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.07395v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a computational framework that combines machine-learning-based discovery with rigorous computer-assisted numerical certification and formal verification for strongly nonlinear partial differential equations. We demonstrate the approach for periodic gravity-capillary traveling water waves. Physics-informed neural networks are used as a search mechanism, with the wave profile, wave speed and, in continuation experiments, surface tension learned directly from the governing equations without training data. Through a staged training and refinement procedure, the neural networks achieve near-machine-precision residuals of the governing equations, even in strongly nonlinear regimes. A single formulation recovers high-amplitude Stokes waves, Crapper waves and Wilton ripples. Continuation from a high-amplitude Wilton ripple in surface tension reveals new high-amplitude candidate solutions. We freeze one candidate as an explicit finite representation and rigorously certify a uniform bound on its governing-equation residual using interval arithmetic, accounting for floating-point roundoff, Fourier truncation, aliasing and grid-to-continuum errors. This independently validates the neural-network accuracy. We formalize the certification argument in Lean, which machine-checks the deductions from certified numerical bounds to the residual theorem. Both the interval certification and formalization were developed with substantial assistance from a large language model, while the validity of the result remains independent of the language model: the numerical bounds are rigorously enclosed by interval arithmetic and the subsequent mathematical deductions are checked by the Lean kernel. Together, these steps provide a pipeline from neural discovery to rigorous numerical certification and machine-checked verification with auditable mathematical guarantees.</summary>
+    <category term="math.AP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.flu-dyn" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-05T03:44:55Z</published>
+    <arxiv:comment>29 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="math.AP"/>
+    <author>
+      <name>Michal Shavit</name>
+    </author>
+    <author>
+      <name>Yongji Wang</name>
+    </author>
+    <author>
+      <name>Tristan Buckmaster</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.06962v1</id>
+    <title>Formalizing inverse problems in the age of AI: possibilities, pitfalls, and an invitation</title>
+    <updated>2026-11-04T08:30:31Z</updated>
+    <link href="https://arxiv.org/abs/2611.06962v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.06962v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Proof assistants such as Lean check mathematical proofs down to the axioms, and AI agents have recently made writing such proofs cheap. We describe AutoIP, a Lean library in which classical linear regularization theory, together with the functional analysis it rests on, has been autoformalized by AI agents. A machine-checked proof certifies only the formal statement it proves, so the remaining human task is to confirm that each formal statement says what was intended. We organize the library around this task: a reviewer compares the formal statements with their natural-language counterparts and never needs to read a proof. Our experience is that the risks lie in the statements rather than in the proofs, and that simple automated tests on the statements can expose problems even in the established literature. We illustrate this with a textbook theorem whose hypothesis is more restrictive than asserted. We invite the inverse problems community to extend and build on the library.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-04T08:30:31Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Christian Clason</name>
+    </author>
+    <author>
+      <name>Tapio Helin</name>
+    </author>
+    <author>
+      <name>Medet Nursultanov</name>
+    </author>
+    <author>
+      <name>Lauri Oksanen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.39354v2</id>
+    <title>Construction and formal verification of a special topology on {\mathbb{Z}}^{n}: characterization of connected subsets</title>
+    <updated>2026-12-09T03:15:31Z</updated>
+    <link href="https://arxiv.org/abs/2610.39354v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.39354v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We examine whether the integers admit a topology whose connected subsets are precisely the sets of consecutive integers. The main result gives a construction for every integer lattice {\mathbb{Z}}^{n}, n&gt;0; the answer for Z is then obtained as a corollary. We prove that the neighborhoods determined by the parity of the sum of the coordinates form a basis and that topological connectedness agrees exactly with accessibility by finite paths of unit lattice steps. We also present a deductive audit and the correspondence between this argument and a verification in Lean 4 and Mathlib, including the empty set and the independent formal characterization of integer intervals. The construction and mathematical result originate in Problem 5712, proposed by Dan Marcus and solved in 1970 by the Cleveland State University group; the present article contributes a detailed exposition and a report on formal verification.</summary>
+    <category term="cs.SC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-29T04:47:50Z</published>
+    <arxiv:primary_category term="cs.SC"/>
+    <author>
+      <name>Ignacio Vega-Páez</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.38870v1</id>
+    <title>An asymptotic Jensen-Polya criterion for GRH</title>
+    <updated>2026-10-28T20:40:35Z</updated>
+    <link href="https://arxiv.org/abs/2610.38870v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.38870v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Jensen--Pólya criterion expresses the generalized Riemann hypothesis (GRH) for Dedekind zeta-functions as a real-rootedness condition on their Jensen polynomials. Previous asymptotic results require large shifts, while computations establish real-rootedness in the Riemann case through a finite range of degrees. Here we study the unshifted family as the degree tends to infinity. For every number field $K$, we prove unconditionally that $J_{K,d}(X)$ is nonzero and has at least $d-C_K\sqrt{d\log d}$ distinct negative real zeros for all sufficiently large $d$, where $C_K&gt;0$ depends only on $K$. Therefore, the proportion of real zeros tends to one with error $O_K(\sqrt{\log d/d})$. The main theorems have been autoformalized in Lean~4 by AxiomProver.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-28T20:40:35Z</published>
+    <arxiv:comment>16 pages (extends and generalize old work by the author and others to the unshifted setting). Comments welcome</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Ken Ono</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.36494v1</id>
+    <title>Counting by the Book: Verifying Alaska's Ranked-Choice Elections</title>
+    <updated>2026-10-27T01:52:21Z</updated>
+    <link href="https://arxiv.org/abs/2610.36494v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.36494v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present Alaska's ranked-choice elections as a case study in Formally Verified Democracy, a program to establish election results through formally checked proofs. We formalize an interpretation of Alaska's tabulation rules in Lean, verify its implementation, and prove election-specific results. Across 115 ranked-choice contests in Alaska since 2022, we identify 75 ballot records across 10 contests that were counted differently from this interpretation by a program reproducing the published results, without changing any winners. We trace these differences to overvotes and duplicate rankings and examine their legal justification, showing how formal verification can expose consequential choices in translating election law into software.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-27T01:52:21Z</published>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Lucy Horowitz</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.34723v1</id>
+    <title>Connecting Quantum Proof Systems and Hoare Logic</title>
+    <updated>2026-10-26T02:20:45Z</updated>
+    <link href="https://arxiv.org/abs/2610.34723v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.34723v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Verifying quantum programs today requires specialized proof systems built on interactive theorem provers such as Rocq, Lean, Isabelle, or Why3, and even modest quantum algorithms cost substantial human effort to verify. Because quantum programs cannot be effectively checked by runtime testing, formal verification is the only viable path to correctness, making the cost of these bespoke systems the chief barrier to scalable quantum software assurance. We show that verifying a quantum program should be no harder than verifying a classical array program, a paradigm commonly used in parallel programming: the Qafny quantum proof system translates into Hoare logic with array theory completely (every Qafny proof becomes a valid Hoare triple) and soundly (a valid translated triple certifies only true quantum specifications), and we mechanize the completeness direction in Rocq. The embedding determinizes quantum proof obligations and exposes the full machinery of classical automated verifiers (e.g. Dafny and SMT-based separation logic) to quantum code, removing the need for dedicated quantum proof system infrastructure. In particular, the embedding supplies the correctness argument that the existing compilation of Qafny into Dafny lacks.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-26T02:20:45Z</published>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Liyi Li</name>
+    </author>
+    <author>
+      <name>Zoukarneini Difaizi Tagba</name>
+    </author>
+    <author>
+      <name>Alex Potanin</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.34309v3</id>
+    <title>Beyond Brown's radial tests: admissibility, parabolicity, and a doubling-Poincaré prior that neither test decides</title>
+    <updated>2026-11-11T23:30:43Z</updated>
+    <link href="https://arxiv.org/abs/2610.34309v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.34309v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>For the estimation of a normal mean in $\mathbb{R}^m$ under quadratic loss, Brown (1971) proved that a generalized Bayes estimator $δ_F$ with bounded drift is admissible if and only if a diffusion attached to the marginal $f^*$ of the prior $F$ is recurrent, and gave two radial tests: a sphere-average test for recurrence and a ray test for transience. He observed that both tests can be silent. We read his theory as the potential theory of the weighted Euclidean space $(\mathbb{R}^m,f^*\,dx)$ and ask what the modern theory of recurrence on weighted manifolds adds inside the zone where neither test applies. Three results. (A) If $f^*\,dx$ is doubling and supports a scale-invariant Poincaré inequality, the sphere test is already complete: recurrence, Brown's sphere test and the ball-volume test are equivalent, so geometric criteria can add decidable cases only on the inadmissible side. (B) They do add one. An explicit prior on $\mathbb{R}^3$ whose marginal is small along a lattice of circles at dyadic scales with spacing equal to the square root of the scale is doubling and Poincaré, silences both of Brown's tests, and is transient by the ball-volume test; its generalized Bayes estimator is inadmissible. (C) Outside the doubling-Poincaré class the zone is two-sided: similar circles placed on one surface per scale give an admissible estimator, decided by a flux bound along a non-spherical exhaustion, and a logarithmic product prior gives an inadmissible one, decided by product heat kernels. A comparison lemma shows that any positive weight with Lipschitz logarithm is, up to constants, the marginal of a prior, so that explicit weights may be used throughout.</summary>
+    <category term="math.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.DG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-25T14:22:58Z</published>
+    <arxiv:comment>26 pages, 8 figures, 6 tables. v3: statements and proofs made precise after a Lean 4 formalization of part of the arguments; Section 2.4 now cites Sturm; new Appendix B on the formal verification; Lean sources in the repository</arxiv:comment>
+    <arxiv:primary_category term="math.ST"/>
+    <author>
+      <name>Oleg Roshka</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.35962v2</id>
+    <title>h1: A Taste of the Bitter Lesson in Automated Theorem Proving</title>
+    <updated>2026-10-30T17:36:57Z</updated>
+    <link href="https://arxiv.org/abs/2610.35962v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.35962v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>While progress in informal mathematics has come largely from scaling the chain-of-thought and agentic reasoning of frontier language models, formal theorem proving has increasingly relied on human-designed workflows around these models, such as planning, decomposition, and orchestrating specialized provers. This raises a bitter-lesson question: can a simple agentic loop that scales test-time compute match these workflows? The answer matters as formal verification must scale to keep up with frontier models producing research mathematics, yet new workflows rarely settle it, as their gains are often confounded with stronger models or more compute. We study this question with h1, a simple harness that gives a model an efficient interface to Lean 4 and keeps it working through verifier feedback and self-reflection, without imposing a decomposition or search structure. h1 reaches state-of-the-art results on PutnamBench, FATE-X, and FormalConjectures100-Solved, settles eight open problems in FormalConjectures, and, at matched models, matches or outperforms specialized workflows such as Goedel-Architect and AlphaProof Nexus, surprisingly showing that a single attempt (pass@1) can often scale to solve open problems. Through ablations and matched-model comparisons with Claude Code and AxProverBase, we find that simplicity alone is not enough: an efficient Lean interface largely determines cost and solve rate. We thus recommend that future work evaluate frontier models with efficient execution feedback before prescribing workflows, at the risk of bitter lessons.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-25T11:07:24Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Skander Moalla</name>
+    </author>
+    <author>
+      <name>Ahmad Rammal</name>
+    </author>
+    <author>
+      <name>Niket Patel</name>
+    </author>
+    <author>
+      <name>Remi Munos</name>
+    </author>
+    <author>
+      <name>Julia Kempe</name>
+    </author>
+  </entry>
+</feed>

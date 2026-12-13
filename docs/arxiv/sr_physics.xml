@@ -1,0 +1,500 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/xtsk9j2592wM2bdk5zR2PoazYHk</id>
+  <title>arXiv Query: search_query=all:"symbolic regression" AND (all:physics OR all:"equation discovery")&amp;id_list=&amp;start=0&amp;max_results=30</title>
+  <updated>2026-12-13T01:28:29Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22symbolic+regression%22+AND+(all:physics+OR+all:%22equation+discovery%22)&amp;start=0&amp;max_results=30&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>30</opensearch:itemsPerPage>
+  <opensearch:totalResults>488</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2612.13789v1</id>
+    <title>Interpretable Machine Learning and First-Principles Design of Single-Atom MXene Electrocatalysts for Selective Methane-to-Methanol Conversion</title>
+    <updated>2026-12-08T11:43:57Z</updated>
+    <link href="https://arxiv.org/abs/2612.13789v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.13789v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The direct conversion of methane to methanol under mild conditions remains challenging owing to the stability of the C--H bond and the susceptibility of methanol to overoxidation. Here, we combine density functional theory (DFT) with interpretable symbolic regression (SISSO) to develop a predictive framework for methane oxidation over transition-metal single atoms supported on Mo$_2$CT$_2$ and V$_2$CT$_2$ MXenes. Thermodynamic screening identifies Co@Mo$_2$CS$_2$, Co@V$_2$CS$_2$, and Fe@V$_2$CS$_2$ as promising catalysts with favorable energetics for methane activation, methanol formation, and product desorption. Nudged elastic band calculations reveal the lowest C--H activation barrier for Co@V$_2$CS$_2$ (0.40 eV), followed by Fe@V$_2$CS$_2$ (0.50 eV) and Co@Mo$_2$CS$_2$ (0.65 eV), demonstrating the kinetic advantage of V$_2$CS$_2$-supported catalysts. Projected density-of-states analysis attributes enhanced catalytic activity to strong transition-metal ($d$)--oxygen ($p$) hybridization near the Fermi level, facilitating charge redistribution during C--H activation. SISSO establishes compact, physically interpretable descriptors that reproduce DFT-based catalyst screening using intrinsic elemental, electronic, and structural properties, eliminating the need for methane adsorption calculations during initial screening. Furthermore, multitask SISSO identifies a unified descriptor space for predicting the energetics of methane adsorption, C--H activation, methanol formation, and product desorption using properties derived solely from the oxygen-activated catalyst. These results establish Co@V$_2$CS$_2$ as the most promising catalyst among the investigated systems and demonstrate the potential of combining first-principles calculations with interpretable machine learning to accelerate the discovery of selective methane oxidation catalysts.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-08T11:43:57Z</published>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <author>
+      <name>Swetarekha Ram</name>
+    </author>
+    <author>
+      <name>Anuroopa Behatha</name>
+    </author>
+    <author>
+      <name>Satadeep Bhattacharjee</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.12021v1</id>
+    <title>Interpretable AI for Physics-Constrained Reduced Density Matrix Functional Discovery</title>
+    <updated>2026-12-07T20:11:35Z</updated>
+    <link href="https://arxiv.org/abs/2612.12021v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.12021v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Quantum simulations of molecules and materials are becoming increasingly important in chemistry, physics, and materials science. Cost-effective methods that accurately capture electronic correlation effects are essential for describing systems with industrial and technological applications, such as catalysts and functional materials. Recently, reduced density matrix functional theory (RDMFT) has emerged as a promising approach for treating correlated systems, especially within the natural orbital functional (NOF) approximation. However, despite recent developments, accurately capturing all the electronic correlation effects remains an open challenge. To address this, we leverage parametrizations of the two-body reduced density matrix (2-RDM) based on NO occupation numbers, and develop two interpretable AI approaches, namely, large language model guided program search with CORDEL and ii) a symbolic regression protocol, named SyNOF. Both approaches aim to learn expressions for selected channels of the spin-summed two-particle cumulant and allow physical constraints during the search. By applying this framework to simple benchmarks, we find expressions for the 2-RDM coinciding with previously developed NOF. We discuss the current state of both approaches and their limitations, as well as future developments in both areas.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-07T20:11:35Z</published>
+    <arxiv:comment>20 pages, 12 figures</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Alexandre de Camargo</name>
+    </author>
+    <author>
+      <name>Isaac L. Huidobro-Meezs</name>
+    </author>
+    <author>
+      <name>Eloy Ramos-Cordoba</name>
+    </author>
+    <author>
+      <name>Mauricio Rodríguez-Mayorga</name>
+    </author>
+    <author>
+      <name>Rodrigo A. Vargas-Hernández</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.09171v1</id>
+    <title>Quantum-inspired symbolic regression of flapping-foil thrust</title>
+    <updated>2026-12-05T20:46:57Z</updated>
+    <link href="https://arxiv.org/abs/2612.09171v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.09171v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We seek a universal formula for the mean thrust of a heaving and pitching foil that holds for data from many laboratories. Symbolic regression (SR) returns a different approximate formula on every run, cannot impose physical constraints and does not recognize exact constants. We present a framework in which SR only proposes the ingredients of a law, a quantum-inspired evolutionary algorithm (QIEA) selects the terms under a cross-laboratory score and physical constraints, and a quadratic unconstrained binary optimization (QUBO) fixes the constants exactly. The data are 1,776 mean-thrust values from eleven studies of incompressible flow ($Re=500$-$4\times10^4$). Starting from Garrick's potential-flow thrust, verified with a vortex-lattice code, the framework builds a hierarchy of laws that adds viscous losses, dynamic stall and a Strouhal-number term. On designed data, QIEA and QUBO recover the formulas of Garrick and Gordillo exactly, whereas SR alone does not. On the literature data, QIEA finds a law within one standard error of the exhaustive optimum in 20 of 20 runs while evaluating 0.27% of the candidates. The one-constant law $C_T=s\,C_T^G-C_{D0}-2\langle\sin^2θ\rangle$ with $s=0.75$ is the most robust on three blind data sets. Two-dimensional Navier-Stokes simulations with Nektar++, changing one parameter at a time, confirm $s=0.72\pm0.03$, and each term selected by QIEA improves the prediction, with $R^2$ rising from 0.81 to 0.91 and 0.975. The simulations also show that $s$ grows with the Reynolds number, from 0.44 at $Re=500$ to 0.83 at $Re=32,000$, which confirms the discovered viscous factor $g(α_e,Re)$. Three-dimensional simulations at $Re=32,000$ show that for spans of one and four chords the mean thrust differs from the two-dimensional value by less than 0.4%.</summary>
+    <category term="physics.comp-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.flu-dyn" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-05T20:46:57Z</published>
+    <arxiv:primary_category term="physics.comp-ph"/>
+    <author>
+      <name>Khemraj Shukla</name>
+    </author>
+    <author>
+      <name>George Em Karniadakis</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.06056v1</id>
+    <title>Bio-CSM: Constitutive-Set Mechanics for Anisotropic Hyperelastic Biological Soft Tissues</title>
+    <updated>2026-12-03T16:50:17Z</updated>
+    <link href="https://arxiv.org/abs/2612.06056v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.06056v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Constitutive models are usually built from a limited set of mechanical tests, yet a good fit does not by itself determine the constitutive directions that control a complex structural response. We examine symbolic-regression (SR) constitutive candidates and their coupling to constitutive-set mechanics (CSM), using a pressurized, extended and twisted incompressible arterial tube as the benchmark throughout. Four SR-ranked families are screened against unchanged synthetic biaxial data and tolerances and compared with the original seven-term CSM library. Two are admissible: a linear-isotropic quadratic-fiber model (PLI-QF) and a shape-frozen Softplus model (SPI-QF); the exponential and log-cosh candidates are infeasible under the present tolerances. Two archived incompressible trial deformations serve as fixed witnesses. The resulting numerical fixed-witness potentials are complemented by conservative upper envelopes, constructed analytically from the archived interval occupation bounds of the CSM polynomial terms and an outward enclosure of the data-admissible coefficient set. The smallest upper envelope is 248.816280 N mm for the original data and 246.724741 N mm for the augmented data. A separate fiber-asymmetry perturbation is invisible to shear-free normal biaxial stress data but changes the energy of the twisted trial states. Stress-tangent tests, parameter-direction sensitivity diagnostics and a constructive polynomial lower minorant complete the assessment. The study distinguishes synthetic from experimental data, numerical evaluations from conditional certificates, and a feasible route to lower bounds from a new certified global lower bound, establishing a reproducible transfer protocol without claiming clinical tissue validation.</summary>
+    <category term="physics.comp-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-03T16:50:17Z</published>
+    <arxiv:comment>30 pages, 13 figures, 7 tables</arxiv:comment>
+    <arxiv:primary_category term="physics.comp-ph"/>
+    <author>
+      <name>Nasser Firouzi</name>
+    </author>
+    <author>
+      <name>Altaf Ahmad Lone</name>
+    </author>
+    <author>
+      <name>Timon Rabczuk</name>
+    </author>
+    <author>
+      <name>Xiaoying Zhuang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.06053v1</id>
+    <title>A New Analytic Interpolation Ansatz for the Homogeneous Electron Gas and its Consequences for Non-Empirical Density Functionals</title>
+    <updated>2026-12-03T16:49:13Z</updated>
+    <link href="https://arxiv.org/abs/2612.06053v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.06053v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A novel analytical interpolation ansatz for the correlation energy density of the homogenous electron gas is generated by the application of symbolic regression. A subsequent asymptotic refinement to the known high and low density limits results in highly accurate model expressions. Comparisons to currently used parametrizations for three different Quantum Monte Carlo data sets, extrapolated to the thermodynamic limit of the homogenous electron gas, demonstrate the accuracy of the model expressions, which is comparable with or higher than that of existing models. The effect of variations in the HEG parametrization, due to differences in the analytic expression and optimization coefficients, are investigated for self-consistent-field solutions and linear-response properties. Results indicate that energy differences are not considerably affected by changing the HEG parametrization. However, numerical anomalies of linear-response excitation energies of the order of 0.1 eV are found for all classes of non-empirical functionals. Those anomalies seem to be correlated to the first-order variation of the correlation energy functional with respect to the correlation energy parametrization of the homogenous electron gas. This study demonstrates the applicability of symbolic regression for the generation of correlation-energy-density parametrizations with unprecedented accuracy and the effect of increased precision for electronic structure calculations.</summary>
+    <category term="physics.chem-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-03T16:49:13Z</published>
+    <arxiv:primary_category term="physics.chem-ph"/>
+    <author>
+      <name>Andreas Riedmiller</name>
+    </author>
+    <author>
+      <name>Johannes Neugebauer</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.04541v1</id>
+    <title>Conditional latent factorisation for equation discovery: Discovering interpretable stellar mass equations from representations of galaxy spectra</title>
+    <updated>2026-12-02T19:22:23Z</updated>
+    <link href="https://arxiv.org/abs/2612.04541v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.04541v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Representations from self-supervised learning are increasingly used as low-dimensional features of data in astronomy. Such representations reflect underlying physical properties of observed objects, making them useful for various downstream tasks such as parameter inference and outlier detection. This work examines representations of galaxy spectra, a particularly well-studied area for representation learning in astronomy, and uses them to develop a framework for automatic and physically motivated equation discovery. We take pre-trained representations and produce conditional representations, a novel method which allows us to repress redshift and (later) other conditional information and thus discover interpretable equations for predicting stellar mass automatically using a symbolic regression framework. We jointly fit redshift and the conditional latent, and discover equations with an interpretable and physically relevant form that align with theoretical expectations. We extend the analysis by conditioning on the spectral normalisation factor, a flux-related quantity used to normalise each spectrum before encoding. Comparison with the redshift-conditioned results suggests that properties associated with flux-limited survey selection contribute substantially to stellar-mass prediction. We find that the discovered equations learn a combination of conditional latent variables that aligns with a galaxy's position on the colour-magnitude diagram and distinguishes between red-sequence and blue-cloud galaxies. The methodology developed in this work, using conditional representations with symbolic regression, can provide insight into representations which are often not easily interpretable, as well as automating equation discovery using both known and unknown factors of variation.</summary>
+    <category term="astro-ph.IM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-02T19:22:23Z</published>
+    <arxiv:comment>Submitted to AJ</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.IM"/>
+    <author>
+      <name>Brian Rogers</name>
+    </author>
+    <author>
+      <name>Deaglan J. Bartlett</name>
+    </author>
+    <author>
+      <name>Chris J. Lintott</name>
+    </author>
+    <author>
+      <name>Peter Melchior</name>
+    </author>
+    <author>
+      <name>Steve Croft</name>
+    </author>
+    <author>
+      <name>Micah Bowles</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.41500v1</id>
+    <title>Is Dark Energy Dynamical? A Symbolic Regression Analysis</title>
+    <updated>2026-11-30T16:07:02Z</updated>
+    <link href="https://arxiv.org/abs/2611.41500v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.41500v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent cosmological observations have provided intriguing indications of dynamical dark energy, motivating approaches that can explore its evolution without imposing specific functional forms. In this work, we investigate the redshift dependence of the normalized dark-energy density, $X(z)\equivρ_{\rm DE}(z)/ρ_{\rm DE,0}$, using Exhaustive Symbolic Regression (ESR). Our approach systematically explores analytical expressions within a prescribed space of mathematical operators and symbolic complexity, subject to physically motivated constraints. We constrain the resulting expressions using Type Ia supernovae, baryon acoustic oscillation, and cosmic microwave background observations, and assess their statistical performance and complexity through the Minimum Description Length (MDL) principle. Within the explored symbolic space and the adopted MDL criterion, the constant-density solution $X(z)=1$ is preferred, while several nonconstant expressions remain observationally viable, highlighting the limited ability of current cosmological observations to constrain the evolution of dark energy.</summary>
+    <category term="astro-ph.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-30T16:07:02Z</published>
+    <arxiv:comment>14 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.CO"/>
+    <author>
+      <name>Andressa Mouta</name>
+    </author>
+    <author>
+      <name>Agripino Sousa-Neto</name>
+    </author>
+    <author>
+      <name>Jailson Alcaniz</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.36301v1</id>
+    <title>Modeling the CMB Optical Depth from Reionization Physics: A Symbolic Regression Approach</title>
+    <updated>2026-11-26T16:01:24Z</updated>
+    <link href="https://arxiv.org/abs/2611.36301v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.36301v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The cosmic microwave background optical depth $τ$ is a key summary parameter for understanding reionization physics. The dependence of $τ$ on other cosmological and astrophysical parameters is often simulated using numerical codes, which are slow to evaluate. Here we explore the use of symbolic regression, specifically the automated equation discovery algorithm $\texttt{PySR}$, for emulating reionization codes. Testing on $\texttt{21cmFAST}$, $\texttt{AMBER}$, and $\texttt{Zeus21}$, we find emulation errors $Δτ$ to be less than $10^{-3}$. Symbolic regression also enables a reparametrization of some codes in terms of the parameters of others, allowing for a fair comparison between $τ$ predictions from different codes. As a test application, we perform a Fisher forecast for combined parameter constraints from 21 cm, CMB, and galaxy surveys, paying particular attention to systematic modeling differences in $τ$ predictions arising from the use of the three aforementioned codes and finding meaningful differences between the codes that can cause biases in the parameter predictions. Overall, this exercise showcases the utility of symbolic regression for comparing theory mo
+
+... [OUTPUT TRUNCATED - 23,549 chars omitted out of 73,476 total] ...
+
+ <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.comp-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.data-an" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-09T14:10:22Z</published>
+    <arxiv:primary_category term="stat.ML"/>
+    <author>
+      <name>Roger Guimerà</name>
+    </author>
+    <author>
+      <name>Kai-Hendrik Cohrs</name>
+    </author>
+    <author>
+      <name>Sergio Pedreira</name>
+    </author>
+    <author>
+      <name>Marta Sales-Pardo</name>
+    </author>
+    <author>
+      <name>Gustau Camps-Valls</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.07215v1</id>
+    <title>Fractional physics-informed neural networks to model social media virality</title>
+    <updated>2026-11-04T23:06:52Z</updated>
+    <link href="https://arxiv.org/abs/2611.07215v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.07215v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Existing models of social media virality either prescribe the functional form of engagement growth or assume a fixed mechanism by which past activity influences future engagement. We present a fractional physics-informed neural network that learns both the temporal memory and nonlinear growth dynamics of social media engagement, using symbolic regression to translate the learned dynamics into interpretable equations. Synthetic experiments at the deployment resolution of 24 hourly observations demonstrate that the fractional order and reaction law can be jointly recovered from clean data. Under observation noise, however, the standard pointwise physics residual drives the fractional order toward its lower bound through a scale artifact. We address this failure using a fully whitened residual that propagates observation noise through the fractional operator. Applying the framework to 348 posts from X (formerly Twitter), we find that a single-window model estimates strongly memory-dependent dynamics but fails to accurately reconstruct held-out trajectories. Partitioning the 24-hour window into four teacher-forced segments substantially improves performance, yielding segment-specific fractional orders that increase from 0.23 to 0.99 and interpretable growth laws for each phase. The segmented model reconstructs 64% of held-out trajectories within a mean squared error of 0.01, compared with 44% for the strongest of nine classical baselines. Together, these results demonstrate the potential of fractional physics-informed equation discovery to uncover interpretable engagement dynamics while highlighting the importance of noise-aware estimation and temporal segmentation.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-04T23:06:52Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Alex Koong</name>
+    </author>
+    <author>
+      <name>George Em Karniadakis</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.03210v1</id>
+    <title>CFD-driven symbolic regression of RANS transition models</title>
+    <updated>2026-11-02T14:34:00Z</updated>
+    <link href="https://arxiv.org/abs/2611.03210v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.03210v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Laminar-turbulent transition governs skin friction, heat transfer and losses in turbomachinery, yet Reynolds-averaged Navier-Stokes (RANS) transition models rely on empirical correlations and hand-calibrated activation functions whose structural deficiencies cannot be resolved by recalibration. We propose a CFD-driven sparse symbolic regression framework to learn interpretable, closed-form corrections to the production and destruction activation functions in the intermittency equation of the local, Galilean-invariant $k$-$ω$-$γ$ model of Ge et al. Each correction combines a polynomial of a local pressure-gradient parameter, controlling amplitude and sign, with a bounded exponential of local flow features, controlling spatial support. This construction bounds the corrections without ad hoc limiters. Coefficients are identified by gradient-free optimization with the RANS solver in the loop, accelerated by POD-Kriging field surrogates, using mean-velocity data from wall-resolved large-eddy simulations (LES) of the ERCOFTAC T3 flat-plate cases. Elastic-net hyperparameters are selected automatically through bi-level optimization with leave-one-case-out cross-validation. The resulting model retains 11 of 21 candidate terms, compared with 20 under conventional grid-search tuning, while achieving comparable or slightly better accuracy on training and unseen cases. Both approaches recover the same leading-order correction. Applied without retraining to the transonic LS89 turbine cascade, far beyond the training envelope, the augmented model remains numerically robust and improves heat-transfer predictions at all four operating points, reducing errors by up to 70% where the baseline predicts premature transition under high freestream turbulence. Residual errors in transition onset and length highlight the limits of training on flat-plate data alone.</summary>
+    <category term="physics.flu-dyn" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-02T14:34:00Z</published>
+    <arxiv:primary_category term="physics.flu-dyn"/>
+    <author>
+      <name>Louenas Zemmour</name>
+    </author>
+    <author>
+      <name>Xavier Gloerfelt</name>
+    </author>
+    <author>
+      <name>Paola Cinnella</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.35276v1</id>
+    <title>Physics-Constrained Symbolic Regression for Mean-Velocity and Mixing-Length Scaling in Zero-Pressure-Gradient Turbulent Boundary Layers</title>
+    <updated>2026-10-26T11:49:33Z</updated>
+    <link href="https://arxiv.org/abs/2610.35276v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.35276v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Developing interpretable full-profile relations for mean velocity and effective mixing length remains challenging because the near-wall, overlap, and outer regions exhibit distinct scaling behaviors. In this paper, physics-constrained symbolic regression is used to construct analytical relations for incompressible zero-pressure-gradient turbulent boundary layers. Classical logarithmic and Prandtl mixing-length scalings provide the starting points, while the regression identifies near-wall transition functions under asymptotic constraints and Reynolds-number-dependent outer corrections. The resulting expressions retain the prescribed leading-order near-wall exponents, reproduce the principal overlap-region behavior, and describe finite-Reynolds-number variations. The mean-velocity relation agrees well with 35 profiles from direct numerical simulations, large-eddy simulations, and experiments spanning friction Reynolds numbers from 252 to 72,526, while the mixing-length relation captures the principal trends in the simulation-derived data. These results illustrate how physical scaling knowledge can guide symbolic regression toward compact, interpretable analytical descriptions of canonical wall turbulence.</summary>
+    <category term="physics.flu-dyn" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-26T11:49:33Z</published>
+    <arxiv:comment>19 pages, 17 figures</arxiv:comment>
+    <arxiv:primary_category term="physics.flu-dyn"/>
+    <author>
+      <name>Xianglin Shan</name>
+    </author>
+    <author>
+      <name>Weiwei Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.35016v2</id>
+    <title>Calibrated Transfer of Single-Center Spin Hamiltonians to Ensemble NV Spectroscopy</title>
+    <updated>2026-11-29T07:35:19Z</updated>
+    <link href="https://arxiv.org/abs/2610.35016v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.35016v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Nitrogen-vacancy (NV) centers in diamond are established platforms for room-temperature nanoscale quantum sensing. However, heterogeneous local environments, including variations in strain, magnetic fields, and temperature-dependent resonance shifts, produce broadened, overlapping ensemble spectra that complicate physical characterisation. Here, we develop a physics-constrained symbolic-regression pipeline that transfers experimentally characterised single-center spin-Hamiltonian structures into a calibrated ensemble model. A constrained search identifies Hermitian operator terms from single-center optically detected magnetic resonance (ODMR) spectra, fits their coefficients, and retains the resulting Hamiltonians as physical references for ensemble reconstruction. Individual spectral responses are generated and combined through explicit weighting, while ensemble calibration accounts for resonance shifts, local disorder, crystallographic orientations, and optical readout. Using public experimental data, the approach reduces zero-field ensemble held-frequency root-mean-square error by 56.2% relative to matched uncorrected composition. Independently, controlled QuTiP simulations of 128-site ensembles spanning four NV orientations demonstrate prediction at a withheld magnetic field of 5.17 mT, following calibration at 0 and 3 mT, with errors comparable to the imposed noise level. Noise and spectral sampling benchmarks further show predictive robustness within the model family while revealing the trade-off between spectral prediction and microscopic parameter inference. By preserving experimentally identified local spin structures while accounting for sample-dependent spectral variations, this approach links individual-center physics to collective optical readout, providing an interpretable framework for heterogeneous ensemble characterisation in NV quantum sensing.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-26T08:29:07Z</published>
+    <arxiv:comment>30 pages, 14 figures, 3 tables</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Evan Zhang</name>
+    </author>
+    <author>
+      <name>Zhenghang Zhi</name>
+    </author>
+    <author>
+      <name>Zewei Wang</name>
+    </author>
+    <author>
+      <name>Zeheng Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.18938v3</id>
+    <title>Beyond Equation Search: Conjecture-Guided Discovery with SCOPE and ClosureBench</title>
+    <updated>2026-11-05T05:42:31Z</updated>
+    <link href="https://arxiv.org/abs/2610.18938v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.18938v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Most symbolic regression methods optimize candidate equations, but improving an equation's fit does not establish whether its underlying scientific conjecture should be retained, revised, or rejected. A conjecture may admit multiple mathematical realizations, and similarly accurate equations may imply different explanations. This motivates a shift from refining individual expressions to developing and testing the conjectures that guide them. We introduce SCOPE, a framework that sustains multiple conjecture-driven research trajectories. Multiple scientist agents independently pursue conjectures through equation modeling, question formulation, and active experimentation, then exchange evidence to revise their conjectures and research directions. Their findings are consolidated into a scientific report linking models, conclusions, and evidence. Existing equation-discovery benchmarks primarily assess recovered expressions, leaving the evidence and scientific conclusions established through the investigation underexamined. We therefore introduce ClosureBench, an interactive benchmark of 60 closure-discovery tasks across five scientific domains. ClosureBench focuses on closure-discovery tasks to give equation discovery a concrete scientific purpose. Each task embeds an unknown algebraic relation in a known PDE system, where agents control experimental conditions in OpenFOAM to acquire new data for equation discovery. Beyond equation accuracy, ClosureBench proposes three metrics to evaluate the discovery process: evidence faithfulness, mechanism insight, and experimental effectiveness. Compared with diverse baselines, SCOPE achieves higher equation accuracy on both ClosureBench and a real-world scientific discovery case, while producing more accurate, reliable, and effective scientific discoveries.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-13T12:46:49Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Yuxiao Hu</name>
+    </author>
+    <author>
+      <name>Qian Li</name>
+    </author>
+    <author>
+      <name>Ding Wang</name>
+    </author>
+    <author>
+      <name>Siheng Chen</name>
+    </author>
+    <author>
+      <name>Linfeng Zhang</name>
+    </author>
+    <author>
+      <name>Jinyue Yan</name>
+    </author>
+    <author>
+      <name>Yuntian Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.16966v3</id>
+    <title>Learning to Design SR Solvers: Harness Optimization for Symbolic Regression</title>
+    <updated>2026-12-03T12:15:29Z</updated>
+    <link href="https://arxiv.org/abs/2610.16966v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.16966v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Symbolic regression (SR) seeks explicit equations that explain observed data, and recent methods increasingly employ large language models (LLMs) and agents for equation discovery. However, these systems typically rely on manually designed workflows and prompts. We argue that the SR agent harness should itself be an optimization target: its design shapes search priors and how numerical feedback guides subsequent equation refinement. We therefore propose HarnessSR, a framework for jointly optimizing prompts and workflows to construct reusable SR agents. During both harness optimization and agent execution, HarnessSR supports either PySR or an LLM-based equation generator through tool-specific interfaces, allowing the framework to optimize search guidance for different equation-discovery mechanisms. HarnessSR first optimizes role prompts through equation-discovery feedback in basic workflows, then jointly searches prompt assignments and workflows with brief adaptation to align the two. Finally, it refines role instructions through reflection on residual patterns, candidate equation structures, and search outcomes, improving how these signals guide subsequent equation search. On LSR-Synth in LLM-SRBench, HarnessSR achieves a mean ID $\mathrm{Acc}_{0.01}$ of 61.33% across three backbones, a 45.0% relative improvement over the next-best baseline.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-12T15:33:21Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Qian Li</name>
+    </author>
+    <author>
+      <name>Yuxiao Hu</name>
+    </author>
+    <author>
+      <name>Qihao Duan</name>
+    </author>
+    <author>
+      <name>Jinyue Yan</name>
+    </author>
+    <author>
+      <name>Yuntian Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.16891v1</id>
+    <title>AI-Assisted Tumor-Growth Law Discovery from Sparse Data: Refitting and LLM-Based Ranking</title>
+    <updated>2026-10-12T14:47:40Z</updated>
+    <link href="https://arxiv.org/abs/2610.16891v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.16891v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Inferring tumor-growth laws from sparse, noisy observations requires more than accurate curve fitting. We study an AI-assisted workflow involving symbolic regression, mathematical admissibility checks, coefficient refitting, and large language model (LLM) ranking. Synthetic Gompertz data allow trajectory fit, forecasting, and recovery of the governing growth law to be assessed separately. A dense noiseless control recovers the generating family, but sparse noisy sampling frequently leads to alternative forms. Among retained candidates in the tested configurations, physics-informed neural network refitting often increases growth-law error, whereas classical nonlinear least squares usually reduces it. A separate exploratory analysis of archived LLM rankings shows no consistent improvement over selection by training error and identifies errors in mathematical reasoning. Plausible saturation, accurate trajectory fits, and convincing explanations can therefore coexist with incorrect growth laws. Mathematical validity and law recovery require evaluation alongside predictive performance.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-12T14:47:40Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Yitian Lu</name>
+    </author>
+    <author>
+      <name>Weinan Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.13292v2</id>
+    <title>Recovering Irreducible Three-Body Interactions with Lagrangian Neural Networks</title>
+    <updated>2026-11-10T22:43:51Z</updated>
+    <link href="https://arxiv.org/abs/2610.13292v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.13292v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Lagrangian Neural Networks (LNNs) learn mechanical systems from trajectory data by parameterizing a scalar Lagrangian and deriving the dynamics through the Euler-Lagrange equations, biasing the model toward motion that respects the variational structure of mechanics. The interactions studied so far have been pairwise-additive, leaving open whether LNNs can recover an irreducible many-body interaction from motion alone. We address this using the Axilrod-Teller triple-dipole interaction, the leading three-body dispersion term, whose dependence on the collective geometry of three particles cannot be represented by any sum of pairwise terms. We prescribe the kinetic energy exactly and learn only the potential, as a function of interparticle distances and angles. Combined with a signal-aware sampling strategy that concentrates training data where the three-body signal is strongest while preserving broad coverage of configuration space, this recovers the interaction from accelerations alone. The learned potential reproduces the radial scaling, angular dependence, and characteristic sign reversal of the Axilrod-Teller interaction, and generates stable trajectories. Embedding it within a pairwise Lennard-Jones potential lets us examine its observability: the three-body term is recovered once its dynamical signature exceeds the residual modeling error, which it does cleanly at amplified coupling but not at the coupling of a real noble gas, bracketing the transition between the two. Finally, symbolic regression on the trained potential, with no assumed functional form, returns the Axilrod-Teller expression with angular numerator, radial law, and coupling constant intact. An LNN with domain-specific structure can thus recover an irreducible three-body interaction from trajectories as a closed-form law, pointing toward learning interaction laws whose structure is not known a priori.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.comp-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-09T09:40:31Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Sena Kalabalik</name>
+    </author>
+    <author>
+      <name>Sukru Caglar</name>
+    </author>
+    <author>
+      <name>Abdullah Umut Hamzaogullari</name>
+    </author>
+    <author>
+      <name>Arkadas Ozakin</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.11387v1</id>
+    <title>RISR: Residual-Informed Scientific Equation Discovery with Large Language Models</title>
+    <updated>2026-10-08T07:17:41Z</updated>
+    <link href="https://arxiv.org/abs/2610.11387v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.11387v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Symbolic regression combines structural search with numerical fitting, but aggregate fit scores do not describe how the remaining error varies across inputs. We introduce RISR, a residual-informed method that uses these error patterns to guide formula discovery and learn which corrections are worth fitting. A residual encoder compresses aligned inputs, targets, current predictions, and residuals into continuous tokens that condition a language model to propose formulas. For subsequent refinement, a dual-view relational encoder uses additive and regularized multiplicative residuals to predict the post-fit utility of candidate corrections. We evaluate RISR on scientific tasks from the LLM-SRBench. RISR achieves 63.57% and 38.50% ID accuracy at the 1% and 0.1% pointwise relative-error tolerances, respectively. The corresponding OOD accuracies are 56.07% and 38.24%. RISR outperforms the reported baselines using the same backbone. The results show that our residual-informed approach can improve numerical equation recovery.</summary>
+    <category term="cs.SC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-08T07:17:41Z</published>
+    <arxiv:primary_category term="cs.SC"/>
+    <author>
+      <name>Haobo Li</name>
+    </author>
+    <author>
+      <name>Wenshuo Zhang</name>
+    </author>
+    <author>
+      <name>Wenxiao Zhao</name>
+    </author>
+    <author>
+      <name>Eunseo Jung</name>
+    </author>
+    <author>
+      <name>Rui Sheng</name>
+    </author>
+    <author>
+      <name>Yushi Sun</name>
+    </author>
+    <author>
+      <name>Peiqin Zhuang</name>
+    </author>
+    <author>
+      <name>Hao Chen</name>
+    </author>
+    <author>
+      <name>Fenghua Ling</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.10807v1</id>
+    <title>Symbolic Density Estimators for Unnormalized Distributions</title>
+    <updated>2026-10-07T19:09:10Z</updated>
+    <link href="https://arxiv.org/abs/2610.10807v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.10807v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Estimating the symbolic or analytical form of probability density functions (PDFs) from observed samples is a fundamental challenge in statistical and computational modelling. This process is critical for deriving interpretable and generalizable relationships characterizing the underlying phenomenon. Traditionally, this estimation depends strongly on domain expertise and prior field-specific knowledge, with experts selecting appropriate functional forms or parametric families based on empirical evidence and theoretical understanding. The coefficients of these forms are then typically determined through parameter estimation. In this paper, we develop a framework for estimating symbolic expressions of unnormalized distributions from observed samples using domain-specific prior knowledge, such as the range of interactions and a predefined set of primitive functions. We integrate deep generative models with symbolic regression (SR), incorporating inductive biases, such as factorizing large distributions, to keep the problem tractable. The deep generative models we examine include likelihood-based models, viz., flow models, and score-based models. Experiments show the effectiveness of the proposed framework for estimating density functions for multivariate toy distributions as well as lattices from computational physics, namely, XY model and $φ^4$ theory. When applied to the renormalization problem in $φ^4$ theory, the proposed framework estimates compact symbolic approximations of the hamiltonian function at different scales directly from samples, yielding expressions that may be challenging to derive using traditional perturbative or analytic approaches in nonperturbative settings.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-lat" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-07T19:09:10Z</published>
+    <arxiv:comment>32 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <arxiv:journal_ref>Transactions on Machine Learning Research, issn={2835-8856},year={2026}</arxiv:journal_ref>
+    <author>
+      <name>Vikas Kanaujia</name>
+    </author>
+    <author>
+      <name>Riyansha Singh</name>
+    </author>
+    <author>
+      <name>Shashank Sharma</name>
+    </author>
+    <author>
+      <name>Vipul Arora</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.03947v1</id>
+    <title>Synthesizing Physics Formulae with Transformers</title>
+    <updated>2026-10-02T19:05:21Z</updated>
+    <link href="https://arxiv.org/abs/2610.03947v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.03947v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Finding a compact formula that fits a set of input-output pairs and predicts outputs on unseen inputs is a fundamental problem in science. Symbolic regression automates the search for such formulae: search-based methods explore the space of possible formulae directly, while transformers pre-trained on synthetic data produce formulae of comparable quality substantially faster. Existing transformers, however, are prone to overfitting --- they find formulae that fit the training data well but do not extrapolate to input ranges unseen during training. We address this by shaping the set of formulae used to train a transformer, and show that the resulting formulae extrapolate substantially better. Fine-tuning the transformer on data with noise-corrupted target values further makes the synthesized formulae robust to noise in the observations. On SRBench and LLM-SRBench our transformer synthesizes a formula in about ten seconds and extrapolates better than all evaluated methods at a comparable budget. Search-based methods surpass our accuracy only when given one to three orders of magnitude more time.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-02T19:05:21Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Shuwei Wang</name>
+    </author>
+    <author>
+      <name>Vadim Bulitko</name>
+    </author>
+    <author>
+      <name>Michael Youngblood</name>
+    </author>
+    <author>
+      <name>Ramon Lawrence</name>
+    </author>
+    <author>
+      <name>William Yeoh</name>
+    </author>
+    <author>
+      <name>Shinichi Nakagawa</name>
+    </author>
+    <author>
+      <name>Matthew R. G. Brown</name>
+    </author>
+    <author>
+      <name>Yu Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.01701v1</id>
+    <title>Thermodynamic signatures do not uniquely identify deconfinement in neutron stars</title>
+    <updated>2026-10-01T13:49:03Z</updated>
+    <link href="https://arxiv.org/abs/2610.01701v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.01701v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The smallness of polytropic index $Γ_\varepsilon \lesssim 1.75$ and near conformality of sound velocity $c_s^2 \approx 1/3$ in neutron star matter are usually referred to as signals of the emergence of quark matter. We construct a density-resolved nucleonic reference domain in the \((P/P_{\rm free},Γ_\varepsilon)\) plane using nucleonic EoSs jointly constrained by nuclear matter properties and neutron star mass, radius and tidal data, and found that the domain extends unambiguously below \(Γ_\varepsilon=1.75\). Crucially, the nucleonic domain becomes stable against the truncation order only after \(Z_0\) and \(Z_{sym}\) are included, showing that the higher-order density dependence controls the extrapolation from finite nuclei to neutron-star matter. These findings therefore provide concrete targets for finite-nucleus and heavy-ion experiments, while linking terrestrial nuclear physics directly to multimessenger observations. We compare the domain with smooth equations of state generated by neural networks without phase labels and represented by symbolic regression. Among these reconstructions, \(35.29\%\) have complete trajectories inside the nucleonic domain over \(0.5\leq n/n_0\leq8\). Within the EoS sample obtained after minimizing the multimessenger loss, the smallest value of \(\max_n c_s^2(n)\) is 0.38, above the conformal value $1/3$. In conclusion, we convert microscopic interpretation into a falsifiable, density-resolved null-hypothesis test and show quantitatively that current observations do not reject the nucleonic null over much of the admissible space of equation of state.</summary>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-01T13:49:03Z</published>
+    <arxiv:primary_category term="nucl-th"/>
+    <author>
+      <name>Yong-Liang Ma</name>
+    </author>
+    <author>
+      <name>Jia-Ying Xiong</name>
+    </author>
+  </entry>
+</feed>

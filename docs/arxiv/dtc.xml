@@ -1,0 +1,501 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/OsB+gCWp7uYyn5d/b6QRZnod0fc</id>
+  <title>arXiv Query: search_query=all:"time crystal"&amp;id_list=&amp;start=0&amp;max_results=30</title>
+  <updated>2026-12-13T01:28:34Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22time+crystal%22&amp;start=0&amp;max_results=30&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>30</opensearch:itemsPerPage>
+  <opensearch:totalResults>794</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2612.16299v1</id>
+    <title>Proposal of a Topological Space-Time Crystal in the Honeycomb Lattice Fermion System Driven by Surface Acoustic Waves</title>
+    <updated>2026-12-10T07:57:25Z</updated>
+    <link href="https://arxiv.org/abs/2612.16299v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.16299v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Periodic driving is a powerful tool for controlling quantum matter and realizing phases without equilibrium counterparts. Most studies consider spatially uniform drives; a propagating wave instead breaks spatial and temporal translations separately while preserving a combined space-time translation, thereby realizing a space-time crystal. Here we study noninteracting fermions on the honeycomb lattice whose nearest-neighbor hoppings are modulated by the strain field of a surface acoustic wave (SAW), a setting motivated by graphene and Kitaev quantum spin liquids. Using the generalized Floquet--Bloch theory of space-time crystals, we compute the bulk and edge quasienergy spectra as functions of the SAW polarization, wave vector, amplitude, and frequency. Circularly polarized SAWs gap out the Dirac points, whereas linearly polarized SAWs leave them gapless. When the SAW frequency is comparable to the bandwidth, the system enters an anomalous Floquet phase, in which chiral edge modes traverse both the zero- and $π$-quasienergy gaps while all bulk Floquet bands have zero Chern number. A van Vleck expansion traces the gap to an effective Haldane-type next-nearest-neighbor hopping and relates its magnitude to the strain amplitude, wave vector, and frequency. Finally, we discuss applications to graphene and Kitaev quantum spin liquids and show that a SAW-induced Majorana gap in $α$-RuCl$_3$ can be opened.</summary>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-10T07:57:25Z</published>
+    <arxiv:comment>12 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.mes-hall"/>
+    <author>
+      <name>Naoki Itsui</name>
+    </author>
+    <author>
+      <name>Masafumi Udagawa</name>
+    </author>
+    <author>
+      <name>Takashi Oka</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.13670v1</id>
+    <title>Time crystal based on negative moment of inertia</title>
+    <updated>2026-12-08T18:52:11Z</updated>
+    <link href="https://arxiv.org/abs/2612.13670v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.13670v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We discuss an idealized model in which the fluctuations of quantum fields produce a negative moment of inertia. We show that the thermodynamic ground state of this system corresponds to a spontaneously rotating time-crystalline phase that breaks continuous time-translation symmetry without external driving. Some no-go theorems and their evasion in this model are discussed briefly. A key enabling mechanism is that in quantum theory the energy density need not be positive locally.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-08T18:52:11Z</published>
+    <arxiv:comment>23 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Maxim Chernodub</name>
+    </author>
+    <author>
+      <name>Frank Wilczek</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.07639v1</id>
+    <title>Observation of a Space-Glass Time Crystal</title>
+    <updated>2026-12-04T15:23:00Z</updated>
+    <link href="https://arxiv.org/abs/2612.07639v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.07639v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Spacetime crystals are exotic states of matter characterized by the simultaneous spontaneous breaking of spatial and temporal translations, and they have recently been realized experimentally in mesoscopic and macroscopic classical many-body systems. Whether rigidity in space and time must be tied to exact spatiotemporal order remains an open question. Here, we report the experimental observation of a space-glass time crystal: a state of matter that is rigid in both space and time, but has exact translational order only in time. We realize it in a macroscopic quasi-two-dimensional active granular system and show that it is connected to a spacetime crystalline phase by continuously tuning the bidispersity of the granular packing. Our results demonstrate that rigidity and long-range order can be decoupled in spacetime, broadening the classification of nonequilibrium spatiotemporal phases of matter in artificial classical many-body systems.</summary>
+    <category term="cond-mat.soft" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-04T15:23:00Z</published>
+    <arxiv:primary_category term="cond-mat.soft"/>
+    <author>
+      <name>Guoqing Liu</name>
+    </author>
+    <author>
+      <name>Jimin Bai</name>
+    </author>
+    <author>
+      <name>Matteo Baggioli</name>
+    </author>
+    <author>
+      <name>Jie Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.01973v1</id>
+    <title>Revisiting "Edge States" in Photonic Time Crystals: The Role of Dispersion</title>
+    <updated>2026-12-01T14:56:30Z</updated>
+    <link href="https://arxiv.org/abs/2612.01973v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.01973v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>An interface between spatially periodic media can support edge states, their presence depending on the value of a topological index. Previous work has shown the existence of analogous states at temporal interfaces between periodically modulated materials, which we refer to as temporal localisations. Here we revisit the theory of temporal localisations in non-dispersive time-modulated media before extending this to a material with a simple resonant response. We show that the modifications due to dispersion mean that temporal localisations either require an extreme fine tuning of the input state, or occur within an incomplete band gap, leading to oscillations that do not decay in time. Both of these findings suggest that experiments should carefully analyse the dispersive response of their system before trying to find these confined states, and that such states are unlikely to exhibit any topological protections.</summary>
+    <category term="physics.optics" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-01T14:56:30Z</published>
+    <arxiv:primary_category term="physics.optics"/>
+    <author>
+      <name>Bryce Dixon</name>
+    </author>
+    <author>
+      <name>Calvin M. Hooper</name>
+    </author>
+    <author>
+      <name>Ian R. Hooper</name>
+    </author>
+    <author>
+      <name>Simon A. R. Horsley</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.36437v1</id>
+    <title>Diffusion among degenerate orbits and phase timekeeping in a boundary time crystal</title>
+    <updated>2026-11-26T17:30:09Z</updated>
+    <link href="https://arxiv.org/abs/2611.36437v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.36437v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In the boundary time crystal of cooperative resonance fluorescence, the mean-field motion of $N$ driven, collectively decaying atoms is a continuous family of orbits with one period but different emission rates. Quantum noise selects no orbit; the atoms diffuse slowly across the family. The Fano factor of bare fluorescence thus grows as $N^2$, with a closed-form coefficient, and a clock counting these photons loses long-time precision as $1/N$. The period survives: in simulations up to $N = 1600$, the click order at two detectors tracks the phase, giving ticks whose precision grows roughly as $N$.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-26T17:30:09Z</published>
+    <arxiv:comment>7 pages, 4 figures; Supplemental Material: 8 pages, 9 figures</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Shu He</name>
+    </author>
+    <author>
+      <name>Liwei Duan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.35416v1</id>
+    <title>Phase memory in a dissipative time crystal</title>
+    <updated>2026-11-26T02:07:58Z</updated>
+    <link href="https://arxiv.org/abs/2611.35416v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.35416v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Dissipative time crystals exhibit persistent collective oscillations whose temporal phase emerges spontaneously from nonlinear many body dynamics. Whether this phase can survive interruption of the excitation sustaining temporal order, however, remains an open question. Here, phase memory is demonstrated in a room temperature Rydberg dissipative time crystal through controlled, microsecond scale interruption of its optical coupling field. Following brief interruptions, the recovered oscillations retain their previously established phase, demonstrating that spontaneously selected temporal order can preserve information about its dynamical history. Measurements of phase continuation fidelity and phase transfer relationships reveal a characteristic memory timescale of approximately 4.3 us. Longer interruptions progressively suppress phase retention, leading to reproducible phase resetting rather than random recovery. Nonlinear driven dissipative mean field simulations reproduce the principal experimental features, while a reduced analytical description captures the crossover through competition between retained phase information and restoration induced phase selection. These findings identify phase memory as a measurable property of dissipative time crystalline order and provide a framework for investigating the persistence and recovery of temporal information in nonequilibrium many body systems.</summary>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-26T02:07:58Z</published>
+    <arxiv:primary_category term="physics.atom-ph"/>
+    <author>
+      <name>Darmindra Arumugam</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.31370v1</id>
+    <title>Ground-State Chiral Quantum Clusters</title>
+    <updated>2026-11-23T19:00:02Z</updated>
+    <link href="https://arxiv.org/abs/2611.31370v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.31370v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Quantum time crystals are states of matter that spontaneously break time translation symmetry, extending the notion of crystalline order to time. While their out-of-equilibrium version has been successfully realized by periodic driving, the equilibrium counterpart remains elusive. Here we introduce "ground-state chiral quantum clusters": self-bound many-body ground states supporting a persistent current. We provide a minimal field theory describing these states, and an exact microscopic realization via the attractive anyonic Lieb-Liniger model on a ring. In the latter, the ground-state density-density correlator exhibits the Talbot effect, with a soliton-like profile that periodically disperses and revives while drifting indefinitely along the ring, realizing persistent motion at equilibrium. Possible experimental probes are discussed.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.quant-gas" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-23T19:00:02Z</published>
+    <arxiv:comment>5+4 pages, 1 figure</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Matteo Massaro</name>
+    </author>
+    <author>
+      <name>Adolfo del Campo</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.30747v1</id>
+    <title>Dephasing-Powered Autonomous Quantum Engine with Time-Crystalline Work Cycles</title>
+    <updated>2026-11-23T14:22:32Z</updated>
+    <link href="https://arxiv.org/abs/2611.30747v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.30747v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Autonomous quantum engines seek to convert energy supplied by environments into useful work, yet dephasing is usually regarded as detrimental noise. Here we show that local dephasing can instead power a quantum engine: by disrupting ferromagnetic correlations in an interacting spin-$1/2$ ensemble, it injects energy that can be transferred through an LC resonator to a passive load. Remarkably, without any external periodic driving, the coupled system can self-organize into a time-crystalline work cycle that delivers sustained, reproducible power. Within homogeneous mean-field dynamics, we identify two distinct routes to such operation. At weak spin--resonator coupling, the dissipative time crystal of the unloaded working medium survives loading and drives the receiver. At stronger coupling, resonator backaction can disrupt cyclic operation, whereas appropriate load damping restores a stable, self-consistent periodic cycle of the composite system. Finite-size spin-diffusion simulations further reveal rapidly increasing uninterrupted operating times with different size dependences in the two regimes. Our results demonstrate how an autonomous quantum engine can self-organize its collective dynamics through interactions and load feedback to harness environmental noise for sustained cyclic work output.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-23T14:22:32Z</published>
+    <arxiv:comment>9 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Zhen-huan Yang</name>
+    </author>
+    <author>
+      <name>Dan-Bo Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.21332v1</id>
+    <title>Experimentally relevant witness for non-Markovianity in discrete time crystals</title>
+    <updated>2026-11-16T16:19:15Z</updated>
+    <link href="https://arxiv.org/abs/2611.21332v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.21332v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Discrete time crystals (DTCs) are almost always analyzed under the Born-Markov approximation, in which the environment is memoryless. We show that a reservoir with a finite correlation time $τ_m$ leaves an exact and strikingly simple imprint on the stroboscopic dynamics of DTCs, which can be used as an experimentally relevant witness for non-Markovianity. By analyzing a post-Markovian master equation we prove that the Floquet spectrum splits into the ordinary Markovian spectrum plus a replica of the purely unitary Floquet spectrum, uniformly contracted by $e^{-T/τ_m}$, where $T$ is the drive period. Consequently, the DTC signal decay rate becomes independent of any system parameter once $τ_m$ exceeds the Markovian lifetime of the DTC. The measured decay, and in particular its insensitivity to tunable system parameters, thus becomes a direct read-out of the reservoir correlation time. Below this threshold the dynamics is already non-Markovian, but the memory remains hidden in the decay. We confirm this in two structurally unrelated DTCs, a collective long-range model with incoherent pumping and a disorder-free Ising chain with dephasing, where a single estimator recovers $τ_m$. The time crystal thereby witnesses the non-Markovianity of its own environment.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.other" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-16T16:19:15Z</published>
+    <arxiv:comment>11 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Rahul Ghosh</name>
+    </author>
+    <author>
+      <name>Victor Mukherjee</name>
+    </author>
+    <author>
+      <name>Yonatan Dubi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.17333v1</id>
+    <title>Discrete Time Crystals from Anti-Unitary Floquet Driving and Dynamical Freezing</title>
+    <updated>2026-11-12T18:59:53Z</updated>
+    <link href="https://arxiv.org/abs/2611.17333v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.17333v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We show anti-unitary periodic drive paves a direct path for stabilizing a Discrete Time-Crystal by Dynamical Freezing (DF). The magnetization appears as an emergent conserved operator, and an exact pairing of two-cycle quasi-energies pins the subharmonic response. DF keeps the effective Hamiltonian $\textit{quasi-local}$; infinite-chain simulations show no detectable decay for a generic state with any finite magnetization. We outline an experimental realization of the anti-unitary drive.</summary>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-12T18:59:53Z</published>
+    <arxiv:primary_category term="cond-mat.stat-mech"/>
+    <author>
+      <name>Anirban Das</name>
+    </author>
+    <author>
+      <name>Asmi Haldar</name>
+    </author>
+    <author>
+      <name>Arnab Das</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.12400v1</id>
+    <title>Discrete time crystals stabilized by bounded measurement noise</title>
+    <updated>2026-11-09T13:36:02Z</updated>
+    <link href="https://arxiv.org/abs/2611.12400v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.12400v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Periodically driven clean interacting systems generically heat up, which destroys discrete time-crystalline order. Here we ask whether continuous weak measurement can stabilize such order. We study a long-range interacting spin chain whose local occupation is continuously monitored. Measurements generally induce a transition from volume-law to area-law entanglement. Yet low entanglement alone is not enough: along typical quantum trajectories, the system still reaches a featureless state with no subharmonic response. In contrast, the most-probable trajectory, obtained by suppressing measurement fluctuations, shows robust period doubling. To connect these limits, we introduce a bounded-noise protocol that restricts measurement fluctuations to a finite window. Narrow windows preserve period doubling. Intermediate windows 
+
+... [OUTPUT TRUNCATED - 11,308 chars omitted out of 61,235 total] ...
+
+e crystals host momentum gaps in which waves grow exponentially but cannot propagate. We establish their magnonic counterpart in a thin film with periodically switched anisotropy, deriving its Floquet band structure and confirming it micromagnetically. Gaps require a precession-ellipticity contrast. The waveform controls high-order gaps: a single 1~GHz switching drive amplifies a comb of spin-wave bands, from 2.5 to 4.5~GHz, above Gilbert losses even with smoothed edges, unlike sinusoidal modulation. With the Dzyaloshinskii--Moriya interaction, amplified packets propagate inside the gap while growing.</summary>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-23T15:07:10Z</published>
+    <arxiv:primary_category term="cond-mat.mes-hall"/>
+    <author>
+      <name>Paweł Gruszecki</name>
+    </author>
+    <author>
+      <name>Victor Pacheco-Peña</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.32199v1</id>
+    <title>Magnonic time crystal with lasing coherence</title>
+    <updated>2026-10-23T05:51:44Z</updated>
+    <link href="https://arxiv.org/abs/2610.32199v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.32199v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Discrete time crystals (DTC) can respond at an integer multiple of the drive period. Internal order-parameter measurements have advanced studies of this novel non-equilibrium phase of matter; however, turning this order into highly coherent, externally accessible radiation remains challenging: pump-driven nonlinear processes must supply sufficient gain to compensate dissipation while preserving subharmonic stability. Here we realize a room-temperature magnonic time crystal (MTC) with radiation of lasing coherence using a pump-induced magnon mode in yttrium iron garnet. A microwave beat drive produces robust period doubling over a finite parameter range, with spectral signatures of higher-order MTC at stronger driving. The emitted field exhibits linewidth narrowing to 260.0 Hz and a first-order correlation decay time of $995 μs$. Our model links this response to three-magnon confluence, yields a stability region consistent with experiment and predicts a possible transition to chaos. We further map the complex temporal dynamics into frequency-resolved nonlinear features for reservoir computing. These results bridge time-crystalline order and nonlinear information processing through intrinsic magnon-magnon interactions and lasing coherence.</summary>
+    <category term="cond-mat.mes-hall" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-23T05:51:44Z</published>
+    <arxiv:comment>10 pages, 5 figures,</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.mes-hall"/>
+    <author>
+      <name>Jiantao Song</name>
+    </author>
+    <author>
+      <name>C. K. Wei</name>
+    </author>
+    <author>
+      <name>Shuhuan Ma</name>
+    </author>
+    <author>
+      <name>Yiming Pan</name>
+    </author>
+    <author>
+      <name>Zhijian Chen</name>
+    </author>
+    <author>
+      <name>Li Yu</name>
+    </author>
+    <author>
+      <name>Wei Lu</name>
+    </author>
+    <author>
+      <name>Bimu Yao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.31230v1</id>
+    <title>Local Dephasing Sustains Continuous Time Crystals in a Spin-1/2 Ensemble</title>
+    <updated>2026-10-22T13:13:54Z</updated>
+    <link href="https://arxiv.org/abs/2610.31230v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.31230v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Local pure dephasing suppresses single-spin coherence, yet we show that it sustains continuous time-crystalline order in a fully connected ferromagnetic spin-$1/2$ ensemble with local decay. An exact operator identity reveals the mechanism: dephasing raises the interaction energy, while energy relaxation on a finite timescale converts this charging into delayed feedback. Within homogeneous mean-field theory, we prove that dephasing is necessary for periodic motion in this model and that feedback exactly balances transverse damping over each cycle. Beyond mean field, the identity fixes the relative amplitude and phase of energy and longitudinal magnetization in oscillatory Liouvillian modes. Liouvillian spectra and stationary two-time correlations characterize temporal order through decay rates that decrease algebraically with system size, frequencies approaching nonzero mean-field values, and comparable per-spin oscillatory weights. Semiclassical trajectories further reveal recurrent switching between a limit-cycle region and two symmetry-related stationary regions: fluctuations interrupt and reactivate collective oscillations, and oscillatory episodes provide an intermediate channel between stationary regions. These results establish local dephasing as a resource for autonomous collective motion and show how the resulting temporal order can participate in metastable dynamics.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-22T13:13:54Z</published>
+    <arxiv:comment>14 pages, 9 figures</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Zhen-huan Yang</name>
+    </author>
+    <author>
+      <name>Dan-Bo Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.30266v1</id>
+    <title>Discrete time liquids</title>
+    <updated>2026-10-21T18:00:07Z</updated>
+    <link href="https://arxiv.org/abs/2610.30266v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.30266v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Discrete time crystals exhibit robust subharmonic oscillations, spontaneously breaking the discrete time-translation symmetry of a periodic drive. Since their emergence, the question of whether other types of temporal many-body order can exist has attracted considerable attention. Here we identify discrete time liquids -- a new form of spatiotemporal order characterized by short-range temporal coherence as a result of time-solitons. We study a two-dimensional spin system coupled to a finite-temperature cavity, whose fluctuations provide a noisy, approximately periodic drive with only finite temporal coherence. Remarkably, the spins nevertheless form a metastable state with robust period-doubled dynamics over an extended parameter regime. Unlike a time crystal, this state has only finite temporal coherence: individual trajectories stochastically switch between the two symmetry-related temporal configurations of the period-doubled response. We identify these switches as time-solitons: topological defects in temporal order that preserve local period doubling while destroying long-range temporal coherence, thereby producing the time liquid state. We propose a minimal model which reproduces the distribution of temporal correlations of the many-body system, suggesting a general description of the time liquid as a time crystal with a finite density of time-solitons. Because these solitons can occur at arbitrary times, ensemble averaging restores continuous time-translation symmetry, raising the intriguing possibility that discrete time liquids can exist in thermal equilibrium.</summary>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.quant-gas" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-21T18:00:07Z</published>
+    <arxiv:comment>8 pages main + 9 pages supplement, 4 figures main + 10 figures supplement</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.str-el"/>
+    <author>
+      <name>Zuo Wang</name>
+    </author>
+    <author>
+      <name>Paul M. Schindler</name>
+    </author>
+    <author>
+      <name>Marin Bukov</name>
+    </author>
+    <author>
+      <name>Marios H. Michael</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.28336v1</id>
+    <title>Floquet ground state order</title>
+    <updated>2026-10-20T15:03:35Z</updated>
+    <link href="https://arxiv.org/abs/2610.28336v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.28336v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Clean, interacting, periodically driven systems are believed to thermalize to featureless, infinite-temperature states that preclude the formation of stable ordered states. Here, we show stable quantum order, distinct from prethermal order, and its phase transitions in the ground state of the average-energy operator. Decomposing the time evolution into geometric and average-energy dynamics, we apply Geometric Floquet theory to identify the Floquet ground state. We derive a general variational principle to compute the Floquet ground state in large interacting periodically driven systems, and use it to develop a matrix product state algorithm. In driven nonintegrable chains of more than 100 interacting spins, our numerical simulations exhibit a gapped, area-law entangled Floquet ground state in extended parameter regimes; the ground-state manifold can support both dressed equilibrium order (e.g., Floquet antiferromagnets) and inherently nonequilibrium order (e.g., ground-state time crystals). This quantum order is protected by a finite average-energy gap, which closes at phase transition points upon changing model parameters. We decompose Floquet phases of matter into their equilibrium and nonequilibrium elements: whereas the Floquet ground state at any fixed time is a representative of an equilibrium phase of matter, the nonequilibrium content is entirely produced by the drive holonomy and is geometric. Finally, we identify quasilocal counterdiabatic driving as a mechanism for the stability against heating of gapped Floquet ground states in nonintegrable quantum systems, and argue why Floquet ground states evade the Eigenstate Thermalization Hypothesis. Our work enables the study of interacting nonequilibrium matter deep into the many-body regime, and lays the foundations for the engineering of strongly correlated ordered quantum states.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.other" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.quant-gas" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.stat-mech" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-20T15:03:35Z</published>
+    <arxiv:comment>13 + 29 pages, 6 + 8 figures, 4 algorithms</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Suman Mondal</name>
+    </author>
+    <author>
+      <name>Paul M. Schindler</name>
+    </author>
+    <author>
+      <name>Marin Bukov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.27589v1</id>
+    <title>Fate of Discrete Time Crystals in Finite-Size Cavity QED Systems</title>
+    <updated>2026-10-20T03:56:50Z</updated>
+    <link href="https://arxiv.org/abs/2610.27589v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.27589v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>It has been shown that Discrete Time Crystal (DTC) behavior may arise in the periodically driven, open Dicke model in the thermodynamic limit ($N \rightarrow \infty$). In this work, we demonstrate that finite $N$ non-mean-field fluctuations in this model can lead to decay rates and amplitudes of transient DTCs that display a non-trivial non-monotonic behavior with an increasing number of atoms. We show that the second-order cumulant expansion fails to capture the finite-size dynamics, while a stochastic version of the Truncated Wigner Approximation (TWA) is remarkably accurate, particularly in the large atom ensemble limit. Using the TWA and the Monte Carlo Wave Function (MCWF) approach, we identify three distinct dynamical regimes of transient DTC behavior in the finite-size Dicke model. We outline the mechanism behind the non-monotonic finite size dynamical decay of DTC order and discuss the implications for experiments performed on finite-sized atomic assemblies.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.quant-gas" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-20T03:56:50Z</published>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Haimi Nguyen</name>
+    </author>
+    <author>
+      <name>David R. Reichman</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.23043v1</id>
+    <title>Discrete time crystals and classical logic gates in coupled open Dicke models</title>
+    <updated>2026-10-16T07:22:33Z</updated>
+    <link href="https://arxiv.org/abs/2610.23043v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.23043v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate the dynamics of coupled discrete time crystals (DTCs) in the coupled Dicke model or Dicke dimer (DD) with dissipation. By numerically simulating the mean-field dynamics of the system, we show that coupling two DTCs decreases their oscillation amplitude following a transient relaxation period. For sufficiently strong coupling, the coupled DTCs become unstable, resulting in the system relaxing towards the normal phase (NP). We demonstrate that the relaxation time diverges near the critical coupling strength, suggesting a continuous phase transition. Using the truncated Wigner approximation (TWA), we explore how the dynamics are affected by the introduction of quantum fluctuations. We also consider a scenario in which an NP is briefly coupled to a DTC, seeding the NP to transform into a DTC that is either synchronized or anti-synchronized relative to the DTC. We investigate the robustness of this phenomenon in the presence of noise. Using these results, we propose a scheme to perform NAND and NOR operations with three DTCs by sequentially coupling the input and output sites. We identify the parameter regimes in which the logic gate architecture remains valid, and investigate how the protocol is affected by the presence of quantum fluctuations.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.quant-gas" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-16T07:22:33Z</published>
+    <arxiv:comment>9 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Emmanuel D. G. U</name>
+    </author>
+    <author>
+      <name>Roy D. Jara</name>
+    </author>
+    <author>
+      <name>Jayson G. Cosme</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.18124v1</id>
+    <title>Local error correction prolongs time-crystalline memory</title>
+    <updated>2026-10-13T10:36:57Z</updated>
+    <link href="https://arxiv.org/abs/2610.18124v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.18124v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Discrete time crystals are non-equilibrium phases of matter with spatiotemporal order and a response that breaks the time-translation symmetry of a periodic external drive. Interactions, spatial disorder and correlated random driving can in theory stabilize this order. In experiments, however, coupling to the environment limits the time crystal lifetime. Here we use stochastic local bit-flip error correction to prolong the time-crystalline response of a driven, spatially disordered two-dimensional Ising model on a superconducting quantum processor, using a repetition code with distances three and five on a honeycomb lattice with up to 68 physical qubits. Even though ancilla qubits, midcircuit syndrome measurements and decoding increase the required quantum and classical resources, the stochastic drive increases the memory decay time by a factor of up to two. At late times we observe that recovery stabilizes spatial order across the lattice. The spin-configuration distributions explain this separation, as recovery suppresses disagreeing bonds while broadening occupies completely reversed states. Syndrome measurements without correction accelerate the memory decay, demonstrating the importance of conditional correction. Our results show that local bit-flip error correction can preserve time-crystalline memory over more drive cycles than the bare dynamics.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-13T10:36:57Z</published>
+    <arxiv:comment>16 pages, 5 figures, supplementary information included, comments welcome</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Benedikt Fauseweh</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.16609v1</id>
+    <title>Emergent quantum algebras in dissipative time crystals</title>
+    <updated>2026-10-12T11:25:59Z</updated>
+    <link href="https://arxiv.org/abs/2610.16609v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.16609v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Strong dynamical symmetries provide an algebraic description of persistent oscillations in open quantum systems governed by the Lindblad equation. For finite-dimensional systems with a full-rank stationary state, such symmetries are necessary and sufficient for non-decaying oscillatory modes to appear in the Liouvillian's spectrum. These modes can be directly constructed by acting on stationary states with the identified symmetry operators. Here we establish an asymptotic counterpart of this algebra for collective spins. Taking a single spin $S$ in a magnetic field, subject to dissipation through linear jump operators, we identify the exact conditions on the field and dissipative couplings under which non-decaying oscillatory modes emerge as $S \rightarrow \infty$. We then write down a simple, closed form for the corresponding `symmetry' operator which can be applied to the steady state to construct these modes, which are eigenvectors of the Liouvillian, with imaginary eigenvalues, up to $O(1/S)$ corrections. A second operator, an emergent conserved quantity, completes the algebra, and its slow relaxation determines how quantum noise selects the stationary state. The construction can be directly extended to a pair of interacting spins sharing a common reservoir, with the resulting quantum algebra making the entanglement during a quench analytically accessible.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-12T11:25:59Z</published>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Joseph Tindall</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.13538v1</id>
+    <title>Aubry-André transition in photonic time quasicrystals</title>
+    <updated>2026-10-09T12:55:58Z</updated>
+    <link href="https://arxiv.org/abs/2610.13538v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.13538v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In one dimension, Anderson localization by a disordered potential sets in at any strength, whereas localization by a quasiperiodic potential in the Aubry-André model occurs through a transition at a critical strength. Disordered photonic time crystals exhibit a temporal counterpart of this Anderson localization, in which light, instead of decaying in space, stops propagating and grows in time. Whether a counterpart of the Aubry-André transition exists in photonic time quasicrystals remains an open question. Here we show that it does, and that the transition occurs at mobility edges in momentum rather than in energy. These edges arise even under impulsive modulation, where the field obeys the self-dual almost-Mathieu equation exactly, and for general analytic modulations Avila's global theory reveals the condition under which they form. The Aubry-André transition thus extends from spatial lattices to the time domain, where it sorts light by wave number into components that propagate and components that stop and grow.</summary>
+    <category term="physics.optics" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.dis-nn" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-09T12:55:58Z</published>
+    <arxiv:comment>21 pages, 3 main-text figures and 9 supplemental figures; Supplemental Material included</arxiv:comment>
+    <arxiv:primary_category term="physics.optics"/>
+    <author>
+      <name>Shuhang Chen</name>
+    </author>
+    <author>
+      <name>Qi Zhu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.09097v1</id>
+    <title>Achieving a long lifetime synchronized state in a thermal vapor Rydberg time crystal</title>
+    <updated>2026-10-06T20:52:19Z</updated>
+    <link href="https://arxiv.org/abs/2610.09097v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.09097v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Time crystals are a unique and recently discovered state of matter in which time-translational symmetry is spontaneously broken. Although this state has been observed across a variety of quantum systems, understanding the nature between driving, dissipation, and noise and the effects of these forces on the state lifetime remains elusive. Here, we study phase diffusion and entrainment of the time crystalline oscillatory state of a thermal-vapor Rydberg atom ensemble. We apply a pulsed rf heterodyne driving field which can entrain the oscillation frequency during the on driving period. During the off period, the entrained ensemble phase diffuses on a 1/$e$ timescale up to 2.3 ms -- significantly longer than the Rydberg state lifetime. We additionally study how the entrainment and phase diffusion timescales are affected by the strength and detuning of the rf driving field, and develop a classical Fokker-Planck model with an Adler-based driving term that reproduces the observed experimental findings. These results demonstrate the creation of a long-time synchronized time crystal Rydberg atom ensemble state, which could be utilized in applications requiring frequency and phase stability.</summary>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-06T20:52:19Z</published>
+    <arxiv:primary_category term="physics.atom-ph"/>
+    <author>
+      <name>William J. Watterson</name>
+    </author>
+    <author>
+      <name>Dixith Manchaiah</name>
+    </author>
+    <author>
+      <name>Christopher L. Holloway</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.39201v2</id>
+    <title>Piecewise Parabolic Kinetic Energies and Classical Time Crystals</title>
+    <updated>2026-11-08T16:35:14Z</updated>
+    <link href="https://arxiv.org/abs/2609.39201v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.39201v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present explicit, exact analytic solutions for classical time crystals embedded in a parabolic potential for the position. While Lagrangians with a quartic kinetic energy yield complex trajectories governed by inscrutable elliptic integrals, we demonstrate that unconventional piecewise parabolic kinetic energies -minimized at nonzero values of the speed- admit simple, transparent periodic solutions. In these systems, the speed acquires definite periodic discontinuities but remains always nonzero. The requirement that the action be the smallest available determines the branch that the solution will follow, ensuring in addition that it is stable there and rendering the Hamiltonian single-valued as a function of momentum. Furthermore, we introduce a powerful piecewise parabolic emulation framework to approximate highly non-linear kinetic energies, demonstrating its utility on both quartic time crystals and the relativistic harmonic oscillator. We show that finding exact solutions to these emulated models provides accurate, physically transparent simulacra of complicated problems, offering a robust alternative to standard numerical approximations for non-quadratic kinetic energies.</summary>
+    <category term="cond-mat.other" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-30T07:50:46Z</published>
+    <arxiv:comment>17 pages, 18 figures, 11 references. Drastically altered, by adding the detailed rendering of multivalued Hamiltonians into single-valued functions of momentum through the use of the least action principle, in order to exclude branches of the solutions. In particular, added the full treatment of the phi4 emulation. Added further references</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.other"/>
+    <author>
+      <name>Stavros Theodorakis</name>
+    </author>
+    <author>
+      <name>Athina Hadjizorzi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.33574v1</id>
+    <title>Interactions Protect Periodically Driven Time Crystals Against Dephasing but Destabilise Multipolar-Driven Order</title>
+    <updated>2026-09-27T13:51:40Z</updated>
+    <link href="https://arxiv.org/abs/2609.33574v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.33574v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We show that stronger interactions protect periodically driven time-crystal order against dephasing but destabilise order under random multipolar drives, and that coordination matters beyond the total interaction strength. We studied a disordered kicked Ising model of $N=12$ and $16$ spins with imperfect $π$ pulses and per-site dephasing by exact diagonalisation, comparing a periodic drive, random multipolar drives of order $n=0,1,2$ and the Thue-Morse sequence, and separated coupling strength from coordination by comparing a grid with a ring at equal total interaction strength $zJ$. For the periodic drive the coherence time scales approximately as $1/γ$, and stronger coupling reduces the transverse tilt on which dephasing acts. For multipolar drives of order $n\ge1$, doubling the coupling on a ring shortens the coherence time to $0.54$ ($n=1$), $0.37$ ($n=2$) and $0.44$ (Thue-Morse) at $N=16$, while random signs ($n=0$) are unaffected. A disorder scan supports a toggling-frame picture in which interactions spoil the block cancellation of the pulse error. At equal $zJ$ the grid outlives the ring by $2.15$ ($N=12$) and $2.78$ ($N=16$) for the periodic drive despite an identical transverse tilt, a coordination effect beyond this picture. All ratios hold under three definitions of the coherence time.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.dis-nn" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-27T13:51:40Z</published>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Karthikeya Machiraju</name>
+    </author>
+    <author>
+      <name>Kaustav Bhowmick</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.31824v1</id>
+    <title>Microwave Power-to-Frequency Transduction in a Magnetically Initiated Rydberg Dissipative Time Crystal</title>
+    <updated>2026-09-25T17:31:59Z</updated>
+    <link href="https://arxiv.org/abs/2609.31824v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.31824v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Microwave power-to-frequency transduction is demonstrated using the emergent oscillation frequency of a magnetically initiated Rydberg dissipative time crystal (DTC). In a room-temperature 87Rb vapor, a ~14 G magnetic field establishes a self-sustained DTC near 21 kHz, while a near-resonant 8.325 GHz field coupling the 63D3/2 to 64P3/2 manifold continuously shifts the autonomous oscillation frequency. The resulting field-to-frequency transfer function is strongly nonlinear, with a total fundamental-frequency excursion of ~6.7 kHz and peak responsivity approaching 1 kHz/(mV/cm). The nonlinear transition is substantially steeper than a simple quadratic saturation response and is captured by a self-consistent mean-field picture in which microwave-driven Rydberg-population redistribution modifies the collective resonance condition. Higher DTC harmonics preserve the same normalized transfer function while exhibiting approximately linear growth of absolute responsivity with harmonic order. These results establish an intrinsic many-body atomic route to RF amplitude-to-frequency conversion, enabling continuous frequency-domain sensing through an emergent atomic frequency without an externally engineered RF feedback oscillator, repeated optical spectral scans, or resolved Autler Townes splitting.</summary>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-25T17:31:59Z</published>
+    <arxiv:primary_category term="physics.atom-ph"/>
+    <author>
+      <name>Darmindra Arumugam</name>
+    </author>
+  </entry>
+</feed>

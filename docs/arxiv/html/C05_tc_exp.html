@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!-- new favicon config and versions by realfavicongenerator.net -->
+<link rel="apple-touch-icon" sizes="180x180" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/favicon-16x16.png">
+<link rel="manifest" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/site.webmanifest">
+<link rel="mask-icon" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/safari-pinned-tab.svg" color="#b31b1b">
+<link rel="shortcut icon" href="https://static.arxiv.org/static/base/1.0.0a5/images/icons/favicon.ico">
+<meta name="msapplication-TileColor" content="#b31b1b">
+<meta name="msapplication-config" content="images/icons/browserconfig.xml">
+<meta name="theme-color" content="#b31b1b">
+<!-- end favicon config -->
+<title>Search | arXiv e-print repository</title>
+<script defer src="https://static.arxiv.org/static/base/1.0.0a5/fontawesome-free-5.11.2-web/js/all.js"></script>
+<link rel="stylesheet" href="https://static.arxiv.org/static/base/1.0.0a5/css/arxivstyle.css" />
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    messageStyle: "none",
+    extensions: ["tex2jax.js"],
+    jax: ["input/TeX", "output/HTML-CSS"],
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+      processEscapes: true,
+      ignoreClass: '.*',
+      processClass: 'mathjax.*'
+    },
+    TeX: {
+        extensions: ["AMSmath.js", "AMSsymbols.js", "noErrors.js"],
+        noErrors: {
+          inlineDelimiters: ["$","$"],
+          multiLine: false,
+          style: {
+            "font-size": "normal",
+            "border": ""
+          }
+        }
+    },
+    "HTML-CSS": { availableFonts: ["TeX"] }
+  });
+</script>
+<script src='//static.arxiv.org/MathJax-2.7.3/MathJax.js'></script>
+<script src="https://static.arxiv.org/static/base/1.0.0a5/js/notification.js"></script>
+
+    
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="https://static.arxiv.org/static/design-system/latest/design-system-components.css">
+<link rel="stylesheet" href="https://static.arxiv.org/static/design-system/latest/fonts.css">
+  <link rel="stylesheet" href="https://static.arxiv.org/static/search/0.5.6/css/bulma-tooltip.min.css" />
+  <link rel="stylesheet" href="https://static.arxiv.org/static/search/0.5.6/css/search.css" />
+  <script
+    src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
+    integrity="sha256-k2WSCIexGzOj3Euiig+TlR8gA0EmPjuc79OEeY5L45g="
+    crossorigin="anonymous"></script>
+
+  <script src="https://static.arxiv.org/static/search/0.5.6/js/fieldset.js"></script>
+  <style>
+  radio#cf-customfield_11400 {
+    display: none;
+  }
+  /* Render the spinout .ds-site-footer standalone / full-bleed. search extends the
+     legacy base, whose bare wrapping <footer> (in base/base.html, outside any
+     overridable block — so it can't be removed from here) is styled by
+     arxivstyle.css with a grey background (hsl(0,0%,95%)) + 1em 2em padding,
+     boxing our warm-wash footer inside a second grey band. display:contents drops
+     the wrapper's box entirely (cleaner than zeroing individual properties) so
+     .ds-site-footer renders in its place; it inherits flex-shrink:0 from the same
+     legacy `footer` rule, so the sticky footer still works. Search-specific
+     legacy-base integration; the shared chrome CSS stays byte-identical to the SSOT. */
+  body > footer {
+    display: contents;
+  }
+  </style>
+
+  </head>
+  <body>
+  
+  
+  <header><a href="#main-container" class="is-sr-only">Skip to main content</a>
+    
+
+<div id="ds-announcement"></div>
+
+<script src="https://static.arxiv.org/static/design-system/latest/chrome/banner.js" defer></script>
+<script src="https://static.arxiv.org/static/design-system/latest/chrome/header.js" defer></script>
+<header class="ds-site-header ">
+  <a aria-hidden="true" tabindex="-1" href="https://arxiv.org/IgnoreMe" class="is-sr-only"></a>
+  <a href="https://arxiv.org/" class="ds-site-header-logo" aria-label="archive home">
+    <img src="https://static.arxiv.org/static/design-system/latest/logos/arxiv-logo.svg" alt="archive">
+  </a>
+  
+  <a id="ds-search-toggle" class="ds-site-header-search-link" href="https://arxiv.org/search" aria-controls="ds-search-overlay" aria-expanded="false">
+    <svg class="ds-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <circle cx="11" cy="11" r="8"/>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <span>Search</span>
+  </a>
+  
+  <button type="button" id="ds-nav-toggle" class="ds-site-header-nav-toggle"
+    aria-label="Open menu" aria-controls="ds-site-header-nav" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  
+  <nav class="ds-site-header-nav" id="ds-site-header-nav" aria-label="Main navigation">
+    <a href="https://arxiv.org/submit">Submit</a>
+    <a href="https://info.arxiv.org/about/donate.html">Donate</a>
+    <span class="ds-site-header-divider" aria-hidden="true"></span>
+    
+    <a href="https://arxiv.org/login" class="ds-site-header-login">Log in</a>
+  </nav>
+  
+  
+</header>
+
+<div class="ds-search-overlay" id="ds-search-overlay" hidden>
+  <div class="ds-search-overlay-panel" role="search">
+    <form method="GET" action="https://arxiv.org/search">
+      <label for="ds-search-input" class="is-sr-only">Search arXiv</label>
+      <input type="text" name="query" id="ds-search-input" class="ds-input" autocomplete="off"
+        placeholder="Search papers by title, author, abstract, or ID...">
+      <input type="hidden" name="searchtype" value="all">
+      <input type="hidden" name="source" value="header">
+    </form>
+    <p class="ds-hint">
+      Press Enter to search &middot; <a href="https://arxiv.org/search/advanced">Advanced search</a>
+    </p>
+  </div>
+</div>
+
+
+  </header>
+  <main class="container" id="main-container">
+    
+
+
+    
+  <div class="level is-marginless">
+    <div class="level-left">
+      <h1 class="title is-clearfix">
+    
+        Showing 1&ndash;50 of 703 results for all: <span class="mathjax">time crystal experimental observation</span>
+    
+</h1>
+    </div>
+    <div class="level-right is-hidden-mobile">
+      <!-- feedback for mobile is moved to footer -->
+      <span class="help" style="display: inline-block;"><a href="https://github.com/arXiv/arxiv-search/releases">Search v0.5.6 released 2020-02-24</a>&nbsp;&nbsp;</span>
+    </div>
+  </div>
+    <div class="content">
+      
+  <form method="GET" action="/search/"  aria-role="search">
+    
+
+    
+    <div class="field has-addons-tablet">
+      <div class="control is-expanded">
+        <label for="query" class="hidden-label">Search term or terms</label>
+        
+          <input class="input is-medium" id="query" name="query" placeholder="Search term..." type="text" value="time crystal experimental observation">
+        
+        
+      </div>
+      <div class="select control is-medium">
+        <label class="is-hidden" for="searchtype">Field</label>
+        <select class="is-medium" id="searchtype" name="searchtype"><option selected value="all">All fields</option><option value="title">Title</option><option value="author">Author(s)</option><option value="abstract">Abstract</option><option value="comments">Comments</option><option value="journal_ref">Journal reference</option><option value="acm_class">ACM classification</option><option value="msc_class">MSC classification</option><option value="report_num">Report number</option><option value="paper_id">arXiv identifier</option><option value="doi">DOI</option><option value="orcid">ORCID</option><option value="license">License (URI)</option><option value="author_id">arXiv author ID</option><option value="help">Help pages</option><option value="full_text">Full text</option></select>
+      </div>
+      <div class="control">
+          <button class="button is-link is-medium">Search</button>
+      </div>
+    </div>
+    <div class="field">
+      <div class="control is-size-7">
+        
+        <label class="radio">
+          <input checked id="abstracts-0" name="abstracts" type="radio" value="show"> Show abstracts
+        </label>
+        
+        <label class="radio">
+          <input id="abstracts-1" name="abstracts" type="radio" value="hide"> Hide abstracts
+        </label>
+        
+      </div>
+    </div>
+    <div class="is-clearfix" style="height: 2.5em"> 
+      <div class="is-pulled-right">
+        
+        <a href="/search/advanced?terms-0-term=time+crystal+experimental+observation&amp;terms-0-field=all&amp;size=50&amp;order=-announced_date_first">Advanced Search</a>
+        
+      </div>
+    </div>
+    <input type="hidden" name="order" value="-announced_date_first">
+    <input type="hidden" name="size" value="50">
+  </form>
+
+  
+
+  
+      
+<div class="level breathe-horizontal">
+  <div class="level-left">
+    <form method="GET" action="/search/">
+      <div style="display: none;">
+        
+          
+            <select id="searchtype" name="searchtype"><option selected value="all">All fields</option><option value="title">Title</option><option value="author">Author(s)</option><option value="abstract">Abstract</option><option value="comments">Comments</option><option value="journal_ref">Journal reference</option><option value="acm_class">ACM classification</option><option value="msc_class">MSC classification</option><option value="report_num">Report number</option><option value="paper_id">arXiv identifier</option><option value="doi">DOI</option><option value="orcid">ORCID</option><option value="license">License (URI)</option><option value="author_id">arXiv author ID</option><option value="help">Help pages</option><option value="full_text">Full text</option></select>
+          
+        
+          
+            <input id="query" name="query" type="text" value="time crystal experimental observation">
+          
+        
+          
+        
+          
+        
+          
+            <ul id="abstracts"><li><input checked id="abstracts-0" name="abstracts" type="radio" value="show"> <label for="abstracts-0">Show abstracts</label></li><li><input id="abstracts-1" name="abstracts" type="radio" value="hide"> <label for="abstracts-1">Hide abstracts</label></li></ul>
+          
+        
+      </div>
+      <div class="box field is-grouped is-grouped-multiline level-item">
+        <div class="control">
+          <span class="select is-small">
+            <select id="size" name="size"><option value="25">25</option><option selected value="50">50</option><option value="100">100</option><option value="200">200</option></select>
+          </span>
+          <label for="size">results per page</label>.
+        </div>
+        <div class="control">
+          <label for="order">Sort results by</label>
+          <span class="select is-small">
+            <select id="order" name="order"><option selected value="-announced_date_first">Announcement date (newest first)</option><option value="announced_date_first">Announcement date (oldest first)</option><option value="-submitted_date">Submission date (newest first)</option><option value="submitted_date">Submission date (oldest first)</option><option value="">Relevance</option></select>
+          </span>
+        </div>
+        <div class="control">
+          <button class="button is-small is-link">Go</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+      
+
+
+  <nav class="pagination is-small is-centered breathe-horizontal" role="navigation" aria-label="pagination">
+    
+    <a href=""
+      class="pagination-previous is-invisible">Previous
+    </a>
+    
+    
+      <a href="/search/?query=time+crystal+experimental+observation&amp;searchtype=all&amp;abstracts=show&amp;order=-announced_date_first&amp;size=50&amp;start=50"
+        class="pagination-next" >Next
+      </a>
+    
+    <ul class="pagination-list">
+
+      <li>
+        <a href="/search/?query=time+crystal+experimental+observation&amp;searchtype=all&amp;abstracts=show&amp;order=-announced_date_first&amp;size=50&amp;start=0"
+          class="pagination-link is-current"
+          aria-label="Goto page 1">1
+        </a>
+      </li>
+
+      
+                                     
+          
+          <li>
+            <a href="/search/?query=time+crystal+experimental+observation&amp;searchtype=all&amp;abstracts=show&amp;order=-announced_date_first&amp;size=50&amp;start=50"
+              class="pagination-link "
+              aria-label="Page 2"
+              aria-current="page">2
+            </a>
+          </li>
+          
+          <li>
+            <a href="/search/?query=time+crystal+experimental+observation&amp;searchtype=all&amp;abstracts=show&amp;order=-announced_date_first&amp;size=50&amp;start=100"
+              class="pagination-link "
+              aria-label="Page 3"
+              aria-current="page">3
+            </a>
+          </li>
+          
+          <li>
+            <a href="/search/?query=time+crystal+experimental+observation&amp;searchtype=all&amp;abstracts=show&amp;order=-announced_date_first&amp;size=50&amp;start=150"
+              class="pagination-link "
+              aria-label="Page 4"
+              aria-current="page">4
+            </a>
+          </li>
+          
+          <li>
+            <a href="/search/?query=time+crystal+experimental+observation&amp;searchtype=all&amp;abstracts=show&amp;order=-announced_date_first&amp;size=50&amp;start=200"
+              class="pagination-link "
+              aria-label="Page 5"
+              aria-current="page">5
+            </a>
+          </li>
+          
+          <li><span class="pagination-ellipsis">&hellip;</span></li>
+        
+      
+    </ul>
+  </nav>
+  
+
+
+
+<ol class="breathe-horizontal" start="1"> 
+
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2612.12360">arXiv:2612.12360</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2612.12360">pdf</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Materials Science">cond-mat.mtrl-sci</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Evidence for Size-Induced Ferroelectricity in Antiferroelectric DyScO3
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Liang%2C+Z">Zhiyao Liang</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Wang%2C+Y">Yi Wang</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Dai%2C+H">Hongwei Dai</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Ma%2C+X">Xue Ma</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Liu%2C+F">Feng Liu</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Chen%2C+D">Deyang Chen</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Xu%2C+B">Bin Xu</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Zhang%2C+K+H">Kelvin Hong-Liang Zhang</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Wei%2C+X">Xian-Kui Wei</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2612.12360v1-abstract-short" style="display: inline;">
+        &hellip;However, the bottleneck issue of low energy storage density (Ue) for current material systems greatly impedes their integration in smart devices. Here, we report on <span class="search-hit mathjax">observation</span> of nanoscale size-induced antiferroelectric (Pnma) to ferroelectric (R3c-like) phase transition in wide-bandgap DyScO3&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2612.12360v1-abstract-full').style.display = 'inline'; document.getElementById('2612.12360v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2612.12360v1-abstract-full" style="display: none;">
+        Dielectric capacitors with ultrafast charge/discharge speed and high-power density have been widely utilized in electronic circuits, energy systems, and industrial equipment. However, the bottleneck issue of low energy storage density (Ue) for current material systems greatly impedes their integration in smart devices. Here, we report on <span class="search-hit mathjax">observation</span> of nanoscale size-induced antiferroelectric (Pnma) to ferroelectric (R3c-like) phase transition in wide-bandgap DyScO3 <span class="search-hit mathjax">crystals</span> and thin films, which is confirmed by atomic-resolution electron microscopy, piezoresponse force microscopy and DFT calculations. Supported by <span class="search-hit mathjax">experimental</span> measurement of spontaneous polarization (~65.4 uC/cm2) in the R3c-like phase, our evaluation yields that the theoretical limit of energy-storage density is up to Ue = 299.8 J/cm3 at 7 MV/cm. Specifically, the scaling coefficient of Ue with the maximum electric field for DyScO3 is estimated to be 1.13 <span class="search-hit mathjax">times</span> that of the best-performance relaxor ferroelectrics. Our findings establish a novel antiferroelectric system for to achieve higher energy-storage density and enable the design of miniaturized information-storage devices via the inverse size-scaling of ferroelectricity.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2612.12360v1-abstract-full').style.display = 'none'; document.getElementById('2612.12360v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 7 December, 2026; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> December 2026.
+      
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2612.07867">arXiv:2612.07867</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2612.07867">pdf</a>, <a href="https://arxiv.org/ps/2612.07867">ps</a>, <a href="https://arxiv.org/format/2612.07867">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Chemical Physics">physics.chem-ph</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        The structure factor: a bridge between theory and experiments to study <span class="search-hit mathjax">crystal</span> nucleation
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Devergne%2C+T">Timothée Devergne</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Kostic%2C+V">Vladimir Kostic</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Pontil%2C+M">Massimiliano Pontil</a>, 
+      
+      <a href="/search/?searcht
+
+... [OUTPUT TRUNCATED - 213,504 chars omitted out of 263,429 total] ...
+
+diamagnetic state [3] in $La_2SmNi_2O_7$ (and more recently in $Pr_4Ni_3O_{10}$ [4]) as outstanding <span class="search-hit mathjax">experimental</span> results confirming bulk superconductivity in pressurized nickelates. However, we should note that Li et al.[3] made a threefold error in their calculations of the superconducting phase fraction in $La_2SmNi_2O_7$. We believe that correcting this and other errors in Ref.[3] will benefit the physics community.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2602.23240v1-abstract-full').style.display = 'none'; document.getElementById('2602.23240v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 26 February, 2026; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> February 2026.
+      
+    </p>
+    
+
+    
+
+    
+      <p class="comments is-size-7">
+        <span class="has-text-black-bis has-text-weight-semibold">Journal ref:</span>
+        Superconductivity: Fundamental and Applied Research 4, 90-101 (2026)
+      </p>
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2602.16701">arXiv:2602.16701</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2602.16701">pdf</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Materials Science">cond-mat.mtrl-sci</span>
+        </div>
+      
+        
+          <div class="is-inline-block" style="margin-left: 0.5rem">
+            <div class="tags has-addons">
+              <span class="tag is-dark is-size-7">doi</span>
+              <span class="tag is-light is-size-7"><a class="" href="https://doi.org/10.1016/j.commatsci.2026.114869">10.1016/j.commatsci.2026.114869 <i class="fa fa-external-link" aria-hidden="true"></i></a></span>
+            </div>
+          </div>
+        
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Understanding the kinetics of static recrystallization in Mg-Zn-Ca alloys using an integrated PRISMS simulation framework
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Montiel%2C+D">David Montiel</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Staublin%2C+P">Philip Staublin</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Chakraborty%2C+S">Supriyo Chakraborty</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Berman%2C+T">Tracy Berman</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Patil%2C+C">Chaitali Patil</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Pilipchuk%2C+M">Michael Pilipchuk</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Sundararaghavan%2C+V">Veera Sundararaghavan</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Allison%2C+J">John Allison</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Thornton%2C+K">Katsuyo Thornton</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2602.16701v1-abstract-short" style="display: inline;">
+        &hellip;grain boundary energy alone. One difficulty in quantitative modeling of recrystallization is the uncertainty in material parameters, which can be addressed by integration of <span class="search-hit mathjax">experimental</span> data into simulations. In this work, we compare simulated static recrystallization dynamics of a Mg-3Zn-0.1Ca wt.% alloy to experiments involving thermomechanical processing&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2602.16701v1-abstract-full').style.display = 'inline'; document.getElementById('2602.16701v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2602.16701v1-abstract-full" style="display: none;">
+        Recrystallization is a phenomenon in which a plastically deformed polycrystalline microstructure with a high dislocation density transforms into another that has low dislocation density. This evolution is driven by the stored energy in dislocations, rather than grain growth driven by grain boundary energy alone. One difficulty in quantitative modeling of recrystallization is the uncertainty in material parameters, which can be addressed by integration of <span class="search-hit mathjax">experimental</span> data into simulations. In this work, we compare simulated static recrystallization dynamics of a Mg-3Zn-0.1Ca wt.% alloy to experiments involving thermomechanical processing followed by measurements of the recrystallization fraction over <span class="search-hit mathjax">time</span>. The simulations are performed by combining PRISMS software for <span class="search-hit mathjax">crystal</span> plasticity and phase-field models (PRISMS-Plasticity and PRISMS-PF, respectively) in an integrated computational materials engineering framework. At 20% strain and annealing at 350 °C, the model accurately describes recrystallization dynamics up to a mobility-dependent <span class="search-hit mathjax">time</span> scale factor. While the average grain boundary mobility and the fraction of plastic work converted into stored energy are not precisely known, by fitting simulations to <span class="search-hit mathjax">experimental</span> data, we show that the average grain boundary mobility can be determined if the fraction of plastic work converted to stored energy is known, or vice versa. For low annealing temperatures, we <span class="search-hit mathjax">observe</span> a discrepancy between the model and experiments in the late stages of recrystallization, where a slowdown in recrystallization kinetics occurs in the experiments. We discuss possible sources of this slowdown and propose additional physical mechanisms that need to be accounted for in the model to improve its predictions.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2602.16701v1-abstract-full').style.display = 'none'; document.getElementById('2602.16701v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 18 February, 2026; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> February 2026.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">37 pages, 12 figures. Includes Supplementary Information section</span>
+    </p>
+    
+
+    
+
+    
+      <p class="comments is-size-7">
+        <span class="has-text-black-bis has-text-weight-semibold">Journal ref:</span>
+        Comput. Mater. Sci. 272, 114869 (2026)
+      </p>
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2602.12998">arXiv:2602.12998</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2602.12998">pdf</a>, <a href="https://arxiv.org/ps/2602.12998">ps</a>, <a href="https://arxiv.org/format/2602.12998">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Strongly Correlated Electrons">cond-mat.str-el</span>
+        </div>
+      
+        
+          <div class="is-inline-block" style="margin-left: 0.5rem">
+            <div class="tags has-addons">
+              <span class="tag is-dark is-size-7">doi</span>
+              <span class="tag is-light is-size-7"><a class="" href="https://doi.org/10.1103/xyzw-jtn1">10.1103/xyzw-jtn1 <i class="fa fa-external-link" aria-hidden="true"></i></a></span>
+            </div>
+          </div>
+        
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Variational study of the magnetization plateaus in the spin-1/2 kagome Heisenberg antiferromagnet: An approach from vision transformer neural quantum states
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Raikos%2C+A">Andreas Raikos</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Capponi%2C+S">Sylvain Capponi</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Alet%2C+F">Fabien Alet</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2602.12998v2-abstract-short" style="display: inline;">
+        &hellip;of the saturation value, stabilized by a spontaneous symmetry breaking of lattice translations with a <span class="search-hit mathjax">$\sqrt{3}\times \sqrt{3}$</span> unit cell. Regarding the more challenging $m=1/9$ plateau, we find two competing valence bond <span class="search-hit mathjax">crystals</span> depending on the system size, both breaking translation as well as point group symmetrie&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2602.12998v2-abstract-full').style.display = 'inline'; document.getElementById('2602.12998v2-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2602.12998v2-abstract-full" style="display: none;">
+        We analyze the magnetization curve of the spin-1/2 kagome Heisenberg model in a magnetic field. Using state-of-the-art variational wave functions based on neural networks, we confirm the presence of robust magnetization plateaus at $m=1/3$, $5/9$ and $7/9$ of the saturation value, stabilized by a spontaneous symmetry breaking of lattice translations with a <span class="search-hit mathjax">$\sqrt{3}\times \sqrt{3}$</span> unit cell. Regarding the more challenging $m=1/9$ plateau, we find two competing valence bond <span class="search-hit mathjax">crystals</span> depending on the system size, both breaking translation as well as point group symmetries and with a larger <span class="search-hit mathjax">$3\times 3$</span> unit cell. Such quantum states with local modulations of the magnetization average values could be <span class="search-hit mathjax">observed</span> <span class="search-hit mathjax">experimentally</span> in the near future.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2602.12998v2-abstract-full').style.display = 'none'; document.getElementById('2602.12998v2-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 30 September, 2026; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 13 February, 2026;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> February 2026.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">17 pages, 11 figures</span>
+    </p>
+    
+
+    
+
+    
+      <p class="comments is-size-7">
+        <span class="has-text-black-bis has-text-weight-semibold">Journal ref:</span>
+        Phys. Rev. B 114, 074410 (2026)
+      </p>
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2602.11602">arXiv:2602.11602</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2602.11602">pdf</a>, <a href="https://arxiv.org/ps/2602.11602">ps</a>, <a href="https://arxiv.org/format/2602.11602">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Materials Science">cond-mat.mtrl-sci</span>
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Strain-Driven Altermagnetic Spin Splitting Effect in RuO$_2$
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Lee%2C+S">Seungjun Lee</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Jeong%2C+S+G">Seung Gyo Jeong</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Wang%2C+J">Jian-Ping Wang</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Jalan%2C+B">Bharat Jalan</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Low%2C+T">Tony Low</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2602.11602v2-abstract-short" style="display: inline;">
+        The non-relativistic spin-momentum locking in altermagnets gives rise to a <span class="search-hit mathjax">time</span>-reversal-odd spin Hall effect, known as the altermagnetic spin-splitting effect (ASSE). Although ASSE was first reported in RuO$_2$, subsequent experiments have yielded inconsistent results, leaving its spin-transport mechanism unclear. Here, we systematically investigate how str&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2602.11602v2-abstract-full').style.display = 'inline'; document.getElementById('2602.11602v2-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2602.11602v2-abstract-full" style="display: none;">
+        The non-relativistic spin-momentum locking in altermagnets gives rise to a <span class="search-hit mathjax">time</span>-reversal-odd spin Hall effect, known as the altermagnetic spin-splitting effect (ASSE). Although ASSE was first reported in RuO$_2$, subsequent experiments have yielded inconsistent results, leaving its spin-transport mechanism unclear. Here, we systematically investigate how strain, <span class="search-hit mathjax">crystal</span> orientation, and the Hubbard $U$ parameter influence the magnetic ground state and spin Hall response of RuO$_2$. Guided by recent <span class="search-hit mathjax">experimental</span> <span class="search-hit mathjax">observations</span>, we find that $U$ is likely smaller than the value required to induce intrinsic magnetism, suggesting that bulk RuO$_2$ and (001)/(101) RuO$_2$ thin films grown on TiO$_2$ are nonmagnetic in the absence of extrinsic effects. In contrast, (100) and (110) films exhibit strain-induced altermagnetic spin splitting, leading to a strong ASSE even without Hubbard $U$ corrections. These results reconcile previous <span class="search-hit mathjax">experimental</span> discrepancies and provide design guidelines for RuO$_2$-based spintronic devices.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2602.11602v2-abstract-full').style.display = 'none'; document.getElementById('2602.11602v2-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 10 June, 2026; <span class="has-text-black-bis has-text-weight-semibold">v1</span> submitted 12 February, 2026;
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> February 2026.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">6 pages, 4 figures</span>
+    </p>
+    
+
+    
+
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2602.10087">arXiv:2602.10087</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2602.10087">pdf</a>, <a href="https://arxiv.org/ps/2602.10087">ps</a>, <a href="https://arxiv.org/format/2602.10087">other</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Chemical Physics">physics.chem-ph</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Soft Condensed Matter">cond-mat.soft</span>
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Statistical Mechanics">cond-mat.stat-mech</span>
+          
+        </div>
+      
+        
+          <div class="is-inline-block" style="margin-left: 0.5rem">
+            <div class="tags has-addons">
+              <span class="tag is-dark is-size-7">doi</span>
+              <span class="tag is-light is-size-7"><a class="" href="https://doi.org/10.1021/acs.macromol.5c03444">10.1021/acs.macromol.5c03444 <i class="fa fa-external-link" aria-hidden="true"></i></a></span>
+            </div>
+          </div>
+        
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Theory for enzymatic degradation of semi-crystalline polymer particles
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Schindler%2C+M">Michael Schindler</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Garate%2C+H">Hernan Garate</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Leibler%2C+L">Ludwik Leibler</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2602.10087v1-abstract-short" style="display: inline;">
+        &hellip;to solve the equations numerically. Our algorithm introduces a new extension of Voronoi/Delaunay tessellation in space. We extract the parameters for the model from <span class="search-hit mathjax">experimental</span> data on the enzymatic depolymerization by hydrolase LCC-ICCG of PET bottle flakes and textile waste, in order to make a prediction of the&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2602.10087v1-abstract-full').style.display = 'inline'; document.getElementById('2602.10087v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2602.10087v1-abstract-full" style="display: none;">
+        In enzymatic recycling or biodegradation of semi-crystalline plastic waste, crystalline spherulites embedded into an amorphous matrix hinder and slow down depolymerisation. When the enzymatic depolymerisation temperature exceeds the glass transition temperature, these spherulites tend to grow. The depolymerisation process is thus controlled by a competition between erosion of the amorphous matrix from the particle surface and the growth of recalcitrant spherulites within the particle bulk and at its surface. We present a geometric model that captures this competition, together with an algorithm to solve the equations numerically. Our algorithm introduces a new extension of Voronoi/Delaunay tessellation in space. We extract the parameters for the model from <span class="search-hit mathjax">experimental</span> data on the enzymatic depolymerization by hydrolase LCC-ICCG of PET bottle flakes and textile waste, in order to make a prediction of the <span class="search-hit mathjax">observed</span> degradation yield as a function of <span class="search-hit mathjax">time</span>. Both the final yield and the degradation kinetics are correctly predicted. Most importantly, the model clarifies how and to which extent nucleating agents, impurities, additives, and/or rapid <span class="search-hit mathjax">crystal</span> growth present in the waste can undermine pretreatment efforts aiming to initiate depolymerisation from a material with a low initial crystallinity.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2602.10087v1-abstract-full').style.display = 'none'; document.getElementById('2602.10087v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 10 February, 2026; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> February 2026.
+      
+    </p>
+    
+    <p class="comments is-size-7">
+      <span class="has-text-black-bis has-text-weight-semibold">Comments:</span>
+      <span class="has-text-grey-dark mathjax">This document is the unedited author&#39;s version of a submitted manuscript subsequently accepted for publication in &#39;Macromolecules&#39;</span>
+    </p>
+    
+
+    
+
+    
+      <p class="comments is-size-7">
+        <span class="has-text-black-bis has-text-weight-semibold">Journal ref:</span>
+        Macromolecules 59 (5) (2026) 3226-3239
+      </p>
+    
+  </li>
+
+  <li class="arxiv-result">
+    <div class="is-marginless">
+      <p class="list-title is-inline-block"><a href="https://arxiv.org/abs/2602.05475">arXiv:2602.05475</a>
+        <span>&nbsp;[<a href="https://arxiv.org/pdf/2602.05475">pdf</a>]&nbsp;</span>
+      </p>
+      <div class="tags is-inline-block">
+        <span class="tag is-small is-link tooltip is-tooltip-top" data-tooltip="Optics">physics.optics</span>
+        
+          
+            <span class="tag is-small is-grey tooltip is-tooltip-top" data-tooltip="Quantum Physics">quant-ph</span>
+          
+        </div>
+      
+    </div>
+    
+    <p class="title is-5 mathjax">
+      
+        Spatiotemporal Topological Phase Transition in non-Hermitian Photonic System
+      
+    </p>
+    <p class="authors">
+      <span class="has-text-black-bis has-text-weight-semibold">Authors:</span>
+      
+      <a href="/search/?searchtype=author&amp;query=Zeng%2C+Z">Zimeng Zeng</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Li%2C+Z">Zhuoyang Li</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Liu%2C+J">Jiayao Liu</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=He%2C+Z">Zelong He</a>, 
+      
+      <a href="/search/?searchtype=author&amp;query=Wang%2C+Z">Zhaona Wang</a>
+      
+    </p>
+    
+    <p class="abstract mathjax">
+      <span class="search-hit">Abstract</span>:
+      <span class="abstract-short has-text-grey-dark mathjax" id="2602.05475v1-abstract-short" style="display: inline;">
+        While energy band topology in spatial photonic <span class="search-hit mathjax">crystals</span> (PCs) and momentum-band topology in temporal&hellip;
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2602.05475v1-abstract-full').style.display = 'inline'; document.getElementById('2602.05475v1-abstract-short').style.display = 'none';">&#9661; More</a>
+      </span>
+      <span class="abstract-full has-text-grey-dark mathjax" id="2602.05475v1-abstract-full" style="display: none;">
+        While energy band topology in spatial photonic <span class="search-hit mathjax">crystals</span> (PCs) and momentum-band topology in temporal <span class="search-hit mathjax">crystals</span> have each served as powerful probes of topological phases in their respective domains, their unification in a static platform remains unexplored. In this Letter, we bridge this gap by introducing a waveguide assisted non-Hermitian SSH model, in which controlled tuning of loss and coupling drives PT-symmetry breaking and enables a continuous transition between energy- and momentum-gap regimes. This allows us to construct a complete spatiotemporal topological phase diagram in a unified parameter space. By mapping this phase diagram onto a spatially graded PC, we <span class="search-hit mathjax">experimentally</span> <span class="search-hit mathjax">observe</span> multiple Bloch momentum-band gaps and a continuous spatiotemporal topological transition via translating across the static sample, enabling real-<span class="search-hit mathjax">time</span> control over the evolution pathway of the band topology. Our work creates a versatile, bias-free platform for exploring synthetic spacetime physics and opens new avenues for controlling light via non-Hermitian band engineering.
+        <a class="is-size-7" style="white-space: nowrap;" onclick="document.getElementById('2602.05475v1-abstract-full').style.display = 'none'; document.getElementById('2602.05475v1-abstract-short').style.display = 'inline';">&#9651; Less</a>
+      </span>
+    </p>
+    
+
+    <p class="is-size-7"><span class="has-text-black-bis has-text-weight-semibold">Submitted</span> 5 February, 2026; 
+      <span class="has-text-black-bis has-text-weight-semibold">originally announced</span> February 2026.
+      
+    </p>
+    
+
+    
+
+    
+  </li>
+
+</ol>
+
+
+  <nav class="pagination is-small is-centered breathe-horizontal" role="navigation" aria-label="pagination">
+    
+    <a href=""
+      class="pagination-previous is-invisible">Previous
+    </a>
+    
+    
+      <a href="/search/?query=time+crystal+experimental+observation&amp;searchtype=all&amp;abstracts=show&amp;order=-announced_date_first&amp;size=50&amp;start=50"
+        class="pagination-next" >Next
+      </a>
+    
+    <ul class="pagination-list">
+
+      <li>
+        <a href="/search/?query=time+crystal+experimental+observation&amp;searchtype=all&amp;abstracts=show&amp;order=-announced_date_first&amp;size=50&amp;start=0"
+          class="pagination-link is-current"
+          aria-label="Goto page 1">1
+        </a>
+      </li>
+
+      
+                                     
+          
+          <li>
+            <a href="/search/?query=time+crystal+experimental+observation&amp;searchtype=all&amp;abstracts=show&amp;order=-announced_date_first&amp;size=50&amp;start=50"
+              class="pagination-link "
+              aria-label="Page 2"
+              aria-current="page">2
+            </a>
+          </li>
+          
+          <li>
+            <a href="/search/?query=time+crystal+experimental+observation&amp;searchtype=all&amp;abstracts=show&amp;order=-announced_date_first&amp;size=50&amp;start=100"
+              class="pagination-link "
+              aria-label="Page 3"
+              aria-current="page">3
+            </a>
+          </li>
+          
+          <li>
+            <a href="/search/?query=time+crystal+experimental+observation&amp;searchtype=all&amp;abstracts=show&amp;order=-announced_date_first&amp;size=50&amp;start=150"
+              class="pagination-link "
+              aria-label="Page 4"
+              aria-current="page">4
+            </a>
+          </li>
+          
+          <li>
+            <a href="/search/?query=time+crystal+experimental+observation&amp;searchtype=all&amp;abstracts=show&amp;order=-announced_date_first&amp;size=50&amp;start=200"
+              class="pagination-link "
+              aria-label="Page 5"
+              aria-current="page">5
+            </a>
+          </li>
+          
+          <li><span class="pagination-ellipsis">&hellip;</span></li>
+        
+      
+    </ul>
+  </nav>
+  
+
+  
+
+
+      <div class="is-hidden-tablet">
+        <!-- feedback for mobile only -->
+        <span class="help" style="display: inline-block;"><a href="https://github.com/arXiv/arxiv-search/releases">Search v0.5.6 released 2020-02-24</a>&nbsp;&nbsp;</span>
+      </div>
+    </div>
+
+  </main>
+  <footer>
+    <footer class="ds-site-footer">
+  <div class="ds-site-footer-grid">
+    <div class="ds-site-footer-main">
+      <div class="ds-site-footer-ack">
+        We gratefully acknowledge support from our <a href="https://info.arxiv.org/about/major_funders.html"><strong>major funders</strong></a>,
+        <a href="https://info.arxiv.org/about/ourmembers.html"><strong>member institutions</strong></a><span class="ack-member-inline" hidden>, <strong></strong></span>,
+        and all contributors.
+      </div>
+      <nav class="ds-site-footer-links" aria-label="Site navigation">
+        <a href="https://info.arxiv.org/about">About</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help">Help</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/contact.html">Contact</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/subscribe.html">Subscribe</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/license/index.html">Copyright</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/policies/privacy_policy.html">Privacy</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://info.arxiv.org/help/web_accessibility.html">Accessibility</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://status.arxiv.org/" target="_blank" rel="noopener noreferrer">Operational Status<span class="is-sr-only"> (opens in new tab)</span></a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+  </footer>
+  <script src="https://static.arxiv.org/static/base/1.0.0a5/js/member_acknowledgement.js"></script>
+  </body>
+</html>

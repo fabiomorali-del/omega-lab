@@ -1,0 +1,364 @@
+[
+ {
+  "id": "http://arxiv.org/abs/1106.3834v1",
+  "title": "Dimensionally Constrained Symbolic Regression",
+  "pub": "2011-06-20",
+  "authors": [
+   "Suyong Choi"
+  ],
+  "cats": [
+   "stat.ML",
+   "cs.NE",
+   "physics.comp-ph"
+  ],
+  "abs": "We describe dimensionally constrained symbolic regression which has been developed for mass measurement in certain classes of events in high-energy physics (HEP). With symbolic regression, we can derive equations that are well known in HEP. However, in problems with large number of variables, we find that by constraining the terms allowed in the symbolic regression, convergence behavior is improved. Dimensionally constrained symbolic regression (DCSR) finds solutions with much better fitness than is normally possible with symbolic regression. In some cases, novel solutions are found."
+ },
+ {
+  "id": "http://arxiv.org/abs/1901.04136v2",
+  "title": "Symbolic Regression in Materials Science",
+  "pub": "2019-01-14",
+  "authors": [
+   "Yiqun Wang",
+   "Nicholas Wagner",
+   "James M. Rondinelli"
+  ],
+  "cats": [
+   "cond-mat.mtrl-sci",
+   "physics.comp-ph"
+  ],
+  "abs": "We showcase the potential of symbolic regression as an analytic method for use in materials research. First, we briefly describe the current state-of-the-art method, genetic programming-based symbolic regression (GPSR), and recent advances in symbolic regression techniques. Next, we discuss industrial applications of symbolic regression and its potential applications in materials science. We then present two GPSR use-cases: formulating a transformation kinetics law and showing the learning scheme discovers the well-known Johnson-Mehl-Avrami-Kolmogorov (JMAK) form, and learning the Landau free energy functional form for the displacive tilt transition in perovskite LaNiO$_3$. Finally, we propose that symbolic regression techniques should be considered by materials scientists as an alternative to other machine-learning-based regression models for learning from data."
+ },
+ {
+  "id": "http://arxiv.org/abs/2406.03585v1",
+  "title": "A Comparison of Recent Algorithms for Symbolic Regression to Genetic Programming",
+  "pub": "2024-06-05",
+  "authors": [
+   "Yousef A. Radwan",
+   "Gabriel Kronberger",
+   "Stephan Winkler"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.AI"
+  ],
+  "abs": "Symbolic regression is a machine learning method with the goal to produce interpretable results. Unlike other machine learning methods such as, e.g. random forests or neural networks, which are opaque, symbolic regression aims to model and map data in a way that can be understood by scientists. Recent advancements, have attempted to bridge the gap between these two fields; new methodologies attempt to fuse the mapping power of neural networks and deep learning techniques with the explanatory power of symbolic regression. In this paper, we examine these new emerging systems and test the performance of an end-to-end transformer model for symbolic regression versus the reigning traditional methods based on genetic programming that have spearheaded symbolic regression throughout the years. We compare these systems on novel datasets to avoid bias to older methods who were improved on well-known benchmark datasets. Our results show that traditional GP methods as implemented e.g., by Operon still remain superior to two recently published symbolic regression methods."
+ },
+ {
+  "id": "http://arxiv.org/abs/2411.15919v2",
+  "title": "Enhancing Symbolic Regression and Universal Physics-Informed Neural Networks with Dimensional Analysis",
+  "pub": "2024-11-24",
+  "authors": [
+   "Lena Podina",
+   "Diba Darooneh",
+   "Joshveer Grewal",
+   "Mohammad Kohandel"
+  ],
+  "cats": [
+   "cs.LG"
+  ],
+  "abs": "In engineering and applied mathematics, developing accurate mathematical models to predict and understand real-world phenomena is of utmost importance. Symbolic regression is a useful machine learning-based tool to fit models but it can be computationally expensive. We present a new method for enhancing symbolic regression for differential equations via dimensional analysis, specifically the Buckingham $\u03a0$ theorem and Ipsen's method. Since symbolic regression often suffers from high computational costs and overfitting, nondimensionalizing datasets reduces the number of input variables, simplifies the search space, and ensures that derived equations are physically meaningful. As a first step, we combine dimensional analysis with the PySR symbolic regression algorithm to show that dimensional analysis improves the accuracy of recovering algebraic equations. The results demonstrate that transforming data into a dimensionless form significantly improves the training and test error of the symbolic expressions found. Then, as our main contribution, we perform nondimensionalization guided by Ipsen's method. We then incorporate the nondimensionalized equation into a pipeline combining Universal Physics-Informed Neural Networks and symbolic regression to recover the unknown term when a differential equation is only partially known. We find that symbolic regression is able to better recover the unknown term after nondimensionalizing the data, under both noisy and noiseless conditions. These findings suggest that integrating dimensional analysis with symbolic regression can significantly lower computational costs and increase accuracy, providing a robust framework for automated discovery of governing equations in complex systems when data is limited."
+ },
+ {
+  "id": "http://arxiv.org/abs/1704.07313v2",
+  "title": "Elite Bases Regression: A Real-time Algorithm for Symbolic Regression",
+  "pub": "2017-04-24",
+  "authors": [
+   "Chen Chen",
+   "Changtong Luo",
+   "Zonglin Jiang"
+  ],
+  "cats": [
+   "cs.DS",
+   "cs.NE"
+  ],
+  "abs": "Symbolic regression is an important but challenging research topic in data mining. It can detect the underlying mathematical models. Genetic programming (GP) is one of the most popular methods for symbolic regression. However, its convergence speed might be too slow for large scale problems with a large number of variables. This drawback has become a bottleneck in practical applications. In this paper, a new non-evolutionary real-time algorithm for symbolic regression, Elite Bases Regression (EBR), is proposed. EBR generates a set of candidate basis functions coded with parse-matrix in specific mapping rules. Meanwhile, a certain number of elite bases are preserved and updated iteratively according to the correlation coefficients with respect to the target model. The regression model is then spanned by the elite bases. A comparative study between EBR and a recent proposed machine learning method for symbolic regression, Fast Function eXtraction (FFX), are conducted. Numerical results indicate that EBR can solve symbolic regression problems more effectively."
+ },
+ {
+  "id": "http://arxiv.org/abs/2505.18602v3",
+  "title": "LLM-Meta-SR: In-Context Learning for Evolving Selection Operators in Symbolic Regression",
+  "pub": "2025-05-24",
+  "authors": [
+   "Hengzhe Zhang",
+   "Qi Chen",
+   "Bing Xue",
+   "Wolfgang Banzhaf",
+   "Mengjie Zhang"
+  ],
+  "cats": [
+   "cs.NE",
+   "cs.AI",
+   "cs.LG"
+  ],
+  "abs": "Large language models (LLMs) have revolutionized algorithm development, yet their application in symbolic regression, where algorithms automatically discover symbolic expressions from data, remains limited. In this paper, we propose a meta-learning framework that enables LLMs to automatically design selection operators for evolutionary symbolic regression algorithms. We first identify two key limitations in existing LLM-based algorithm evolution techniques: lack of semantic guidance and code bloat. The absence of semantic awareness can lead to ineffective exchange of useful code components, while bloat results in unnecessarily complex components; both can hinder evolutionary learning progress or reduce the interpretability of the designed algorithm. To address these issues, we enhance the LLM-based evolution framework for meta-symbolic regression with two key innovations: a complementary, semantics-aware selection operator and bloat control. Additionally, we embed domain knowledge into the prompt, enabling the LLM to generate more effective and contextually relevant selection operators. Our experimental results on symbolic regression benchmarks show that LLMs can devise selection operators that outperform nine expert-designed baselines, achieving state-of-the-art performance. Moreover, the evolved operator can further improve a state-of-the-art symbolic regression algorithm, achieving the best performance among 28 symbolic regression and other machine learning algorithms across 116 regression datasets. This demonstrates that LLMs can exceed expert-level algorithm design for symbolic regression."
+ },
+ {
+  "id": "http://arxiv.org/abs/2608.17828v1",
+  "title": "Symbolic Regression for Interpretable Emulation of Proton Collective Flow in Intermediate-Energy Heavy-Ion Collisions",
+  "pub": "2026-08-18",
+  "authors": [
+   "Nicholas Cox",
+   "Xavier Grundler",
+   "Bao-An Li"
+  ],
+  "cats": [
+   "nucl-th",
+   "nucl-ex"
+  ],
+  "abs": "Symbolic regression provides an interpretable machine-learning approach for constructing explicit analytic relations between physical inputs and observables. In this work, we develop symbolic-regression emulators for the isospin-dependent Boltzmann-Uehling-Uhlenbeck (IBUU) transport model and compare their performance with deep neural network (DNN) emulators. Using the same transport-model data employed in our previous emulator studies, we show that symbolic regression can reproduce the proton mid-rapidity slope $F_1$ of transverse flow $v_1$ and elliptic flow $v_2$ with accuracy comparable to that of DNNs, while providing explicit analytic expressions and substantially faster prediction once trained. We further demonstrate the use of symbolic regression in the reverse direction by constructing analytic relations that predict the in-medium nucleon-nucleon cross-section modification factor $X$ from the flow observables. Although the symbolic-regression models require substantially longer training times and exhibit greater run-to-run variation than DNNs, their analytic form and rapid evaluation make them promising tools for future transport-model sensitivity and uncertainty analyses."
+ },
+ {
+  "id": "http://arxiv.org/abs/2506.19537v1",
+  "title": "Dimension Reduction for Symbolic Regression",
+  "pub": "2025-06-24",
+  "authors": [
+   "Paul Kahlmeyer",
+   "Markus Fischer",
+   "Joachim Giesen"
+  ],
+  "cats": [
+   "cs.LG"
+  ],
+  "abs": "Solutions of symbolic regression problems are expressions that are composed of input variables and operators from a finite set of function symbols. One measure for evaluating symbolic regression algorithms is their ability to recover formulae, up to symbolic equivalence, from finite samples. Not unexpectedly, the recovery problem becomes harder when the formula gets more complex, that is, when the number of variables and operators gets larger. Variables in naturally occurring symbolic formulas often appear only in fixed combinations. This can be exploited in symbolic regression by substituting one new variable for the combination, effectively reducing the number of variables. However, finding valid substitutions is challenging. Here, we address this challenge by searching over the expression space of small substitutions and testing for validity. The validity test is reduced to a test of functional dependence. The resulting iterative dimension reduction procedure can be used with any symbolic regression approach. We show that it reliably identifies valid substitutions and significantly boosts the performance of different types of state-of-the-art symbolic regression algorithms."
+ },
+ {
+  "id": "http://arxiv.org/abs/2504.04621v1",
+  "title": "A Review on Symbolic Regression in Power Systems: Methods, Applications, and Future Directions",
+  "pub": "2025-04-06",
+  "authors": [
+   "Amir Bahador Javadi",
+   "Philip Pong"
+  ],
+  "cats": [
+   "eess.SY"
+  ],
+  "abs": "As power systems evolve with the increasing integration of renewable energy sources and smart grid technologies, there is a growing demand for flexible and scalable modeling approaches capable of capturing the complex dynamics of modern grids. This review focuses on symbolic regression, a powerful methodology for deriving parsimonious and interpretable mathematical models directly from data. The paper presents a comprehensive overview of symbolic regression methods, including sparse identification of nonlinear dynamics, automatic regression for governing equations, and deep symbolic regression, highlighting their applications in power systems. Through comparative case studies of the single machine infinite bus system, grid-following, and grid-forming inverter, we analyze the strengths, limitations, and suitability of each symbolic regression method in modeling nonlinear power system dynamics. Additionally, we identify critical research gaps and discuss future directions for leveraging symbolic regression in the optimization, control, and operation of modern power grids. This review aims to provide a valuable resource for researchers and engineers seeking innovative, data-driven solutions for modeling in the context of evolving power system infrastructure."
+ },
+ {
+  "id": "http://arxiv.org/abs/2406.15531v2",
+  "title": "cp3-bench: A tool for benchmarking symbolic regression algorithms tested with cosmology",
+  "pub": "",
+  "authors": [
+   "T. Nathan Mundhenk",
+   "Mikel Landajuela",
+   "Ruben Glatt",
+   "Claudio P. Santiago",
+   "Daniel M. Faissol",
+   "Brenden K. Petersen"
+  ],
+  "cats": [],
+  "abs": ""
+ },
+ {
+  "id": "http://arxiv.org/abs/2107.10640v1",
+  "title": "Hash-Based Tree Similarity and Simplification in Genetic Programming for Symbolic Regression",
+  "pub": "2021-07-22",
+  "authors": [
+   "Bogdan Burlacu",
+   "Lukas Kammerer",
+   "Michael Affenzeller",
+   "Gabriel Kronberger"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.NE"
+  ],
+  "abs": "We introduce in this paper a runtime-efficient tree hashing algorithm for the identification of isomorphic subtrees, with two important applications in genetic programming for symbolic regression: fast, online calculation of population diversity and algebraic simplification of symbolic expression trees. Based on this hashing approach, we propose a simple diversity-preservation mechanism with promising results on a collection of symbolic regression benchmark problems."
+ },
+ {
+  "id": "http://arxiv.org/abs/2106.06427v1",
+  "title": "Neural Symbolic Regression that Scales",
+  "pub": "2021-06-11",
+  "authors": [
+   "Luca Biggio",
+   "Tommaso Bendinelli",
+   "Alexander Neitz",
+   "Aurelien Lucchi",
+   "Giambattista Parascandolo"
+  ],
+  "cats": [
+   "cs.LG"
+  ],
+  "abs": "Symbolic equations are at the core of scientific discovery. The task of discovering the underlying equation from a set of input-output pairs is called symbolic regression. Traditionally, symbolic regression methods use hand-designed strategies that do not improve with experience. In this paper, we introduce the first symbolic regression method that leverages large scale pre-training. We procedurally generate an unbounded set of equations, and simultaneously pre-train a Transformer to predict the symbolic equation from a corresponding set of input-output-pairs. At test time, we query the model on a new set of points and use its output to guide the search for the equation. We show empirically that this approach can re-discover a set of well-known physical equations, and that it improves over time with more data and compute."
+ },
+ {
+  "id": "http://arxiv.org/abs/2004.11947v1",
+  "title": "Symbolic Regression Driven by Training Data and Prior Knowledge",
+  "pub": "2020-04-24",
+  "authors": [
+   "J. Kubal\u00edk",
+   "E. Derner",
+   "R. Babu\u0161ka"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.AI",
+   "cs.NE",
+   "cs.RO",
+   "stat.ML"
+  ],
+  "abs": "In symbolic regression, the search for analytic models is typically driven purely by the prediction error observed on the training data samples. However, when the data samples do not sufficiently cover the input space, the prediction error does not provide sufficient guidance toward desired models. Standard symbolic regression techniques then yield models that are partially incorrect, for instance, in terms of their steady-state characteristics or local behavior. If these properties were considered already during the search process, more accurate and relevant models could be produced. We propose a multi-objective symbolic regression approach that is driven by both the training data and the prior knowledge of the properties the desired model should manifest. The properties given in the form of formal constraints are internally represented by a set of discrete data samples on which candidate models are exactly checked. The proposed approach was experimentally evaluated on three test problems with results clearly demonstrating its capability to evolve realistic models that fit the training data well while complying with the prior knowledge of the desired model characteristics at the same time. It outperforms standard symbolic regression by several orders of magnitude in terms of the mean squared deviation from a reference model."
+ },
+ {
+  "id": "http://arxiv.org/abs/2302.10539v1",
+  "title": "Online Symbolic Regression with Informative Query",
+  "pub": "2023-02-21",
+  "authors": [
+   "Pengwei Jin",
+   "Di Huang",
+   "Rui Zhang",
+   "Xing Hu",
+   "Ziyuan Nan",
+   "Zidong Du",
+   "Qi Guo",
+   "Yunji Chen"
+  ],
+  "cats": [
+   "cs.LG"
+  ],
+  "abs": "Symbolic regression, the task of extracting mathematical expressions from the observed data $\\{ \\vx_i, y_i \\}$, plays a crucial role in scientific discovery. Despite the promising performance of existing methods, most of them conduct symbolic regression in an \\textit{offline} setting. That is, they treat the observed data points as given ones that are simply sampled from uniform distributions without exploring the expressive potential of data. However, for real-world scientific problems, the data used for symbolic regression are usually actively obtained by doing experiments, which is an \\textit{online} setting. Thus, how to obtain informative data that can facilitate the symbolic regression process is an important problem that remains challenging. In this paper, we propose QUOSR, a \\textbf{qu}ery-based framework for \\textbf{o}nline \\textbf{s}ymbolic \\textbf{r}egression that can automatically obtain informative data in an iterative manner. Specifically, at each step, QUOSR receives historical data points, generates new $\\vx$, and then queries the symbolic expression to get the corresponding $y$, where the $(\\vx, y)$ serves as new data points. This process repeats until the maximum number of query steps is reached. To make the generated data points informative, we implement the framework with a neural network and train it by maximizing the mutual information between generated data points and the target expression. Through comprehensive experiments, we show that QUOSR can facilitate modern symbolic regression methods by generating informative data."
+ },
+ {
+  "id": "http://arxiv.org/abs/2402.05238v1",
+  "title": "Automated Data-Driven Discovery of Material Models Based on Symbolic Regression: A Case Study on Human Brain Cortex",
+  "pub": "2024-02-07",
+  "authors": [
+   "Jixin Hou",
+   "Xianyan Chen",
+   "Taotao Wu",
+   "Ellen Kuhl",
+   "Xianqiao Wang"
+  ],
+  "cats": [
+   "cs.SC",
+   "q-bio.QM",
+   "q-bio.TO"
+  ],
+  "abs": "We introduce a data-driven framework to automatically identify interpretable and physically meaningful hyperelastic constitutive models from sparse data. Leveraging symbolic regression, an algorithm based on genetic programming, our approach generates elegant hyperelastic models that achieve accurate data fitting through parsimonious mathematic formulae, while strictly adhering to hyperelasticity constraints such as polyconvexity. Our investigation spans three distinct hyperelastic models -- invariant-based, principal stretch-based, and normal strain-based -- and highlights the versatility of symbolic regression. We validate our new approach using synthetic data from five classic hyperelastic models and experimental data from the human brain to demonstrate algorithmic efficacy. Our results suggest that our symbolic regression robustly discovers accurate models with succinct mathematic expressions in invariant-based, stretch-based, and strain-based scenarios. Strikingly, the strain-based model exhibits superior accuracy, while both stretch- and strain-based models effectively capture the nonlinearity and tension-compression asymmetry inherent to human brain tissue. Polyconvexity examinations affirm the rigor of convexity within the training regime and demonstrate excellent extrapolation capabilities beyond this regime for all three models. However, the stretch-based models raise concerns regarding potential convexity loss under large deformations. Finally, robustness tests on noise-embedded data underscore the reliability of our symbolic regression algorithms. Our study confirms the applicability and accuracy of symbolic regression in the automated discovery of hyperelastic models for the human brain and gives rise to a wide variety of applications in other soft matter systems."
+ },
+ {
+  "id": "http://arxiv.org/abs/2603.12292v1",
+  "title": "GPU-Accelerated Genetic Programming for Symbolic Regression with Beagle Framework",
+  "pub": "2026-03-10",
+  "authors": [
+   "Nathan Haut",
+   "Ilya Basin",
+   "Marzieh Kianinejad",
+   "Ruchika Gupta",
+   "Elijah Smith",
+   "Zachary Perrico",
+   "Wolfgang Banzhaf"
+  ],
+  "cats": [
+   "cs.NE"
+  ],
+  "abs": "Beagle is a new software framework that enables execution of Genetic Programming tasks on the GPU. Currently available for symbolic regression, it processes individuals of the population and fitness cases for training in a way that maximizes throughput on extant GPU platforms. In this contribution, we report on the benchmarking of Beagle on the Feynman Symbolic Regression dataset and compare its performance with a fast CPU system called StackGP and the widely available PySR system under the same wall clock budget. We also report on the use of two different fitness functions, one a point-to-point error function, the other a correlation fitness function. The results demonstrate that the Beagle's GPU-aided Symbolic Regression significantly outperforms leading CPU-based frameworks."
+ },
+ {
+  "id": "http://arxiv.org/abs/2512.20785v2",
+  "title": "Symbolic regression for defect interactions in 2D materials",
+  "pub": "2025-12-23",
+  "authors": [
+   "Mikhail Lazarev",
+   "Andrey Ustyuzhanin"
+  ],
+  "cats": [
+   "cs.LG",
+   "cond-mat.mtrl-sci"
+  ],
+  "abs": "Machine learning models have become firmly established across all scientific fields. Extracting features from data and making inferences based on them with neural network models often yields high accuracy; however, this approach has several drawbacks. Symbolic regression is a powerful technique for discovering analytical equations that describe data, providing interpretable and generalizable models capable of predicting unseen data. Symbolic regression methods have gained new momentum with the advancement of neural network technologies and offer several advantages, the main one being the interpretability of results. In this work, we examined the application of the deep symbolic regression algorithm SEGVAE to determine the properties of two-dimensional materials with defects. Comparing the results with state-of-the-art graph neural network-based methods shows comparable or, in some cases, even identical outcomes. We also discuss the applicability of this class of methods in natural sciences."
+ },
+ {
+  "id": "http://arxiv.org/abs/2606.31990v1",
+  "title": "Evaluation of Population Initialization Methods for Genetic Programming-based Symbolic Regression",
+  "pub": "2026-06-30",
+  "authors": [
+   "Lukas Kammerer",
+   "Gabriel Kronberger",
+   "Deaglan J. Bartlett",
+   "Harry Desmond",
+   "Pedro G. Ferreira",
+   "Stephan Winkler"
+  ],
+  "cats": [
+   "cs.NE",
+   "cs.LG"
+  ],
+  "abs": "We analyze the effect of optimizing the initial population of genetic programming (GP) for symbolic regression (SR) on the accuracy and complexity of solutions. We compare three well-established random initialization methods as well as initialization with small optimized solutions from exhaustive symbolic regression (ESR) using a GP/SR implementation which is based on the multi-objective evolutionary algorithm NSGA-II. We compare the final Pareto fronts found with each initialization method on twelve synthetic problems of varying complexity and one real-world dataset. We find no significant differences in accuracy or model complexity among the initialization methods. The initial advantage of initialization with ESR disappears after only a few generations. Our results show that, given similar diversity in the initial population, the effect of the initialization method in GP-based symbolic regression on the final Pareto front is negligible."
+ },
+ {
+  "id": "http://arxiv.org/abs/2506.19626v1",
+  "title": "Scaling Up Unbiased Search-based Symbolic Regression",
+  "pub": "2025-06-24",
+  "authors": [
+   "Paul Kahlmeyer",
+   "Joachim Giesen",
+   "Michael Habeck",
+   "Henrik Voigt"
+  ],
+  "cats": [
+   "cs.LG"
+  ],
+  "abs": "In a regression task, a function is learned from labeled data to predict the labels at new data points. The goal is to achieve small prediction errors. In symbolic regression, the goal is more ambitious, namely, to learn an interpretable function that makes small prediction errors. This additional goal largely rules out the standard approach used in regression, that is, reducing the learning problem to learning parameters of an expansion of basis functions by optimization. Instead, symbolic regression methods search for a good solution in a space of symbolic expressions. To cope with the typically vast search space, most symbolic regression methods make implicit, or sometimes even explicit, assumptions about its structure. Here, we argue that the only obvious structure of the search space is that it contains small expressions, that is, expressions that can be decomposed into a few subexpressions. We show that systematically searching spaces of small expressions finds solutions that are more accurate and more robust against noise than those obtained by state-of-the-art symbolic regression methods. In particular, systematic search outperforms state-of-the-art symbolic regressors in terms of its ability to recover the true underlying symbolic expressions on established benchmark data sets."
+ },
+ {
+  "id": "http://arxiv.org/abs/2302.04301v1",
+  "title": "Down-Sampled Epsilon-Lexicase Selection for Real-World Symbolic Regression Problems",
+  "pub": "2023-02-08",
+  "authors": [
+   "Alina Geiger",
+   "Dominik Sobania",
+   "Franz Rothlauf"
+  ],
+  "cats": [
+   "cs.NE"
+  ],
+  "abs": "Epsilon-lexicase selection is a parent selection method in genetic programming that has been successfully applied to symbolic regression problems. Recently, the combination of random subsampling with lexicase selection significantly improved performance in other genetic programming domains such as program synthesis. However, the influence of subsampling on the solution quality of real-world symbolic regression problems has not yet been studied. In this paper, we propose down-sampled epsilon-lexicase selection which combines epsilon-lexicase selection with random subsampling to improve the performance in the domain of symbolic regression. Therefore, we compare down-sampled epsilon-lexicase with traditional selection methods on common real-world symbolic regression problems and analyze its influence on the properties of the population over a genetic programming run. We find that the diversity is reduced by using down-sampled epsilon-lexicase selection compared to standard epsilon-lexicase selection. This comes along with high hyperselection rates we observe for down-sampled epsilon-lexicase selection. Further, we find that down-sampled epsilon-lexicase selection outperforms the traditional selection methods on all studied problems. Overall, with down-sampled epsilon-lexicase selection we observe an improvement of the solution quality of up to 85% in comparison to standard epsilon-lexicase selection."
+ },
+ {
+  "id": "http://arxiv.org/abs/2103.15624v2",
+  "title": "Shape-constrained Symbolic Regression -- Improving Extrapolation with Prior Knowledge",
+  "pub": "2021-03-29",
+  "authors": [
+   "Gabriel Kronberger",
+   "Fabricio Olivetti de Fran\u00e7a",
+   "Bogdan Burlacu",
+   "Christian Haider",
+   "Michael Kommenda"
+  ],
+  "cats": [
+   "cs.NE",
+   "stat.ML"
+  ],
+  "abs": "We investigate the addition of constraints on the function image and its derivatives for the incorporation of prior knowledge in symbolic regression. The approach is called shape-constrained symbolic regression and allows us to enforce e.g. monotonicity of the function over selected inputs. The aim is to find models which conform to expected behaviour and which have improved extrapolation capabilities. We demonstrate the feasibility of the idea and propose and compare two evolutionary algorithms for shape-constrained symbolic regression: i) an extension of tree-based genetic programming which discards infeasible solutions in the selection step, and ii) a two population evolutionary algorithm that separates the feasible from the infeasible solutions. In both algorithms we use interval arithmetic to approximate bounds for models and their partial derivatives. The algorithms are tested on a set of 19 synthetic and four real-world regression problems. Both algorithms are able to identify models which conform to shape constraints which is not the case for the unmodified symbolic regression algorithms. However, the predictive accuracy of models with constraints is worse on the training set and the test set. Shape-constrained polynomial regression produces the best results for the test set but also significantly larger models."
+ },
+ {
+  "id": "http://arxiv.org/abs/2606.09276v1",
+  "title": "ERBench: A Benchmark and Testsuite for Equation Discovery Algorithms",
+  "pub": "2026-06-08",
+  "authors": [
+   "Paul Kahlmeyer",
+   "Henrik Voigt",
+   "Michael Habeck",
+   "Joachim Giesen"
+  ],
+  "cats": [
+   "cs.LG"
+  ],
+  "abs": "Equation discovery aims to automate the discovery of scientific models in the form of mathematical equations from data. Technically, equation discovery is implemented by symbolic regression algorithms. Performance of symbolic regression for equation discovery is measured along two dimensions: Prediction accuracy on test data, and recovery of known groundtruth formulas. For standard regression, accuracy is typically measured on in-domain test data, for instance, by splitting a data set randomly into training and test data. While this makes sense for in-domain interpolation, which is the common goal in ordinary regression, it can be a misleading proxy for true model discovery and generalization. The obvious alternative is to measure out-of-domain accuracy. However, obtaining challenging out-of-domain test data is a non-trivial problem. Therefore, we focus on equation recovery for evaluating symbolic regression algorithms for equation discovery. The rationale is that symbolic regression algorithms that perform well in recovering known groundtruth formulas are good candidates to perform well in unknown equation discovery. Existing benchmarks for symbolic regression include equation recovery tasks, however, with only a small number of groundtruth formulas that are publicly known. Moreover, these benchmarks place less emphasis on evaluating the robustness of algorithms in terms of their behavior under changing dimensionality, sampling size, sampling distribution and sampling domain. This, however, is of central importance to practitioners wanting to discover equations for modeling natural phenomena, since data is almost certainly noisy and comes from diverse domains, distributions, and sample sizes. To fill this gap, we introduce the Equation Recovery Benchmark (ERBench), a new evaluation framework designed to rigorously assess algorithms explicitly targeting the task of equation discovery."
+ },
+ {
+  "id": "http://arxiv.org/abs/2202.04367v1",
+  "title": "A Reinforcement Learning Approach to Domain-Knowledge Inclusion Using Grammar Guided Symbolic Regression",
+  "pub": "2022-02-09",
+  "authors": [
+   "Laure Crochepierre",
+   "Lydia Boudjeloud-Assala",
+   "Vincent Barbesant"
+  ],
+  "cats": [
+   "cs.LG",
+   "cs.AI"
+  ],
+  "abs": "In recent years, symbolic regression has been of wide interest to provide an interpretable symbolic representation of potentially large data relationships. Initially circled to genetic algorithms, symbolic regression methods now include a variety of Deep Learning based alternatives. However, these methods still do not generalize well to real-world data, mainly because they hardly include domain knowledge nor consider physical relationships between variables such as known equations and units. Regarding these issues, we propose a Reinforcement-Based Grammar-Guided Symbolic Regression (RBG2-SR) method that constrains the representational space with domain-knowledge using context-free grammar as reinforcement action space. We detail a Partially-Observable Markov Decision Process (POMDP) modeling of the problem and benchmark our approach against state-of-the-art methods. We also analyze the POMDP state definition and propose a physical equation search use case on which we compare our approach to grammar-based and non-grammarbased symbolic regression methods. The experiment results show that our method is competitive against other state-of-the-art methods on the benchmarks and offers the best error-complexity trade-off, highlighting the interest of using a grammar-based method in a real-world scenario."
+ }
+]

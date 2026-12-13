@@ -1,0 +1,16 @@
+name = "omega_lean_proofs"
+version = "0.1.0"
+defaultTargets = ["omega_lean_proofs"]
+
+[[lean_lib]]
+name = "OmegaLeanProofs"
+
+[[lean_exe]]
+name = "omega_lean_proofs"
+root = "Main"
+
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.33.1"
