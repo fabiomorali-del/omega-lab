@@ -296,6 +296,51 @@ prevalência de leis "na biblioteca"   P(lei certa | H20 aprovou)
 
 O chi²_in sozinho dava **64%** no cenário de 30%. H20 sobe para 88%.
 
+### H21 — o falso positivo residual tinha assinatura única
+
+Dos 12 casos que sobreviveram ao H20, **11 eram `log(x+c)`**. Não era
+coincidência: a biblioteca tem potência e exponenciais, **nenhuma
+logarítmica**. O ajuste cobre log com potência e a cauda ainda parece
+razoável, porque log cresce devagar.
+
+Discriminador: em log-log, `c·x^b` é uma **reta exata** — curvatura zero.
+Teste F de reta contra parábola em `(log x, log y)`.
+
+**Dois erros que cometi no caminho, ambos instrutivos:**
+
+**1. Limiar fixo.** Usei `F < 4`, pegava 11/12, parecia ótimo — e vetava
+`x²` legítima com F = 4,31. Varrendo 120 potências puras, o F máximo foi
+**8,26**: sob H₀ o teste segue `chi²₁`, que não tem limite superior. E há
+sobreposição real (`log(x+1.436)` deu F = 2,52, menor que potências que
+deram 8,26). **O teste não separa perfeitamente e nenhum limiar vai
+separar** — corrigi para decisão por p-valor (`alpha = 1e-3`): 0 falsos
+vetos em 140 potências, 10/12 pegos.
+
+**2. Escopo.** Liguei o H21 globalmente e o recall **desabou de 83,6% para
+27,6%**. Não era trade-off, era bug: o H21 só pode vetar quando o ajuste
+*escolheu* a família `power`. Aplicado a todos, ele vetava `cosh`,
+`poly_gauss` e `inv_poly` — que não são potências por construção.
+
+### Placar final honesto
+
+```
+critério      falso positivo   recall   P(certa|aprovou) @30% prev.
+chi2_in            22.8%        98.0%           64.1%
++H20                7.8%        83.6%           88.2%
++H20+H21            2.4%        81.6%           93.6%
+```
+
+**Do 22,8% para 2,4% — redução de 9,5× — custando 16 pontos de recall.**
+O primeiro passo custou 14 pontos e cortou 3×; o segundo custou 2 pontos e
+cortou outros 3×. O H21 é o melhor negócio dos dois.
+
+### Assinatura que vale registrar
+
+O F de potência pura é **idêntico para todo expoente e coeficiente**
+(mediana 0,49 em `x⁻³`, `x²`, `x^-0.375`, `x^1.5`, `x⁴`). Não é bug: se
+`y = c·x^b` então `log y = log c + b·log x`, linear por construção — o log
+remove expoente e coeficiente exatamente.
+
 ### Achado separado: a família não é identificável
 
 BIC escolhe a família errada em **1/3** dos casos, mas a forma sai certa em
