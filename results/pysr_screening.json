@@ -14,7 +14,7 @@
       "noise": 0.0,
       "mode": "calibration",
       "level": "screening",
-      "elapsed_s": 29.35,
+      "elapsed_s": 30.11,
       "recovered": true,
       "verdict": "CONSTANT_EXACT",
       "shape_ok": true,
@@ -214,7 +214,7 @@
       "noise": 0.01,
       "mode": "discovery",
       "level": "screening",
-      "elapsed_s": 8.4,
+      "elapsed_s": 7.84,
       "recovered": true,
       "verdict": "SHAPE_ONLY",
       "shape_ok": true,
@@ -384,7 +384,7 @@
       "noise": 0.05,
       "mode": "discovery",
       "level": "screening",
-      "elapsed_s": 13.38,
+      "elapsed_s": 13.17,
       "recovered": true,
       "verdict": "SHAPE_ONLY",
       "shape_ok": true,
@@ -625,7 +625,7 @@
       "noise": 0.1,
       "mode": "discovery",
       "level": "screening",
-      "elapsed_s": 7.52,
+      "elapsed_s": 7.51,
       "recovered": false,
       "verdict": "NO_MATCH",
       "shape_ok": false,
@@ -832,7 +832,7 @@
       "noise": 0.0,
       "mode": "calibration",
       "level": "screening",
-      "elapsed_s": 13.84,
+      "elapsed_s": 13.36,
       "recovered": true,
       "verdict": "CONSTANT_EXACT",
       "shape_ok": true,
@@ -1066,28 +1066,29 @@
       "noise": 0.01,
       "mode": "discovery",
       "level": "screening",
-      "elapsed_s": 17.42,
+      "elapsed_s": 17.99,
       "recovered": true,
       "verdict": "SHAPE_ONLY",
       "shape_ok": true,
-      "shape_dev": 0.00041014729809150203,
+      "shape_dev": 2.237037408604468e-16,
       "best": {
-        "equation": "(506*t_c**(1/8)/27 + 0.025723185)/sqrt(t_c)",
-        "sympy": "(506*t_c**(1/8)/27 + 0.025723185)/sqrt(t_c)",
-        "latex": "\\frac{\\frac{506 \\sqrt[8]{t_{c}}}{27} + 0.025723185}{\\sqrt{t_{c}}}",
-        "complexity": 13,
-        "loss": 0.21085699,
-        "score": 1.3886034968566094,
-        "r2_train": 0.9996272198448944,
-        "r2_extrapolation": 0.9941211118799328,
-        "rmse_train": 0.5111799715833723,
-        "rmse_extrapolation": 0.09521559925551336,
+        "equation": "3445261/(183509*t_c**(3/8))",
+        "sympy": "3445261/(183509*t_c**(3/8))",
+        "latex": "\\frac{3445261}{183509 t_{c}^{\\frac{3}{8}}}",
+        "complexity": 4,
+        "loss": 0.2617629328058836,
+        "score": NaN,
+        "r2_train": 0.9996265665012941,
+        "r2_extrapolation": 0.9940859073943821,
+        "rmse_train": 0.5116277287304546,
+        "rmse_extrapolation": 0.09550026302849476,
         "n_valid_points": 400,
         "evaluate_error": null,
-        "rel_err_vs_truth": 0.039942256463153664,
+        "rel_err_vs_truth": NaN,
         "flags": [
-          "SIMPLEST_OK",
-          "RATIONALIZED"
+          "POWER_LAW_SYNTH",
+          "KNEE",
+          "SIMPLEST_OK"
         ]
       },
       "pareto": [
@@ -1122,6 +1123,26 @@
           "evaluate_error": null,
           "rel_err_vs_truth": NaN,
           "flags": []
+        },
+        {
+          "equation": "3445261/(183509*t_c**(3/8))",
+          "sympy": "3445261/(183509*t_c**(3/8))",
+          "latex": "\\frac{3445261}{183509 t_{c}^{\\frac{3}{8}}}",
+          "complexity": 4,
+          "loss": 0.2617629328058836,
+          "score": NaN,
+          "r2_train": 0.9996265665012941,
+          "r2_extrapolation": 0.9940859073943821,
+          "rmse_train": 0.5116277287304546,
+          "rmse_extrapolation": 0.09550026302849476,
+          "n_valid_points": 400,
+          "evaluate_error": null,
+          "rel_err_vs_truth": NaN,
+          "flags": [
+            "POWER_LAW_SYNTH",
+            "KNEE",
+            "SIMPLEST_OK"
+          ]
         },
         {
           "equation": "12.02169 / sqrt(x0)",
@@ -1174,8 +1195,7 @@
           "evaluate_error": null,
           "rel_err_vs_truth": NaN,
           "flags": [
-            "PARETO_IMPOSTOR",
-            "KNEE"
+            "PARETO_IMPOSTOR"
           ]
         },
         {
@@ -1233,9 +1253,9 @@
           ]
         },
         {
-          "equation": "(506*t_c**(1/8)/27 + 0.025723185)/sqrt(t_c)",
-          "sympy": "(506*t_c**(1/8)/27 + 0.025723185)/sqrt(t_c)",
-          "latex": "\\frac{\\frac{506 \\sqrt[8]{t_{c}}}{27} + 0.025723185}{\\sqrt{t_{c}}}",
+          "equation": "((sqrt(sqrt(sqrt(x0)) * 30.051517) * 3.418673) + 0.025723185) / sqrt(x0)",
+          "sympy": "(18.7409137545122*x0**(1/8) + 0.025723185)/sqrt(x0)",
+          "latex": "\\frac{18.7409137545122 \\sqrt[8]{t_{c}} + 0.025723185}{\\sqrt{t_{c}}}",
           "complexity": 13,
           "loss": 0.21085699,
           "score": 1.3886034968566094,
@@ -1245,11 +1265,8 @@
           "rmse_extrapolation": 0.09521559925551336,
           "n_valid_points": 400,
           "evaluate_error": null,
-          "rel_err_vs_truth": 0.039942256463153664,
-          "flags": [
-            "SIMPLEST_OK",
-            "RATIONALIZED"
-          ]
+          "rel_err_vs_truth": NaN,
+          "flags": []
         },
         {
           "equation": "((sqrt((sqrt(sqrt(x0)) * 840.9832) + 11.284769) * 0.65441924) + -0.32634497) / sqrt(x0)",
@@ -1286,9 +1303,29 @@
       ],
       "chosen": [
         {
-          "equation": "(506*t_c**(1/8)/27 + 0.025723185)/sqrt(t_c)",
-          "sympy": "(506*t_c**(1/8)/27 + 0.025723185)/sqrt(t_c)",
-          "latex": "\\frac{\\frac{506 \\sqrt[8]{t_{c}}}{27} + 0.025723185}{\\sqrt{t_{c}}}",
+          "equation": "3445261/(183509*t_c**(3/8))",
+          "sympy": "3445261/(183509*t_c**(3/8))",
+          "latex": "\\frac{3445261}{183509 t_{c}^{\\frac{3}{8}}}",
+          "complexity": 4,
+          "loss": 0.2617629328058836,
+          "score": NaN,
+          "r2_train": 0.9996265665012941,
+          "r2_extrapolation": 0.9940859073943821,
+          "rmse_train": 0.5116277287304546,
+          "rmse_extrapolation": 0.09550026302849476,
+          "n_valid_points": 400,
+          "evaluate_error": null,
+          "rel_err_vs_truth": NaN,
+          "flags": [
+            "POWER_LAW_SYNTH",
+            "KNEE",
+            "SIMPLEST_OK"
+          ]
+        },
+        {
+          "equation": "((sqrt(sqrt(sqrt(x0)) * 30.051517) * 3.418673) + 0.025723185) / sqrt(x0)",
+          "sympy": "(18.7409137545122*x0**(1/8) + 0.025723185)/sqrt(x0)",
+          "latex": "\\frac{18.7409137545122 \\sqrt[8]{t_{c}} + 0.025723185}{\\sqrt{t_{c}}}",
           "complexity": 13,
           "loss": 0.21085699,
           "score": 1.3886034968566094,
@@ -1298,11 +1335,8 @@
           "rmse_extrapolation": 0.09521559925551336,
           "n_valid_points": 400,
           "evaluate_error": null,
-          "rel_err_vs_truth": 0.039942256463153664,
-          "flags": [
-            "SIMPLEST_OK",
-            "RATIONALIZED"
-          ]
+          "rel_err_vs_truth": NaN,
+          "flags": []
         },
         {
           "equation": "((sqrt((sqrt(sqrt(x0)) * 840.9832) + 11.284769) * 0.65441924) + -0.32634497) / sqrt(x0)",
@@ -1319,31 +1353,15 @@
           "evaluate_error": null,
           "rel_err_vs_truth": NaN,
           "flags": []
-        },
-        {
-          "equation": "(((sqrt((sqrt(sqrt(x0)) * 73.96672) + 7.684529) * 2.4665208) + -3.134586) / sqrt(x0)) - 0.34016252",
-          "sympy": "-0.34016252 + (2.4665208*sqrt(73.96672*x0**(1/4) + 7.684529) - 3.134586)/sqrt(x0)",
-          "latex": "-0.34016252 + \\frac{2.4665208 \\sqrt{73.96672 \\sqrt[4]{t_{c}} + 7.684529} - 3.134586}{\\sqrt{t_{c}}}",
-          "complexity": 17,
-          "loss": 0.20914549,
-          "score": 0.002644640475957004,
-          "r2_train": 0.999630579512579,
-          "r2_extrapolation": 0.9935638383537149,
-          "rmse_train": 0.5088712625046241,
-          "rmse_extrapolation": 0.0996262948318423,
-          "n_valid_points": 400,
-          "evaluate_error": null,
-          "rel_err_vs_truth": NaN,
-          "flags": []
         }
       ],
       "notes": [
         "units: ['s'] -> Hz",
-        "fronteira: 11 pontos; joelho cx=8 loss=1.20e+00; escolha cx=13 loss=2.11e-01",
-        "racionalizada: (506*t_c**(1/8)/27 + 0.025723185)/sqrt(t_c)  rel_err=3.99e-02",
-        "veredito=SHAPE_ONLY shape_ok=True shape_dev=4.10e-04 rel_err=3.99e-02",
+        "lei de potencia na fronteira: 3445261/(183509*t_c**(3/8))",
+        "fronteira: 12 pontos; joelho cx=4 loss=2.62e-01; escolha cx=4 loss=2.62e-01",
+        "veredito=SHAPE_ONLY shape_ok=True shape_dev=2.24e-16 rel_err=nan",
         "lei de potencia: y = 18.7743 * x^-0.375058 (racional: -3/8)  r2_log=0.999827",
-        "e-graph: 11 -> 10 classes (9% de compactacao)",
+        "e-graph: 12 -> 11 classes (8% de compactacao)",
         "  equivalentes: [((-0.37493953 / x0) - (-13.5, 4.946933 - (((-13.586021 / s]"
       ]
     },
@@ -1352,28 +1370,29 @@
       "noise": 0.05,
       "mode": "discovery",
       "level": "screening",
-      "elapsed_s": 13.85,
+      "elapsed_s": 13.92,
       "recovered": true,
       "verdict": "SHAPE_ONLY",
       "shape_ok": true,
-      "shape_dev": 1.0053497077208613e-16,
+      "shape_dev": 1.0114613123884174e-16,
       "best": {
-        "equation": "1184/(63*(t_c**(3/2))**(1/4))",
-        "sympy": "1184/(63*(t_c**(3/2))**(1/4))",
-        "latex": "\\frac{1184}{63 \\sqrt[4]{t_{c}^{\\frac{3}{2}}}}",
-        "complexity": 10,
-        "loss": 5.2758565,
-        "score": 0.515080284608509,
-        "r2_train": 0.9907829953094551,
-        "r2_extrapolation": 0.858110950166459,
-        "rmse_train": 2.5568401247851043,
-        "rmse_extrapolation": 0.4791282223520871,
+        "equation": "14527480/(775013*t_c**(3/8))",
+        "sympy": "14527480/(775013*t_c**(3/8))",
+        "latex": "\\frac{14527480}{775013 t_{c}^{\\frac{3}{8}}}",
+        "complexity": 4,
+        "loss": 6.554877251434173,
+        "score": NaN,
+        "r2_train": 0.9907583987568442,
+        "r2_extrapolation": 0.8595282882255739,
+        "rmse_train": 2.5602494510172584,
+        "rmse_extrapolation": 0.47672919632450506,
         "n_valid_points": 400,
         "evaluate_error": null,
-        "rel_err_vs_truth": 0.24329698568328811,
+        "rel_err_vs_truth": NaN,
         "flags": [
-          "SIMPLEST_OK",
-          "RATIONALIZED"
+          "POWER_LAW_SYNTH",
+          "KNEE",
+          "SIMPLEST_OK"
         ]
       },
       "pareto": [
@@ -1410,6 +1429,26 @@
           "flags": []
         },
         {
+          "equation": "14527480/(775013*t_c**(3/8))",
+          "sympy": "14527480/(775013*t_c**(3/8))",
+          "latex": "\\frac{14527480}{775013 t_{c}^{\\frac{3}{8}}}",
+          "complexity": 4,
+          "loss": 6.554877251434173,
+          "score": NaN,
+          "r2_train": 0.9907583987568442,
+          "r2_extrapolation": 0.8595282882255739,
+          "rmse_train": 2.5602494510172584,
+          "rmse_extrapolation": 0.47672919632450506,
+          "n_valid_points": 400,
+          "evaluate_error": null,
+          "rel_err_vs_truth": NaN,
+          "flags": [
+            "POWER_LAW_SYNTH",
+            "KNEE",
+            "SIMPLEST_OK"
+          ]
+        },
+        {
           "equation": "sqrt(144.76654 / x0)",
           "sympy": "12.0318967748232*sqrt(1/x0)",
           "latex": "12.0318967748232 \\sqrt{\\frac{1}{t_{c}}}",
@@ -1442,8 +1481,7 @@
           "evaluate_error": null,
           "rel_err_vs_truth": NaN,
           "flags": [
-            "PARETO_IMPOSTOR",
-            "KNEE"
+            "PARETO_IMPOSTOR"
           ]
         },
         {
@@ -1483,9 +1521,9 @@
           ]
         },
         {
-          "equation": "1184/(63*(t_c**(3/2))**(1/4))",
-          "sympy": "1184/(63*(t_c**(3/2))**(1/4))",
-          "latex": "\\frac{1184}{63 \\sqrt[4]{t_{c}^{\\frac{3}{2}}}}",
+          "equation": "52.69442 / sqrt(sqrt((x0 * sqrt(x0)) * 61.80163))",
+          "sympy": "18.7938019639196/(x0**(3/2))**(1/4)",
+          "latex": "\\frac{18.7938019639196}{\\sqrt[4]{t_{c}^{\\frac{3}{2}}}}",
           "complexity": 10,
           "loss": 5.2758565,
           "score": 0.515080284608509,
@@ -1495,11 +1533,8 @@
           "rmse_extrapolation": 0.4791282223520871,
           "n_valid_points": 400,
           "evaluate_error": null,
-          "rel_err_vs_truth": 0.24329698568328811,
-          "flags": [
-            "SIMPLEST_OK",
-            "RATIONALIZED"
-          ]
+          "rel_err_vs_truth": NaN,
+          "flags": []
         },
         {
           "equation": "49.766075 / sqrt(sqrt(((sqrt(x0) * 50.09867) * x0) + -0.0027610767))",
@@ -1570,22 +1605,23 @@
       ],
       "chosen": [
         {
-          "equation": "1184/(63*(t_c**(3/2))**(1/4))",
-          "sympy": "1184/(63*(t_c**(3/2))**(1/4))",
-          "latex": "\\frac{1184}{63 \\sqrt[4]{t_{c}^{\\frac{3}{2}}}}",
-          "complexity": 10,
-          "loss": 5.2758565,
-          "score": 0.515080284608509,
-          "r2_train": 0.9907829953094551,
-          "r2_extrapolation": 0.858110950166459,
-          "rmse_train": 2.5568401247851043,
-          "rmse_extrapolation": 0.4791282223520871,
+          "equation": "14527480/(775013*t_c**(3/8))",
+          "sympy": "14527480/(775013*t_c**(3/8))",
+          "latex": "\\frac{14527480}{775013 t_{c}^{\\frac{3}{8}}}",
+          "complexity": 4,
+          "loss": 6.554877251434173,
+          "score": NaN,
+          "r2_train": 0.9907583987568442,
+          "r2_extrapolation": 0.8595282882255739,
+          "rmse_train": 2.5602494510172584,
+          "rmse_extrapolation": 0.47672919632450506,
           "n_valid_points": 400,
           "evaluate_error": null,
-          "rel_err_vs_truth": 0.24329698568328811,
+          "rel_err_vs_truth": NaN,
           "flags": [
-            "SIMPLEST_OK",
-            "RATIONALIZED"
+            "POWER_LAW_SYNTH",
+            "KNEE",
+            "SIMPLEST_OK"
           ]
         },
         {
@@ -1623,10 +1659,10 @@
       ],
       "notes": [
         "units: ['s'] -> Hz",
-        "fronteira: 11 pontos; joelho cx=6 loss=1.09e+01; escolha cx=10 loss=5.28e+00",
+        "lei de potencia na fronteira: 14527480/(775013*t_c**(3/8))",
+        "fronteira: 12 pontos; joelho cx=4 loss=6.55e+00; escolha cx=4 loss=6.55e+00",
         "nenhuma candidata generaliza; usando melhor dispon\u00edvel",
-        "racionalizada: 1184/(63*(t_c**(3/2))**(1/4))  rel_err=2.43e-01",
-        "veredito=SHAPE_ONLY shape_ok=True shape_dev=1.01e-16 rel_err=2.43e-01",
+        "veredito=SHAPE_ONLY shape_ok=True shape_dev=1.01e-16 rel_err=nan",
         "lei de potencia: y = 18.7448 * x^-0.375289 (racional: -3/8)  r2_log=0.995636"
       ]
     },
@@ -1635,7 +1671,7 @@
       "noise": 0.1,
       "mode": "discovery",
       "level": "screening",
-      "elapsed_s": 13.39,
+      "elapsed_s": 13.88,
       "recovered": false,
       "verdict": "CONSTANT_APPROX",
       "shape_ok": false,
@@ -1924,7 +1960,7 @@
       "noise": 0.0,
       "mode": "calibration",
       "level": "screening",
-      "elapsed_s": 12.17,
+      "elapsed_s": 12.73,
       "recovered": true,
       "verdict": "CONSTANT_EXACT",
       "shape_ok": true,
@@ -2174,7 +2210,7 @@
       "noise": 0.01,
       "mode": "discovery",
       "level": "screening",
-      "elapsed_s": 10.26,
+      "elapsed_s": 10.83,
       "recovered": true,
       "verdict": "SHAPE_ONLY",
       "shape_ok": true,
@@ -2442,7 +2478,7 @@
       "noise": 0.05,
       "mode": "discovery",
       "level": "screening",
-      "elapsed_s": 13.02,
+      "elapsed_s": 14.0,
       "recovered": true,
       "verdict": "SHAPE_ONLY",
       "shape_ok": true,
@@ -2646,26 +2682,28 @@
       "noise": 0.1,
       "mode": "discovery",
       "level": "screening",
-      "elapsed_s": 13.93,
+      "elapsed_s": 15.52,
       "recovered": true,
       "verdict": "SHAPE_ONLY",
       "shape_ok": true,
-      "shape_dev": 1.9901605785205282e-16,
+      "shape_dev": 1.7342238036525468e-16,
       "best": {
-        "equation": "(-1.3434315e-10 / ((x0 / 0.030309822) / (((4.6565894e-8 / -0.026237682) / (x0 / -4.9445505e-5)) / 825094.25))) / x0",
-        "sympy": "-1.3434315e-10/(x0*(x0/(0.030309822*((4.6565894e-8/((-0.026237682)*825094.25*((x0/(-4.9445505e-5)))))))))",
-        "latex": "- \\frac{4.33076532037391 \\cdot 10^{-28}}{d^{3}}",
-        "complexity": 17,
-        "loss": 3.081643e-05,
-        "score": 0.10906786221350391,
-        "r2_train": 0.9924684739072768,
-        "r2_extrapolation": 0.9826101305181225,
-        "rmse_train": 0.006206491999343711,
-        "rmse_extrapolation": 3.2910576495458935e-10,
+        "equation": "-4.43848120808932e-28/d**3",
+        "sympy": "-4.43848120808932e-28/d**3",
+        "latex": "- \\frac{4.43848120808932 \\cdot 10^{-28}}{d^{3}}",
+        "complexity": 3,
+        "loss": 4.205764188961736e-05,
+        "score": NaN,
+        "r2_train": 0.9917769012809458,
+        "r2_extrapolation": 0.9811292919034615,
+        "rmse_train": 0.006485186341934776,
+        "rmse_extrapolation": 3.4283205903994985e-10,
         "n_valid_points": 300,
         "evaluate_error": null,
         "rel_err_vs_truth": NaN,
         "flags": [
+          "POWER_LAW_SYNTH",
+          "KNEE",
           "SIMPLEST_OK"
         ]
       },
@@ -2685,6 +2723,26 @@
           "evaluate_error": null,
           "rel_err_vs_truth": NaN,
           "flags": []
+        },
+        {
+          "equation": "-4.43848120808932e-28/d**3",
+          "sympy": "-4.43848120808932e-28/d**3",
+          "latex": "- \\frac{4.43848120808932 \\cdot 10^{-28}}{d^{3}}",
+          "complexity": 3,
+          "loss": 4.205764188961736e-05,
+          "score": NaN,
+          "r2_train": 0.9917769012809458,
+          "r2_extrapolation": 0.9811292919034615,
+          "rmse_train": 0.006485186341934776,
+          "rmse_extrapolation": 3.4283205903994985e-10,
+          "n_valid_points": 300,
+          "evaluate_error": null,
+          "rel_err_vs_truth": NaN,
+          "flags": [
+            "POWER_LAW_SYNTH",
+            "KNEE",
+            "SIMPLEST_OK"
+          ]
         },
         {
           "equation": "-2.2324757e-10 / x0",
@@ -2754,9 +2812,7 @@
           "n_valid_points": 300,
           "evaluate_error": null,
           "rel_err_vs_truth": NaN,
-          "flags": [
-            "KNEE"
-          ]
+          "flags": []
         },
         {
           "equation": "(-1.3434315e-10 / ((x0 / 0.030309822) / (((4.6565894e-8 / -0.026237682) / (x0 / -4.9445505e-5)) / 825094.25))) / x0",
@@ -2772,9 +2828,7 @@
           "n_valid_points": 300,
           "evaluate_error": null,
           "rel_err_vs_truth": NaN,
-          "flags": [
-            "SIMPLEST_OK"
-          ]
+          "flags": []
         },
         {
           "equation": "((x0 - 2.9544696e-8) / x0) / ((x0 / 0.010234628) / (-2.9575657e-8 / ((-29742.273 / (1.5050055e-6 / x0)) - -0.00019600325)))",
@@ -2797,20 +2851,22 @@
       ],
       "chosen": [
         {
-          "equation": "(-1.3434315e-10 / ((x0 / 0.030309822) / (((4.6565894e-8 / -0.026237682) / (x0 / -4.9445505e-5)) / 825094.25))) / x0",
-          "sympy": "-1.3434315e-10/(x0*(x0/(0.030309822*((4.6565894e-8/((-0.026237682)*825094.25*((x0/(-4.9445505e-5)))))))))",
-          "latex": "- \\frac{4.33076532037391 \\cdot 10^{-28}}{d^{3}}",
-          "complexity": 17,
-          "loss": 3.081643e-05,
-          "score": 0.10906786221350391,
-          "r2_train": 0.9924684739072768,
-          "r2_extrapolation": 0.9826101305181225,
-          "rmse_train": 0.006206491999343711,
-          "rmse_extrapolation": 3.2910576495458935e-10,
+          "equation": "-4.43848120808932e-28/d**3",
+          "sympy": "-4.43848120808932e-28/d**3",
+          "latex": "- \\frac{4.43848120808932 \\cdot 10^{-28}}{d^{3}}",
+          "complexity": 3,
+          "loss": 4.205764188961736e-05,
+          "score": NaN,
+          "r2_train": 0.9917769012809458,
+          "r2_extrapolation": 0.9811292919034615,
+          "rmse_train": 0.006485186341934776,
+          "rmse_extrapolation": 3.4283205903994985e-10,
           "n_valid_points": 300,
           "evaluate_error": null,
           "rel_err_vs_truth": NaN,
           "flags": [
+            "POWER_LAW_SYNTH",
+            "KNEE",
             "SIMPLEST_OK"
           ]
         },
@@ -2828,15 +2884,30 @@
           "n_valid_points": 300,
           "evaluate_error": null,
           "rel_err_vs_truth": NaN,
-          "flags": [
-            "KNEE"
-          ]
+          "flags": []
+        },
+        {
+          "equation": "(-1.3434315e-10 / ((x0 / 0.030309822) / (((4.6565894e-8 / -0.026237682) / (x0 / -4.9445505e-5)) / 825094.25))) / x0",
+          "sympy": "-1.3434315e-10/(x0*(x0/(0.030309822*((4.6565894e-8/((-0.026237682)*825094.25*((x0/(-4.9445505e-5)))))))))",
+          "latex": "- \\frac{4.33076532037391 \\cdot 10^{-28}}{d^{3}}",
+          "complexity": 17,
+          "loss": 3.081643e-05,
+          "score": 0.10906786221350391,
+          "r2_train": 0.9924684739072768,
+          "r2_extrapolation": 0.9826101305181225,
+          "rmse_train": 0.006206491999343711,
+          "rmse_extrapolation": 3.2910576495458935e-10,
+          "n_valid_points": 300,
+          "evaluate_error": null,
+          "rel_err_vs_truth": NaN,
+          "flags": []
         }
       ],
       "notes": [
         "units: ['m'] -> J/m^2",
-        "fronteira: 7 pontos; joelho cx=11 loss=5.93e-05; escolha cx=17 loss=3.08e-05",
-        "veredito=SHAPE_ONLY shape_ok=True shape_dev=1.99e-16 rel_err=nan",
+        "lei de potencia na fronteira: -4.43848120808932e-28/d**3",
+        "fronteira: 8 pontos; joelho cx=3 loss=4.21e-05; escolha cx=3 loss=4.21e-05",
+        "veredito=SHAPE_ONLY shape_ok=True shape_dev=1.73e-16 rel_err=nan",
         "lei de potencia: y = -4.43848e-28 * x^-2.998293 (racional: -3)  r2_log=0.999755"
       ]
     },
@@ -2845,7 +2916,7 @@
       "noise": 0.0,
       "mode": "calibration",
       "level": "screening",
-      "elapsed_s": 14.1,
+      "elapsed_s": 14.48,
       "recovered": true,
       "verdict": "CONSTANT_EXACT",
       "shape_ok": true,
@@ -2989,7 +3060,7 @@
       "noise": 0.01,
       "mode": "discovery",
       "level": "screening",
-      "elapsed_s": 15.3,
+      "elapsed_s": 15.22,
       "recovered": true,
       "verdict": "SHAPE_ONLY",
       "shape_ok": true,
@@ -3169,7 +3240,7 @@
       "noise": 0.05,
       "mode": "discovery",
       "level": "screening",
-      "elapsed_s": 16.02,
+      "elapsed_s": 16.35,
       "recovered": false,
       "verdict": "CONSTANT_APPROX",
       "shape_ok": false,
@@ -3444,7 +3515,7 @@
       "noise": 0.1,
       "mode": "discovery",
       "level": "screening",
-      "elapsed_s": 17.4,
+      "elapsed_s": 17.48,
       "recovered": false,
       "verdict": "NO_MATCH",
       "shape_ok": false,
@@ -3715,7 +3786,7 @@
       "noise": 0.0,
       "mode": "calibration",
       "level": "screening",
-      "elapsed_s": 7.96,
+      "elapsed_s": 8.0,
       "recovered": false,
       "verdict": "NO_MATCH",
       "shape_ok": false,
@@ -3981,7 +4052,7 @@
       "noise": 0.01,
       "mode": "discovery",
       "level": "screening",
-      "elapsed_s": 9.88,
+      "elapsed_s": 10.29,
       "recovered": false,
       "verdict": "NO_MATCH",
       "shape_ok": false,
@@ -4254,7 +4325,7 @@
       "noise": 0.05,
       "mode": "discovery",
       "level": "screening",
-      "elapsed_s": 7.13,
+      "elapsed_s": 7.49,
       "recovered": false,
       "verdict": "NO_MATCH",
       "shape_ok": false,
@@ -4579,7 +4650,7 @@
       "noise": 0.1,
       "mode": "discovery",
       "level": "screening",
-      "elapsed_s": 11.3,
+      "elapsed_s": 11.72,
       "recovered": false,
       "verdict": "NO_MATCH",
       "shape_ok": false,

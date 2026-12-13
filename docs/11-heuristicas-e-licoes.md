@@ -186,6 +186,21 @@ de ruído roda os 5 benchmarks do zero.
 | ising_1d_Z | `EXACT` | `SHAPE` | `APPROX` | `NO_MATCH` |
 | qho_n2 | `NO_MATCH` | `NO_MATCH` | `NO_MATCH` | `NO_MATCH` |
 
+Desvio da razão `cand/truth` (`shape_dev`) — é o que sustenta o veredito:
+
+| Dataset | 0% | 1% | 5% | 10% |
+|---|---|---|---|---|
+| schwarzschild | 7e-17 | 0 | 6.5e-02 | 1.3e-01 |
+| ligo_inspiral | 2e-16 | **2e-16** | **1e-16** | 1.3e-01 |
+| casimir | 1e-16 | 2e-16 | 8e-17 | 2e-16 |
+| ising_1d_Z | 0 | 0 | 2.3e-01 | 2.3e-01 |
+| qho_n2 | 6.4 | 43 | 6.6 | 4.6 |
+
+Ler `ligo 1%` e `5%` como `1e-16` significa que a razão `cand/truth` é constante
+até o arredondamento de máquina: a **forma** está exata, só o coeficiente
+mudou (`3445261/(183509·t^(3/8))` em vez de `6439063/(342924·t^(3/8))`). Isso
+é H13 fazendo seu trabalho.
+
 **12/20** declaradas recuperadas (`EXACT` + `SHAPE`). `EXACT` = lei e
 coeficiente; `SHAPE` = lei descoberta, constante a calibrar.
 
@@ -212,10 +227,11 @@ H13 mede.
    comportamento desejado, mas significa que a `1.5x` é apertada demais em
    ruído alto.
 
-3. **Casimir a 10% mostra `rel_err=nan`**: a expressão extraída não é
-   lambdificável em parte do domínio. O `shape_dev=1.99e-16` prova que a forma
-   está certa; o `nan` vem do avaliador, não da lei. Bug conhecido, não
-   corrigido ainda.
+3. **`rel_err=nan` quando o coeficiente vem de síntese.** A candidata da lei
+   de potência é sintetizada depois do ajuste e o `rel_err_vs_truth` é medido
+   sobre a forma do PySR, que pode não ser lambdificável em todo o domínio.
+   O `shape_dev ~1e-16` prova que a forma está certa; o `nan` é do avaliador,
+   não da lei. Cosmético, mas confunde leitura.
 
 ### O que NÃO foi provado
 
@@ -223,6 +239,29 @@ H13 mede.
   (ADR-7: calibração, não descoberta).
 - Taxa em corpus congelado N=500 não foi medida.
 - A curva acima é de uma seed. Sem intervalo de confiança.
+
+---
+
+## H15 — Tolerância de ajuste ancorada no ruído (não em `r2` absoluto)
+
+**Erro observado.** `fit_power_law` exigia `r2 >= 0.9999` em log-log para
+aceitar a lei de potência. A 10% de ruído o expoente do Casimir saiu
+`-2.998293` com `r2_log = 0.999755` — **rejeitado**, apesar de o expoente
+racional ser exatamente `-3`. O dataset caía para `NO_MATCH` com a resposta
+na mão.
+
+**Regra.** O critério certo não é `r2`, é o **resíduo em log** comparado ao
+ruído declarado. Na escala log a lei é linear; portanto o desvio padrão do
+resíduo é diretamente comparável a `noise`. Aceita-se até `3·noise`
+(sem ruído: `1e-6`).
+
+**Efeito medido.** Casimir aceita `-3` em todos os níveis; LIGO recupera a
+forma exata a 1% e 5% (antes o `best` era `(506·t^(1/8)/27 + 0.0257)/√t`,
+uma família diferente). `shape_dev` do LIGO caiu de `4.1e-04` para `1e-16`.
+
+**Regra geral derivada.** Um limiar em `r2` é quase sempre errado, porque `r2`
+depende da variância do alvo, do domínio de amostragem e da escala. Um limiar
+sobre o **resíduo relativo** é invariante a essas três coisas.
 
 ---
 
