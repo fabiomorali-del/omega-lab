@@ -1286,6 +1286,81 @@ def fit_split_linear(x: np.ndarray, y: np.ndarray, noise: float = 0.0,
         record("log_shift", {"d": best_d}, ["1", f"log(x+{best_d:.6g})"],
                cols)
 
+    # --- familia: sigmoide (H23) --------------------------------------------
+    # y = c0 + c1*tanh(b*(x - x0))  e  y = c0 + c1*atan(b*(x - x0))
+    #
+    # POR QUE DUAS E NAO UMA: medido. Uma familia `tanh` sozinha ajusta
+    # `atan(1.5x)` com desvio de 2.1% da amplitude -- indistinguivel com 1% de
+    # ruido. Adicionar so tanh trocaria um falso negativo por um falso
+    # positivo. Com as duas na biblioteca, o BIC escolhe a certa e o H21
+    # (potencia pura) nao e afetado, porque sigmoide tem curvatura em log-log.
+    #
+    # Linear em (c0, c1) para (b, x0) fixos -- so os 2 nao-lineares precisam
+    # de busca. Grade 2D de 60x21 + refino local, mesmo padrao da H22.
+    if np.all(np.isfinite(y)):
+        span_x = float(np.max(x) - np.min(x)) or 1.0
+        x_lo, x_hi = float(np.min(x)), float(np.max(x))
+        for sname, sfn in (("tanh", np.tanh), ("atan", np.arctan)):
+            # H23a: refino ITERATIVO (b, x0) em vez de grade 2D fixa.
+            # Medido: grade 60x21 acertava `b` mas errava o minimo -- dava
+            # res=0.0223 em b=1.489 onde o correto e res=0.0121 em b=1.500.
+            # Causa: `b` e `x0` sao correlacionados (a mesma curva se obtem
+            # com b maior e x0 deslocado), entao a grade precisa ser fina nos
+            # DOIS eixos ao mesmo tempo -- 60x21 em 6 unidades da passo 0.3 em
+            # x0, grosseiro. Em vez de refinar a grade (custo quadratico),
+            # alternar minimizacao 1D em cada eixo: barato e converge.
+            def _res_at(bb: float, xx: float) -> float:
+                with np.errstate(all="ignore"):
+                    tt = sfn(bb * (x - xx))
+                if not np.all(np.isfinite(tt)):
+                    return float("inf")
+                return _solve_cols([np.ones_like(x), tt], y)[1]
+
+            best_sb = None
+            for b in np.exp(np.linspace(np.log(0.05 / span_x),
+                                        np.log(20.0 / span_x), 24)):
+                for x0 in np.linspace(x_lo, x_hi, 9):
+                    r = _res_at(float(b), float(x0))
+                    if best_sb is None or r < best_sb[0]:
+                        best_sb = (r, float(b), float(x0))
+            if best_sb is None:
+                continue
+            _, b0_, x00_ = best_sb
+            # H23a: ajuste CONJUNTO dos 4 parametros por least_squares.
+            # Historico medido das tentativas anteriores:
+            #   grade 60x21                    -> res=0.0223 (otimo real 0.0121)
+            #   grade + alternancia por eixo   -> res=0.0225 (trava no mesmo vale)
+            #   grade + alternancia (40x13)    -> idem
+            # Causa: `b` e `x0` sao fortemente correlacionados -- a mesma curva
+            # se obtem com b maior e x0 deslocado. Coordenada alternada nao sai
+            # do vale porque mover UM eixo sozinho piora o residuo.
+            # Otimizacao conjunta anda na diagonal e resolve.
+            from scipy.optimize import least_squares as _ls
+
+            def _resid4(pv: np.ndarray) -> np.ndarray:
+                c0_, c1_, b_, x0_ = pv
+                with np.errstate(all="ignore"):
+                    f_ = c0_ + c1_ * sfn(b_ * (x - x0_))
+                f_ = np.where(np.isfinite(f_), f_, 1e300)
+                if noise > 0:
+                    return (y - f_) / np.maximum(noise * np.abs(y), 1e-300)
+                return y - f_
+
+            cc0, _ = _solve_cols([np.ones_like(x), sfn(b0_ * (x - x00_))], y)
+            p0 = np.array([cc0[0], cc0[1], b0_, x00_], dtype=float)
+            bb, xx0 = b0_, x00_
+            try:
+                sol4 = _ls(_resid4, p0, method="lm", xtol=1e-14, ftol=1e-14,
+                           max_nfev=3000)
+                if np.all(np.isfinite(sol4.x)):
+                    bb, xx0 = float(sol4.x[2]), float(sol4.x[3])
+            except Exception:
+                pass
+            with np.errstate(all="ignore"):
+                cols = [np.ones_like(x), sfn(bb * (x - xx0))]
+            record(sname, {"b": bb, "x0": xx0},
+                   ["1", f"{sname}({bb:.5g}(x-{xx0:.5g}))"], cols)
+
     # --- familia: polinomio x exponencial (gaussiana ou decaimento) ----------
     for label, env_fn in (
         ("poly_gauss", lambda a: np.exp(-a * x * x)),
@@ -1458,6 +1533,12 @@ def split_linear_to_sympy(fit: SplitLinearFit, symbol_name: str = "x") -> sp.Exp
         for k in range(len(c)):
             e = add(e, k, x ** k * sp.exp(-sp.Float(a) * sp.Abs(x)))
         return e
+    if f in ("tanh", "atan"):
+        b = fit.theta["b"]
+        x0 = fit.theta["x0"]
+        fn = sp.tanh if f == "tanh" else sp.atan
+        return (sp.Float(c[0])
+                + sp.Float(c[1]) * fn(sp.Float(b) * (x - sp.Float(x0))))
     if f == "log_shift":
         d = fit.theta["d"]
         return (sp.Float(c[0]) + sp.Float(c[1]) * sp.log(x + sp.Float(d)))

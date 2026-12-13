@@ -15,6 +15,22 @@ Mapa da documentação. Cada documento registra **aprendizado validado**, com da
 | 09 | [09-comissao-ias.md](09-comissao-ias.md) | Consultas à comissão de LLMs externos e verificação das respostas |
 | 10 | [10-egraphs-avaliacao.md](10-egraphs-avaliacao.md) | E-graphs medidos: `eggp` rejeitado, `egglog` adotado como deduplicador |
 | 11 | [11-heuristicas-e-licoes.md](11-heuristicas-e-licoes.md) | H1–H15 com efeito medido antes/depois; armadilhas de diagnóstico |
+| 12 | [12-quebra-de-tetos.md](12-quebra-de-tetos.md) | H16–H23: tetos empíricos que caíram, e os que eram do estimador |
+| 13 | [13-NOTA-CANVAS.md](13-NOTA-CANVAS.md) | Notas publicadas no canvas do Maestri |
+| 14 | [14-descoberta-falsa.md](14-descoberta-falsa.md) | O x⁶ espúrio: como uma "descoberta" se dissolve ao ser medida |
+| 15 | [15-leis-de-escala.md](15-leis-de-escala.md) | H24: descobrir expoentes de colapso sem saber a forma da lei. **Ver docs/16: não é novo** |
+| 16 | [16-novidade-verificada.md](16-novidade-verificada.md) | Busca na literatura: o que já existe, o que é nosso, e a correção do docs/15 |
+| **17** | [**17-lei-do-calibre.md**](17-lei-do-calibre.md) | **RESULTADO PRÓPRIO. A = β²σ²(ln T) exato; α não é observável sem calibração absoluta; lei de projeto L = Cε/(βσ(lnT))** |
+| **18** | [**18-protocolo-omega.md**](18-protocolo-omega.md) | **As cinco regras para não se enganar ao descobrir uma lei** |
+
+## Resultados próprios
+
+| # | Resultado | Evidência | O que é |
+|---|---|---|---|
+| 17 | **Lei do calibre** | `results/identifiability_law.json` — A_med/A_prev = 1,0000, CV 0,0%, n=36 | Forma fechada da curvatura do perfil de colapso, sem constante de ajuste; simetria α→α+s como razão da inobservabilidade de α; fórmula de projeto experimental |
+| 17 | **α é convenção, β é físico** | Planck 1% ruído: razão max/min 1,0000 (livre) vs 5979× (fixo); β com 84835× | Corolário do anterior; vale para qualquer lei de escala |
+| 15 | **Colapso sem forma conhecida** | `results/scaling_blind_test.json` — 12/12, erro máx 0,0011 | **Não é nosso** (Bhattacharjee-Seno 2001). Instrumento validado |
+| — | **Protocolo OMEGA** | docs/18 | Metodologia: controle negativo, modelo verdadeiro, calibre, identificabilidade, literatura |
 
 ## Convenções
 

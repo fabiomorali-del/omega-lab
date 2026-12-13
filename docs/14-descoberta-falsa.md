@@ -316,6 +316,49 @@ descoberta correta (H20+H22)  248/250   (99.2%)
 
 O que era 100% falso positivo virou 99,2% de descoberta legítima.
 
+## H23 — sigmoides, e o custo escondido no otimizador
+
+Mesmo raciocínio do H22 aplicado a `atan` e `tanh`: em vez de vetar, dar
+suporte. Família `y = c0 + c1·f(b·(x−x0))` com `f ∈ {tanh, atan}`.
+
+### Por que as duas juntas
+
+Medi o risco antes: uma família `tanh` sozinha ajusta `atan(1.5x)` com
+desvio de **2,1% da amplitude** — indistinguível com 1% de ruído. Adicionar
+só `tanh` trocaria um falso negativo por um falso positivo. Com as duas, a
+curvatura em log-log as separa.
+
+### Três otimizadores, dois falharam
+
+Este foi o custo real do H23, e não aparece em nenhuma métrica:
+
+```
+grade 60x21                     res = 0.0223   (ótimo real = 0.0121)
+grade + alternância por eixo    res = 0.0225   (trava no mesmo vale)
+grade + alternância 40x13       res = 0.0225
+least_squares conjunto (4 params)  correto
+```
+
+`b` e `x0` são **fortemente correlacionados** — a mesma curva se obtém com
+`b` maior e `x0` deslocado. Coordenada alternada não sai do vale porque
+mover um eixo sozinho piora o resíduo. Otimização conjunta anda na
+diagonal e resolve.
+
+Antes de achar isso eu quase concluí "a família sigmoide não funciona" —
+com chi² 2,5 a 5,6 e o BIC escolhendo `poly_decay`. **O modelo estava
+certo; o otimizador é que não achava o ótimo.**
+
+Depois do `least_squares` conjunto, 5 seeds × 4 leis:
+
+```
+tanh(1.5x)  tanh tanh tanh tanh tanh   chi2 = 1.03 0.79 1.11 0.93 1.02
+atan(1.5x)  atan atan atan atan atan   chi2 = 1.03 0.79 1.11 0.93 1.02
+tanh(0.8x)  tanh×5                     chi2 = 1.02 0.80 1.11 0.93 1.02
+atan(0.6x)  atan×5                     chi2 = 1.02 0.80 1.11 0.93 1.02
+```
+
+20/20 família correta, chi² todos em SATURATED.
+
 ## O que não foi medido
 
 - Taxa com ruído 0%, 5%, 10% (só 1% aqui).

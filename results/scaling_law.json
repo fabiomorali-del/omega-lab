@@ -1,0 +1,45 @@
+{
+  "planck_nu": {
+    "ok": true,
+    "alpha": 2.9988,
+    "beta": 1.0002,
+    "collapse_residual": 5.369467844788698e-05,
+    "residual_at_identity": 78.89362601990145,
+    "total_log_variance": 129.12518614728646,
+    "collapse_gain": 0.9999995841657228,
+    "improvement_vs_identity": 0.9999993194040995
+  },
+  "planck_lambda": {
+    "ok": true,
+    "alpha": -5.0025,
+    "beta": -0.9995,
+    "collapse_residual": 4.417489106963387e-05,
+    "residual_at_identity": 5.970207768667888,
+    "total_log_variance": 28.592581211281757,
+    "collapse_gain": 0.9999984550226249,
+    "improvement_vs_identity": 0.9999926007782675
+  },
+  "control_ruido_lognormal": {
+    "ok": true,
+    "alpha": -0.0235,
+    "beta": -0.2537,
+    "collapse_residual": 0.42536553824025464,
+    "residual_at_identity": 0.5810177459794929,
+    "total_log_variance": 0.9695261948825918,
+    "collapse_gain": 0.5612645223146696,
+    "improvement_vs_identity": 0.2678957894424312
+  },
+  "control_potencia_expoente_aleatorio": {
+    "ok": true,
+    "alpha": -1.7637,
+    "beta": -2.517,
+    "collapse_residual": 7.526275801068137,
+    "residual_at_identity": 27.857002368728747,
+    "total_log_variance": 28.57277287268341,
+    "collapse_gain": 0.7365927404174508,
+    "improvement_vs_identity": 0.7298246343433973
+  },
+  "wien_frequency_constant_measured": 57827382822.66067,
+  "wien_frequency_constant_theory": 58789257573.92454,
+  "wien_relative_error": 0.01636140327260233
+}

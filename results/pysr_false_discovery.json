@@ -4,142 +4,158 @@
   "n_points": 200,
   "in_library": {
     "n": 250,
-    "fit_returned_rate": 0.992,
-    "shape_recall": 0.992,
-    "family_hit_rate": 0.764,
-    "h20_recall": 0.8866396761133604,
-    "h2021_recall": 0.876,
-    "n_extrap": 247
+    "fit_returned_rate": 0.988,
+    "shape_recall": 0.988,
+    "family_hit_rate": 0.82,
+    "h20_recall": 0.889344262295082,
+    "h2021_recall": 0.868,
+    "n_extrap": 244
   },
   "out_library": {
     "n": 250,
-    "false_explain_rate": 0.608,
-    "false_discovery_rate": 0.276,
-    "h20_false_rate": 0.038461538461538464,
-    "h2021_false_rate": 0.02,
-    "n_extrap": 130
+    "false_explain_rate": 0.5,
+    "false_discovery_rate": 0.332,
+    "h20_false_rate": 0.02727272727272727,
+    "h2021_false_rate": 0.012,
+    "n_extrap": 110
   },
   "failures_in_sample": [
     {
-      "law": "(0.361+0.121*x^2)*exp(-0.514*x^2)",
+      "law": "(1.646+-0.206*x^2)*exp(-0.634*x^2)",
       "family": "poly_gauss",
       "expected": "poly_gauss",
-      "shape_dev": 0.001795
+      "shape_dev": 0.001911
     },
     {
-      "law": "2.356*x**-3.0",
+      "law": "(1.867+-0.407*x^2)*exp(-1.786*x^2)",
       "reason": "fit=None"
     },
     {
-      "law": "3.841*x**-3.0",
+      "law": "3.137*x**-3.0",
       "reason": "fit=None"
+    },
+    {
+      "law": "(0.739+-0.904*x^2)*exp(-0.434*x^2)",
+      "family": "poly_gauss",
+      "expected": "poly_gauss",
+      "shape_dev": 0.000423
+    },
+    {
+      "law": "(-1.308+0.682*x^2)*exp(-2.336*x^2)",
+      "reason": "fit=None"
+    },
+    {
+      "law": "(-0.196+-0.989*x^2)*exp(-0.595*x^2)",
+      "family": "poly_gauss",
+      "expected": "poly_gauss",
+      "shape_dev": 0.001466
     }
   ],
   "failures_out_sample": [
     {
-      "law": "tanh(2.061x)",
-      "family": "poly_decay",
-      "r2": 0.9997,
-      "chi2": 4.617,
-      "info": "UNDERFIT"
-    },
-    {
-      "law": "gauss deslocada dupla",
-      "family": "poly_gauss",
-      "r2": 0.9993,
-      "chi2": 2.858,
-      "info": "UNDERFIT"
-    },
-    {
-      "law": "atan(1.064x)",
-      "family": "poly_decay",
-      "r2": 0.9998,
-      "chi2": 2.23,
-      "info": "UNDERFIT"
-    },
-    {
-      "law": "atan(1.096x)",
-      "family": "poly_decay",
-      "r2": 0.9999,
-      "chi2": 2.065,
-      "info": "UNDERFIT"
-    },
-    {
-      "law": "exp(-0.3x)sin(1.478x)",
-      "family": "poly_gauss",
-      "r2": 0.9993,
-      "chi2": 6.693,
-      "info": "UNDERFIT"
-    },
-    {
-      "law": "exp(-0.3x)sin(0.893x)",
+      "law": "sin(x)/x",
       "family": "poly_gauss",
       "r2": 0.9999,
-      "chi2": 1.06,
+      "chi2": 0.963,
       "info": "SATURATED"
     },
     {
-      "law": "gauss deslocada dupla",
+      "law": "e^-0.5x cos(1.528x)+0.3x",
       "family": "poly_gauss",
-      "r2": 0.9991,
-      "chi2": 3.293,
-      "info": "UNDERFIT"
-    },
-    {
-      "law": "gauss deslocada dupla",
-      "family": "poly_gauss",
-      "r2": 0.9997,
-      "chi2": 1.408,
+      "r2": 0.9996,
+      "chi2": 0.975,
       "info": "SATURATED"
-    },
-    {
-      "law": "tanh(2.550x)",
-      "family": "poly_decay",
-      "r2": 0.9997,
-      "chi2": 4.89,
-      "info": "UNDERFIT"
-    },
-    {
-      "law": "atan(1.737x)",
-      "family": "poly_decay",
-      "r2": 0.9998,
-      "chi2": 2.883,
-      "info": "UNDERFIT"
     },
     {
       "law": "sin(x)/x",
       "family": "poly_gauss",
       "r2": 0.9999,
-      "chi2": 1.123,
+      "chi2": 1.057,
       "info": "SATURATED"
     },
     {
-      "law": "atan(0.748x)",
-      "family": "poly_decay",
-      "r2": 0.9998,
-      "chi2": 2.365,
-      "info": "UNDERFIT"
-    },
-    {
-      "law": "tanh(1.431x)",
-      "family": "poly_decay",
-      "r2": 0.9997,
-      "chi2": 4.036,
-      "info": "UNDERFIT"
-    },
-    {
-      "law": "tanh(1.283x)",
-      "family": "poly_decay",
-      "r2": 0.9998,
-      "chi2": 3.229,
+      "law": "gauss deslocada dupla",
+      "family": "poly_gauss",
+      "r2": 0.9981,
+      "chi2": 7.619,
       "info": "UNDERFIT"
     },
     {
       "law": "gauss deslocada dupla",
       "family": "poly_gauss",
       "r2": 0.9996,
-      "chi2": 1.591,
+      "chi2": 1.66,
       "info": "UNDERFIT"
+    },
+    {
+      "law": "e^-0.5x cos(0.936x)+0.3x",
+      "family": "poly_decay",
+      "r2": 0.9993,
+      "chi2": 0.995,
+      "info": "SATURATED"
+    },
+    {
+      "law": "sin(x)/x",
+      "family": "poly_decay",
+      "r2": 0.9999,
+      "chi2": 0.952,
+      "info": "SATURATED"
+    },
+    {
+      "law": "exp(-0.3x)sin(1.276x)",
+      "family": "poly_gauss",
+      "r2": 0.9999,
+      "chi2": 1.253,
+      "info": "SATURATED"
+    },
+    {
+      "law": "e^-0.5x cos(1.578x)+0.3x",
+      "family": "poly_gauss",
+      "r2": 0.9995,
+      "chi2": 0.975,
+      "info": "SATURATED"
+    },
+    {
+      "law": "gauss deslocada dupla",
+      "family": "poly_gauss",
+      "r2": 0.9997,
+      "chi2": 1.438,
+      "info": "SATURATED"
+    },
+    {
+      "law": "exp(-0.3x)sin(1.482x)",
+      "family": "poly_gauss",
+      "r2": 0.9994,
+      "chi2": 6.875,
+      "info": "UNDERFIT"
+    },
+    {
+      "law": "exp(-0.3x)sin(0.874x)",
+      "family": "poly_gauss",
+      "r2": 0.9999,
+      "chi2": 1.034,
+      "info": "SATURATED"
+    },
+    {
+      "law": "exp(-0.3x)sin(1.388x)",
+      "family": "poly_gauss",
+      "r2": 0.9998,
+      "chi2": 2.239,
+      "info": "UNDERFIT"
+    },
+    {
+      "law": "exp(-0.3x)sin(0.947x)",
+      "family": "poly_gauss",
+      "r2": 0.9999,
+      "chi2": 0.999,
+      "info": "SATURATED"
+    },
+    {
+      "law": "exp(-0.3x)sin(0.690x)",
+      "family": "poly_gauss",
+      "r2": 0.9999,
+      "chi2": 0.888,
+      "info": "SATURATED"
     }
   ]
 }

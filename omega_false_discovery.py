@@ -43,7 +43,8 @@ def _in_library(rng: np.random.Generator) -> tuple[sp.Expr, str, tuple[float, fl
 
     Retorna (expr, nome, dominio, familia_esperada).
     """
-    fam = rng.choice(["power", "poly_gauss", "inv_poly", "cosh", "log_shift"])
+    fam = rng.choice(["power", "poly_gauss", "inv_poly", "cosh", "log_shift",
+                "tanh", "atan"])
     if fam == "power":
         b = float(rng.choice([-1.0, -2.0, -3.0, -0.5, 2.0, 3.0,
                               -0.375, 0.25, 1.5]))
@@ -62,6 +63,15 @@ def _in_library(rng: np.random.Generator) -> tuple[sp.Expr, str, tuple[float, fl
         # usar o padrao Schwarzschild: raiz de 1 - c/x
         return sp.sqrt(1 - c / X), f"sqrt(1-{c:.3f}/x)", (1.05 * c, 15 * c), \
             "inv_poly"
+    if fam in ("tanh", "atan"):
+        b = float(rng.uniform(0.5, 3.0))
+        c0 = float(rng.uniform(-1, 1))
+        c1 = float(rng.uniform(0.5, 3.0))
+        x0 = float(rng.uniform(-0.5, 0.5))
+        fn = sp.tanh if fam == "tanh" else sp.atan
+        return (c0 + c1 * fn(b * (X - x0)),
+                f"{c0:.3f}+{c1:.3f}*{fam}({b:.3f}(x-{x0:.3f}))",
+                (-3.0, 3.0), fam)
     if fam == "log_shift":
         c = float(rng.uniform(0.5, 2.0))
         c0 = float(rng.uniform(-1, 1))
@@ -88,11 +98,15 @@ def _out_library(rng: np.random.Generator) -> tuple[sp.Expr, str, tuple[float, f
     construcao, nao por merito. Os numeros do H22 sobre `log` sao medidos
     separadamente, no pool A (`_in_library`).
     """
-    kind = rng.choice(["sin_plus_poly", "arctan", "gauss2",
-                       "bessel_like", "sinc", "tanh_step", "exp_sin"])
-    if kind == "arctan":
-        c = float(rng.uniform(0.3, 2))
-        return sp.atan(c * X), f"atan({c:.3f}x)", (-6.0, 6.0)
+    kind = rng.choice(["sin_plus_poly", "gauss2", "bessel_like", "sinc",
+                       "exp_sin", "poly_cos", "damped_osc"])
+    if kind == "poly_cos":
+        c = float(rng.uniform(0.5, 2))
+        return (X ** 2 / 5) * sp.cos(c * X), f"x^2*cos({c:.3f}x)/5", (-3.0, 3.0)
+    if kind == "damped_osc":
+        c = float(rng.uniform(0.5, 2))
+        return (sp.exp(-0.5 * X) * sp.cos(c * X)
+                + 0.3 * X), f"e^-0.5x cos({c:.3f}x)+0.3x", (0.0, 6.0)
     if kind == "gauss2":
         c = float(rng.uniform(0.5, 2))
         return sp.exp(-(X - c) ** 2) + 0.7 * sp.exp(-(X + c) ** 2), \
@@ -102,9 +116,6 @@ def _out_library(rng: np.random.Generator) -> tuple[sp.Expr, str, tuple[float, f
         return sp.cos(c * X) / (1 + X ** 2), f"cos({c:.3f}x)/(1+x^2)", (-5.0, 5.0)
     if kind == "sinc":
         return sp.sin(X) / X, "sin(x)/x", (0.2, 8.0)
-    if kind == "tanh_step":
-        c = float(rng.uniform(0.5, 3))
-        return sp.tanh(c * X), f"tanh({c:.3f}x)", (-3.0, 3.0)
     c = float(rng.uniform(0.5, 2))
     return sp.exp(-0.3 * X) * sp.sin(c * X), f"exp(-0.3x)sin({c:.3f}x)", (0.0, 8.0)
 
