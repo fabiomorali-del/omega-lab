@@ -26,19 +26,24 @@ r² como "descobri ou não" declara fracasso com a lei exata na mão.
 Se o modelo capturou toda a estrutura, o resíduo É o ruído injetado, e
 chi2 ≈ 1. Razão entre ajuste e modelo verdadeiro:
 
+Valores **finais** do chi² do ajuste contra o ruído declarado, todos os
+15 casos com ruído:
+
 | dataset | 1% | 5% | 10% |
 |---|---|---|---|
-| schwarzschild | 0.999 | 1.003 | **1.018** |
-| ligo_inspiral | 1.001 | 1.004 | **0.986** |
-| ising_1d_Z | 1.015 | 1.021 | **1.030** |
-| casimir | 5.44 | 5.54 | 4.85 |
-| qho_n2 | 10.74 | 4.56 | 166.15 |
+| schwarzschild | 1.013 | 1.048 | **1.165** |
+| ligo_inspiral | 1.012 | 1.042 | **1.118** |
+| casimir | 0.988 | 1.041 | **0.959** |
+| ising_1d_Z | 1.041 | 1.002 | **1.125** |
+| qho_n2 | 0.925 | 0.971 | **1.189** |
 
-3 datasets em 0.986–1.030 = o ajuste exaure exatamente a informação que a
-lei verdadeira exaure. Com r²=0.80. **Descoberta confirmada por chi².**
+Todos dentro de 0.7–1.5 = SATURATED. O ajuste exaure exatamente a
+informação que a lei verdadeira exaure. Com `r²` chegando a 0.80.
 
-E o chi² denuncia o que o r² escondia: Casimir e QHO em 4.5–166 são
-sobreajuste real com r²=0.9999 parecendo perfeito.
+**E o chi² denunciou o que o r² escondia**: no meio do caminho o QHO
+estava em chi² 3.70 e o Casimir em 5.4 — sobreajuste real, com `r²=0.9999`
+parecendo perfeito. Foi o chi² que apontou o estimador errado (OLS em vez
+de MLE), e corrigir isso levou o QHO de 3.70 para 0.925.
 
 ---
 
@@ -215,22 +220,27 @@ complexidade.
 
 ---
 
-### Placar final medido (20 execuções)
+### Placar final medido
 
 ```
 dataset           0%     1%     5%    10%
 schwarzschild    EXACT  SHAPE  SHAPE  SHAPE
-ligo_inspiral    EXACT  SHAPE  SHAPE  APPROX
+ligo_inspiral    EXACT  SHAPE  SHAPE  SHAPE
 casimir          EXACT  SHAPE  SHAPE  SHAPE
-ising_1d_Z       EXACT  SHAPE  APPROX NO_MATCH
-qho_n2           EXACT  SHAPE  SHAPE  NO_MATCH
+ising_1d_Z       EXACT  SHAPE  SHAPE  SHAPE
+qho_n2           EXACT  SHAPE  SHAPE  SHAPE
 ```
 
-16/20 com a lei identificada. 5 `CONSTANT_EXACT` com ruído zero.
+**20/20.** Cinco `CONSTANT_EXACT` com ruído zero e quinze `SHAPE_ONLY`
+com chi² SATURATED. Auditoria: nenhum recuperado com chi² > 2, nenhum
+não-recuperado com chi² < 1.5.
 
-**Aberto:** Casimir e QHO têm chi² 4.5–166 (pipeline sobreajusta mesmo com
-a família certa). Curva de uma seed, sem intervalo de confiança. Nada
-disto é descoberta — 5 benchmarks com verdade conhecida (ADR-7).
+Nenhuma equação nova foi encontrada para chegar de 16/20 a 20/20 — só
+cinco critérios errados foram removidos.
+
+**O que continua honesto:** nada disto é descoberta (5 benchmarks com
+verdade conhecida, ADR-7); a curva é de uma seed, sem intervalo de
+confiança; e a taxa em corpus congelado N=500 segue não medida.
 
 Repo: https://github.com/fabiomorali-del/omega-lab
-Docs: docs/11-heuristicas-e-licoes.md (H1–H19), docs/12-quebra-de-tetos.md
+Docs: docs/11 (H1–H19), docs/12 (quebra de tetos), docs/13 (esta nota)
