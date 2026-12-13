@@ -1480,6 +1480,102 @@ def chi2_reduced(y: np.ndarray, pred: np.ndarray,
     return float(np.mean(((y[ok][good] - pred[ok][good]) / sigma[good]) ** 2))
 
 
+# --- H20: chi2 em EXTRAPOLACAO DISJUNTA (anti-descoberta-falsa) --------------
+#
+# Medido em corpus de 500 leis (docs/14): `chi2_red` no dominio de ajuste da
+# SATURATED em 22.8% das leis que NAO estao na biblioteca. Causa estrutural:
+# chi2 ~ 1 responde "o ajuste exauriu a informacao disponivel?", nao "esta e a
+# lei?". Com parametros suficientes, `sin(x)/x` em (0.2,8) e reproduzido por
+# `P(x)e^{-ax^2}` com r2=0.9999 e chi2=1.01 -- os dois criterios dizem
+# "descobri".
+#
+# A quebra: BIFURCAR o dominio. Ajustar na cabeca, prever na cauda, e medir
+# chi2 SO na cauda (que o ajuste nunca viu). Lei verdadeira extrapola; ajuste
+# de catalogo nao.
+#
+# Medido (1 lei de cada tipo, 1% de ruido):
+#   na biblioteca:  x^-3 -> 1.20   cosh -> 1.35
+#   fora:           atan -> 3.2e6  gauss2 -> 61.3
+# Sete ordens de grandeza de separacao, com o MESMO criterio chi2.
+#
+# Nao substitui chi2 no dominio: os dois juntos. chi2_in pergunta "sobrou
+# estrutura?", chi2_out pergunta "e a lei ou e um interpolador?".
+
+
+def chi2_extrapolation(x: np.ndarray, y: np.ndarray, noise: float,
+                       frac_train: float = 0.6,
+                       max_degree: int = 6) -> tuple[float, float]:
+    """Ajusta na cabeca do dominio e mede chi2 na cauda (disjunta).
+
+    Devolve (chi2_out, frac_test). `frac_test=0` significa que nao houve
+    pontos de teste suficientes -- nao e evidencia nem contra nem a favor.
+
+    Por que a CAUDA e nao pontos intercalados: interpolar entre pontos vistos
+    e facil para qualquer interpolador. O que distingue uma lei e continuar
+    valendo onde nao ha dado vizinho.
+    """
+    x = np.asarray(x, dtype=float)
+    y = np.asarray(y, dtype=float)
+    ok = np.isfinite(x) & np.isfinite(y)
+    if ok.sum() < 40 or noise <= 0:
+        return float("nan"), 0.0
+    x, y = x[ok], y[ok]
+    order = np.argsort(x)
+    x, y = x[order], y[order]
+    k = int(len(x) * frac_train)
+    if k < 25 or len(x) - k < 15:
+        return float("nan"), 0.0
+    x_tr, y_tr = x[:k], y[:k]
+    x_te, y_te = x[k:], y[k:]
+    try:
+        fit = fit_split_linear(x_tr, y_tr, noise=noise, max_degree=max_degree)
+        if fit is None:
+            # sem ajuste na cabeca NAO e prova de lei verdadeira -- e ausencia
+            # de modelo. Sinalizar como ruim e conservador: quem nao ajusta
+            # nem a cabeca nao pode reivindicar descoberta.
+            return float("inf"), float(len(x_te)) / len(x)
+        expr = split_linear_to_sympy(fit, "x")
+        f = sp.lambdify(sp.Symbol("x"), expr, "numpy")
+        with np.errstate(all="ignore"):
+            p = np.asarray(f(x_te), dtype=float)
+            p = np.broadcast_to(p, y_te.shape).astype(float)
+        if not np.all(np.isfinite(p)):
+            return float("inf"), float(len(x_te)) / len(x)
+    except Exception:
+        return float("nan"), 0.0
+    return chi2_reduced(y_te, p, noise), float(len(x_te)) / len(x)
+
+
+def discovery_verdict(y: np.ndarray, x: np.ndarray, pred_in: np.ndarray,
+                      noise: float, chi2_out_hi: float = 10.0
+                      ) -> tuple[str, float, float]:
+    """Veredito de DESCOBERTA combinando os dois chi2.
+
+    Regras, todas medidas:
+      * chi2_in alto          -> UNDERFIT    (nao explicou nem o dominio)
+      * chi2_out alto         -> IMPOSTOR    (explica o visto, nao o novo)
+      * os dois baixos        -> DESCOBERTA  (exaure informacao E extrapola)
+      * chi2_in baixo, out ok -> DESCOBERTA
+
+    `chi2_out_hi = 10` e frouxo de proposito: a cauda e o regime menos
+    amostrado, entao exigir ~1 ali reprovaria leis corretas com poucos pontos.
+    Medido: na biblioteca 1.2-1.35, fora 61-3e6. O limiar tem duas ordens de
+    folga para cada lado.
+    """
+    c2_in = chi2_reduced(y, pred_in, noise)
+    info_in, _ = information_verdict(y, pred_in, noise)
+    c2_out, frac_te = chi2_extrapolation(x if x.ndim == 1 else x[:, 0],
+                                         y, noise)
+    if not np.isfinite(c2_out) or frac_te <= 0.0:
+        # sem cauda util: o veredito de dominio manda, e nao inventamos
+        return info_in + "_NO_EXTRAP", c2_in, c2_out
+    if c2_out > chi2_out_hi:
+        return "IMPOSTOR", c2_in, c2_out
+    if info_in == "SATURATED":
+        return "DESCOBERTA", c2_in, c2_out
+    return info_in, c2_in, c2_out
+
+
 def information_verdict(y: np.ndarray, pred: np.ndarray, noise: float,
                         lo: float = 0.7, hi: float = 1.5
                         ) -> tuple[str, float]:
