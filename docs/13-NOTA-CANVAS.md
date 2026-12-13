@@ -321,18 +321,59 @@ vetos em 140 potências, 10/12 pegos.
 *escolheu* a família `power`. Aplicado a todos, ele vetava `cosh`,
 `poly_gauss` e `inv_poly` — que não são potências por construção.
 
+### H22 — a resposta certa era representar, não vetar
+
+O H21 vetava log. Era remendo. A biblioteca simplesmente **não tinha
+família logarítmica** — o certo é saber representar:
+
+```
+log_shift:  y = c0 + c1·log(x + d)
+```
+
+Linear em `(c0, c1)` para `d` fixo — só o parâmetro não-linear precisa de
+busca 1D, mesma arquitetura da H16/H18.
+
+**Outro erro que quase repeti:** vi `d = 3.757` contra verdade 4.0, pensei
+"viés de 6%", apliquei ponderação pelo ruído (lição da H19e) — e **não
+mudou nada**. Medi 40 seeds:
+
+```
+c=0.5  media 0.5003  erro-padrão 0.0007   +0.4σ
+c=1.5  media 1.5060  erro-padrão 0.0043   +1.4σ
+c=4.0  media 4.0443  erro-padrão 0.0371   +1.2σ
+c=8.0  media 8.2817  erro-padrão 0.2246   +1.3σ
+```
+
+**Nenhum viés — é variância**, com causa identificável: a curvatura
+relativa de `log(x+d)` no domínio. `c=0.5` → 0,783; `c=8.0` → 0,027. Quando
+`c` é grande comparado ao domínio, `log(x+c)` é quase reta e `d` deixa de
+ser identificável. Não é defeito do estimador — **é o dado não contendo a
+informação**.
+
 ### Placar final honesto
 
+Cuidado metodológico: `log(x+c)` estava no pool B. Ao entrar na biblioteca,
+migrou para o pool A e o pool B foi redefinido **sem** log — senão o falso
+positivo cairia por construção.
+
 ```
-critério      falso positivo   recall   P(certa|aprovou) @30% prev.
-chi2_in            22.8%        98.0%           64.1%
-+H20                7.8%        83.6%           88.2%
-+H20+H21            2.4%        81.6%           93.6%
+                           recall   família   falso positivo
+chi2_in                     98.0%      —            22.8%
+só H20                      83.6%    67.2%           7.8%
++H21 (vetar log)            81.6%    67.2%           2.4%
++H22 (representar log)      87.6%    76.4%           2.0%   <- melhor nos 3
 ```
 
-**Do 22,8% para 2,4% — redução de 9,5× — custando 16 pontos de recall.**
-O primeiro passo custou 14 pontos e cortou 3×; o segundo custou 2 pontos e
-cortou outros 3×. O H21 é o melhor negócio dos dois.
+**A representação vence o veto nas três métricas.** Adicionar uma família
+custa busca (tempo) e devolve recall, acurácia de família e seletividade
+juntos. Vetar era remendo.
+
+E os 250 casos de log, diretamente: **250/250** escolhem a família certa,
+**248/250** são descoberta correta. O que era 100% falso positivo virou
+99,2% de descoberta legítima.
+
+De 22,8% para 2,0% de falso positivo **com o recall subindo** de 83,6%
+para 87,6%.
 
 ### Assinatura que vale registrar
 
