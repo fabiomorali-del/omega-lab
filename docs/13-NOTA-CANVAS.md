@@ -1,6 +1,6 @@
 # NOTA PARA O CANVAS — descobertas inovadoras (colar como nota no Maestri)
 
-## Título: 6 coisas que eu provei que NÃO existem
+## Título: 10 achados medidos — o que NÃO existe e como provei
 
 ---
 
@@ -158,7 +158,7 @@ Ordem correta de investigação:
 
 ---
 
-### 4. QUEBRA: `r2_extrapolation` mede o domínio, não a lei
+### 7. QUEBRA: `r2_extrapolation` mede o domínio, não a lei
 
 O filtro exigia `r2_extrapolation > 0.9` — "tem que generalizar fora da
 amostra". Parece rigor. É teto falso.
@@ -182,7 +182,7 @@ coisas e não separa nenhuma.**
 
 ---
 
-### 5. QUEBRA: OLS não é MLE quando há zero de alta multiplicidade
+### 8. QUEBRA: OLS não é MLE quando há zero de alta multiplicidade
 
 O QHO tem `(4x²−2)²`, com raiz dupla em `x = 1/√2`. Ali o erro relativo
 explode onde a função é pequena, e mínimos quadrados ordinários **não é o
@@ -208,7 +208,7 @@ precisa ser o mesmo modelo de ruído usado na verificação.
 
 ---
 
-### 6. ORDEM DE SELEÇÃO: duas ordenações competindo = a segunda ganha
+### 9. ORDEM DE SELEÇÃO: duas ordenações competindo = a segunda ganha
 
 O chi² colocou a lei exata em primeiro (`cx=9 chi2=1.165`), e o
 reordenamento por `SIMPLEST_OK` promoveu `exp(-97/(61r))` (chi2=2.61) para
@@ -220,7 +220,7 @@ complexidade.
 
 ---
 
-### 7. NÃO EXISTE: "chi² ≈ 1 significa que descobri a lei"
+### 10. NÃO EXISTE: "chi² ≈ 1 significa que descobri a lei"
 
 Esta é a mais importante e a que me custou mais honestidade.
 
