@@ -1,0 +1,27 @@
+{
+  "atual": {
+    "seed": 20261213,
+    "noise": 0.01,
+    "n_points": 200,
+    "pool": "atual",
+    "n_in": 120,
+    "n_out": 39,
+    "variants": {
+      "chi2_in": {
+        "recall": 0.9666666666666667,
+        "false_positive": 0.8205128205128205
+      },
+      "H20": {
+        "recall": 0.8416666666666667,
+        "false_positive": 0.1794871794871795
+      },
+      "H20+H21": {
+        "recall": 0.8416666666666667,
+        "false_positive": 0.1794871794871795
+      }
+    },
+    "false_positives_by_law": {
+      "sin": 7
+    }
+  }
+}

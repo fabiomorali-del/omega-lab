@@ -32,6 +32,17 @@ As variantes, todas aplicadas ao mesmo caso:
 `pool` controla quais familias o gerador usa, para que A/B seja possivel:
   "atual"  -- tanh/atan na biblioteca (estado de hoje)
   "antes"  -- tanh/atan FORA da biblioteca (estado do docs/13)
+
+AVISO MEDIDO -- leia antes de usar pool="antes"
+------------------------------------------------
+Esta comparacao NAO e valida contra a biblioteca de HOJE. `fit_split_linear`
+ja sabe representar `tanh` e `atan`, entao ao rodar o pool historico essas
+duas familias aparecem como "falso positivo" quando na verdade sao ACERTO.
+Medido: 47 de 56 falsos positivos do pool "antes" eram atan+tanh (docs/21).
+O numero nao mede o gate; mede a diferenca entre as bibliotecas.
+
+Um A/B honesto exigiria a biblioteca historica (sem tanh/atan) e nao existe
+mais no repo. Por isso o default e "atual" e o "antes" fica so como registro.
 """
 
 from __future__ import annotations
@@ -225,22 +236,26 @@ def decide(case, variant: str) -> bool:
     raise ValueError(variant)
 
 
-def run(n_per_pool=250, n_points=200, noise=0.01, seed=20261213,
-        pool="atual") -> dict:
+def run(n_per_pool=120, n_points=200, noise=0.01, seed=20261213,
+        pool="atual", progress=False) -> dict:
     rng = np.random.default_rng(seed)
     # CONGELA os casos: gera uma vez, guarda, roda todos os gates
     incases = []
-    for _ in range(n_per_pool):
+    for k in range(n_per_pool):
         e, nm, dom, _fam = gen_in_library(rng, pool)
         row = build_case(e, nm, dom, noise, rng, n_points)
         if row:
             incases.append(row)
+        if progress and (k + 1) % 25 == 0:
+            print(f"    pool A: {k + 1}/{n_per_pool}", flush=True)
     outc = []
-    for _ in range(n_per_pool):
+    for k in range(n_per_pool):
         e, nm, dom = gen_out_library(rng, pool)
         row = build_case(e, nm, dom, noise, rng, n_points)
         if row:
             outc.append(row)
+        if progress and (k + 1) % 25 == 0:
+            print(f"    pool B: {k + 1}/{n_per_pool}", flush=True)
     out = {"seed": seed, "noise": noise, "n_points": n_points, "pool": pool,
            "n_in": len(incases), "n_out": len(outc), "variants": {}}
     for v in ["chi2_in", "H20", "H20+H21"]:
@@ -262,8 +277,9 @@ def main():
     print("H28 — A/B com casos CONGELADOS (mesmos dados para todos os gates)")
     print("=" * 78)
     results = {}
-    for pool in ["antes", "atual"]:
-        r = run(pool=pool)
+    # so o pool atual e valido contra a biblioteca de hoje (ver docstring)
+    for pool in ["atual"]:
+        r = run(pool=pool, progress=True)
         results[pool] = r
         print(f"\npool = {pool}  (in={r['n_in']}, out={r['n_out']})")
         print(f"  {'gate':<14s} {'recall':>8s} {'falso positivo':>16s}")

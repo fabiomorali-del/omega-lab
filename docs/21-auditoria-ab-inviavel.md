@@ -43,6 +43,28 @@ dominado por `atan` (21) + `tanh` (26) + `sin` (9) — número **sem
 significado**, porque duas dessas três famílias são representáveis hoje. Foi
 código rodando corretamente sobre uma pergunta mal formulada.
 
+### Registro exato do que rodou e do que não rodou
+
+```
+$ timeout 900 python omega_frozen_ab.py
+...
+pool = antes  (in=250, out=115)
+  chi2_in   98.0%   88.7%
+  H20       82.8%   48.7%
+  H20+H21   82.8%   48.7%
+  falsos remanescentes por lei: {'sin': 9, 'atan': 21, 'tanh': 26}
+EXIT=124
+```
+
+`EXIT=124` é o `timeout` matando o processo. **O `pool=atual` nunca rodou** —
+o script gasta ~900 s só gerando e ajustando 250+250 casos no pool histórico.
+Não há resultado do pool atual nessa execução, e o 88,7% acima **não deve ser
+usado**: 47 dos 56 "falsos positivos" são `atan` e `tanh`, que hoje estão na
+biblioteca. Está registrado aqui para que ninguém cite esse número.
+
+O que sobreviveu veio de uma execução separada e menor (n=120/39, pool
+atual), abaixo.
+
 ## O resultado que sobreviveu
 
 Rodando os gates **sobre os mesmos casos congelados** (mesmos `x`, mesmos
