@@ -265,6 +265,39 @@ sobre o **resíduo relativo** é invariante a essas três coisas.
 
 ---
 
+## Armadilha de diagnóstico: `signal 15` não é crash
+
+Duas vezes nesta sessão o nível `confirm` do PySR "crashou" com um stack trace
+do Julia terminando em `Allocations: 1447546263` e uma parede de
+`unknown function (ip: ...)`. Parece falha de memória ou bug do Julia.
+
+Não é. A primeira linha do trace diz:
+
+```
+[506642] signal 15: Terminado
+```
+
+`signal 15` é **SIGTERM** — o `timeout` do shell matando o processo. O Julia
+imprime o trace da pilha inteira ao ser terminado, e isso se parece com crash.
+O número de alocações no final também engana: é acumulado, não residente.
+
+**Regra.** Antes de diagnosticar crash, ler a primeira linha do trace e checar
+`free -h`. Se a memória está folgada e há `signal 15`, o problema é o orçamento
+de tempo do comando, não o código.
+
+### Orçamento medido
+
+| Nível | `niterations` | `populations` | `population_size` | 1 dataset |
+|---|---|---|---|---|
+| screening | 30 | 8 | 200 | ~8–30 s |
+| confirm | 100 | 16 | 1000 | > 10 min |
+
+O `confirm` é ~20x o screening em operações. Rodar os 20 experimentos em
+`confirm` é inviável nesta máquina dentro de um turno; é trabalho para job
+noturno ou GPU.
+
+---
+
 ## Lição de método
 
 Três vezes nesta sessão a correção de um bug **revelou outro bug escondido
