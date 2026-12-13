@@ -1,6 +1,6 @@
 # NOTA PARA O CANVAS — descobertas inovadoras (colar como nota no Maestri)
 
-## Título: O r² era um teto falso — 5 quebras medidas
+## Título: 6 coisas que eu provei que NÃO existem
 
 ---
 
@@ -220,6 +220,91 @@ complexidade.
 
 ---
 
+### 7. NÃO EXISTE: "chi² ≈ 1 significa que descobri a lei"
+
+Esta é a mais importante e a que me custou mais honestidade.
+
+O `chi2_red ≈ 1` foi a métrica que elegi como o teste honesto — não satura,
+não depende de escala, não depende do domínio. Tudo verdade. E ela tem um
+defeito estrutural que eu não tinha separado: **não testa se a lei está
+certa, testa se o resíduo cabe no ruído declarado.**
+
+Medi em 500 leis congeladas. 250 delas estão na biblioteca de famílias;
+250 **não estão** (`sin(x)/x`, gaussianas duplas deslocadas, `atan`,
+`log(x+c)`, `tanh`, `e^{-0.3x}sin(cx)`):
+
+```
+                          resultado
+lei na biblioteca
+  forma achada correta     98.0%
+  família exata (BIC)      67.2%
+
+lei FORA da biblioteca
+  devolve algum ajuste     68.0%
+  chi2_in SATURATED        22.8%   <- descoberta falsa declarada
+  r2 desses falsos         0.9995 – 1.0000
+```
+
+`sin(x)/x` no domínio `(0.2, 8)` é reproduzido por `P(x)·e^{-ax²}` com
+`r² = 0.9999` e `chi² = 1.01`. Os dois critérios dizem "descobri". A lei
+não está na biblioteca.
+
+**Formalizando:** `chi² ≈ 1` é condição **necessária**, nunca suficiente.
+
+## A correção: H20 — medir chi² onde não há dado
+
+Bifurcar o domínio. Ordenar por `x`, ajustar nos primeiros 60%, prever nos
+últimos 40% que o ajuste **nunca viu**, e medir chi² só na cauda.
+
+Uma lei verdadeira continua valendo fora da faixa onde foi ajustada. Um
+interpolador de catálogo acerta o trecho visto e diverge na cauda.
+
+```
+                     chi2_in    chi2_OUT
+na biblioteca
+  x^-3                 1.14        1.20
+  cosh                 0.94        1.35
+fora da biblioteca
+  atan(1.0x)           2.49      3.2e6
+  gaussiana dupla      1.54        61.3
+```
+
+**Sete ordens de grandeza de separação, com o mesmo critério chi².** Só
+muda onde ele é medido.
+
+### Resultado nos 500 casos
+
+```
+falso positivo   22.8%  ->   7.8%   (sobre quem H20 opinou)
+                          ->   4.8%   (sobre os 250; H20 calou em 39%)
+recall de forma  98.0%  ->  83.6%   (o preço)
+```
+
+**O trade-off é real e não é de graça.** H20 troca recall por precisão. E é
+a troca certa, porque anunciar uma lei que não existe custa mais que deixar
+de anunciar uma que existe — num projeto cujo produto é afirmação de
+descoberta.
+
+### A conta de Bayes
+
+```
+prevalência de leis "na biblioteca"   P(lei certa | H20 aprovou)
+        30%                                    88.2%
+        50%                                    94.6%
+        70%                                    97.6%
+```
+
+O chi²_in sozinho dava **64%** no cenário de 30%. H20 sobe para 88%.
+
+### Achado separado: a família não é identificável
+
+BIC escolhe a família errada em **1/3** dos casos, mas a forma sai certa em
+98%. Famílias diferentes se aproximam bem no domínio amostrado. **O rótulo
+"família" não é identificável a partir dos dados nessa resolução** — vale
+mais reportar a forma.
+
+---
+
 ### Placar final medido
 
 ```
@@ -236,7 +321,18 @@ com chi² SATURATED. Auditoria: nenhum recuperado com chi² > 2, nenhum
 não-recuperado com chi² < 1.5.
 
 Nenhuma equação nova foi encontrada para chegar de 16/20 a 20/20 — só
-cinco critérios errados foram removidos.
+critérios errados foram removidos.
+
+**Mas o 20/20 era incompleto**: media recall sem reportar precisão. O
+número honesto, medido em 500 leis congeladas, é:
+
+```
+recall de forma        98%    leis que ESTAO na biblioteca
+falso positivo        4.8%    leis que NAO estao, declaradas descobertas
+familia identificavel  67%    BIC erra 1/3
+```
+
+Uma métrica de acerto sem a de erro não é resultado, é propaganda.
 
 **O que continua honesto:** nada disto é descoberta (5 benchmarks com
 verdade conhecida, ADR-7); a curva é de uma seed, sem intervalo de
