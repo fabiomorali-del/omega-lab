@@ -21,13 +21,17 @@ Mapa da documentação. Cada documento registra **aprendizado validado**, com da
 | 15 | [15-leis-de-escala.md](15-leis-de-escala.md) | H24: descobrir expoentes de colapso sem saber a forma da lei. **Ver docs/16: não é novo** |
 | 16 | [16-novidade-verificada.md](16-novidade-verificada.md) | Busca na literatura: o que já existe, o que é nosso, e a correção do docs/15 |
 | **17** | [**17-lei-do-calibre.md**](17-lei-do-calibre.md) | **RESULTADO PRÓPRIO. A = β²σ²(ln T) exato; α não é observável sem calibração absoluta; lei de projeto L = Cε/(βσ(lnT))** |
-| **18** | [**18-protocolo-omega.md**](18-protocolo-omega.md) | **As cinco regras para não se enganar ao descobrir uma lei** |
+| **18** | [**18-protocolo-omega.md**](18-protocolo-omega.md) | **As seis regras para não se enganar ao descobrir uma lei** |
+| 19 | [19-superposicao-espaco-tangente.md](19-superposicao-espaco-tangente.md) | H29: superposição no espaço tangente — **hipótese principal derrubada pela medição** |
+| **20** | [**20-espectro-do-colapso.md**](20-espectro-do-colapso.md) | **RESULTADO PRÓPRIO. O resíduo é uma matriz, não um escalar: modo dominante = (D−⟨D⟩)[log g], |cos|=1,00000; assinatura de qual expoente errou** |
 
 ## Resultados próprios
 
 | # | Resultado | Evidência | O que é |
 |---|---|---|---|
 | 17 | **Lei do calibre** | `results/identifiability_law.json` — A_med/A_prev = 1,0000, CV 0,0%, n=36 | Forma fechada da curvatura do perfil de colapso, sem constante de ajuste; simetria α→α+s como razão da inobservabilidade de α; fórmula de projeto experimental |
+| 20 | **Espectro do colapso** | `results/collapse_spectrum.json` — P1 \|cos\|=1,00000; P2 0,99977; P3 expoente 1,958; P4 σ₂/σ₁=3,6e-4 | Decomposição do resíduo em modos; lei analítica do modo via operador de dilatação; diagnóstico de qual parâmetro errou (α→nada, β→um modo) |
+| 19 | **Superposição (derrubada)** | `results/tangent_space.json` | Hipótese testada e refutada; sobra a decomposição observável/nula — registrada como falha |
 | 17 | **α é convenção, β é físico** | Planck 1% ruído: razão max/min 1,0000 (livre) vs 5979× (fixo); β com 84835× | Corolário do anterior; vale para qualquer lei de escala |
 | 15 | **Colapso sem forma conhecida** | `results/scaling_blind_test.json` — 12/12, erro máx 0,0011 | **Não é nosso** (Bhattacharjee-Seno 2001). Instrumento validado |
 | — | **Protocolo OMEGA** | docs/18 | Metodologia: controle negativo, modelo verdadeiro, calibre, identificabilidade, literatura |

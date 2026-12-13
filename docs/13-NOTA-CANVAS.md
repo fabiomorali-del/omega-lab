@@ -350,6 +350,17 @@ relativa de `log(x+d)` no domínio. `c=0.5` → 0,783; `c=8.0` → 0,027. Quando
 ser identificável. Não é defeito do estimador — **é o dado não contendo a
 informação**.
 
+### NOTA POSTERIOR (ver docs/21)
+
+As quatro linhas abaixo foram medidas em rodadas **diferentes**, com
+bibliotecas e pools **diferentes** — o que o próprio texto abaixo reconhece
+ao avisar que o pool B foi redefinido. A consequência, medida depois: os
+números **não são comparáveis entre si** como se cada linha mudasse só o
+gate. Em particular, o H21 é específico para a família `power` e não é um
+gate reutilizável: numa rodada com casos congelados ele moveu 17,9% → 17,9%
+(zero), porque o resíduo atual não passa por `power`. O H20 é o que carrega o
+ganho (82,1% → 17,9%).
+
 ### Placar final honesto
 
 Cuidado metodológico: `log(x+c)` estava no pool B. Ao entrar na biblioteca,

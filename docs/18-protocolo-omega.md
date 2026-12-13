@@ -53,7 +53,35 @@ muda sob uma simetria dos dados não é uma medida.
 Preço pago: `α → α+s, g → u^(−s)g` deixa os dados idênticos (2,2e-16). α é
 convenção; β é físico.
 
-## O teste de aceitação em cinco perguntas
+### R6 — A conclusão tem de ser RECALCULADA a partir da tabela impressa
+
+Não escrever a frase final do script a partir do que se esperava. Se a
+conclusão não for derivável por código dos números impressos acima dela, o
+script está mentindo — e nada falha, o que a torna a falha mais perigosa de
+todas.
+
+Preço pago: no `omega_superposition.py` eu escrevi *"resíduos iguais ao 4º
+dígito"* imediatamente abaixo de uma tabela que mostrava `9,06e-07` e
+`5,23e+00`. A conclusão estava no texto, não nos números. Corrigido em
+`docs/19`, e a sentença foi substituída por código que calcula a razão e a
+imprime.
+
+Regra operacional: toda afirmação numérica no fim de um script vem de
+`print()` calculado sobre as variáveis, nunca de string literal.
+
+### R8 — Avalie um gate só com casos E biblioteca congelados
+
+Se a biblioteca de famílias muda entre duas rodadas, o número medido não é
+do gate: é da diferença entre as bibliotecas. "Falso positivo" e "ainda não
+sei representar" são coisas distintas, e olhar a mesma tabela confunde as
+duas.
+
+Preço pago: um A/B do falso positivo deu 88,7% de "falso positivo" no pool
+histórico, dos quais 47 de 56 eram `tanh`/`atan` — famílias que hoje **estão**
+na biblioteca. O número estava medindo a evolução da biblioteca, não o gate.
+Registrado em `docs/21`.
+
+## O teste de aceitação em seis perguntas
 
 Antes de escrever "descobrimos":
 
@@ -66,6 +94,8 @@ Antes de escrever "descobrimos":
 4. **Identificabilidade**: qual a faixa que o dado não separa? É menor que
    os decimais que vou reportar?
 5. **Literatura**: procurei? O que achei? O que sobrou de nosso?
+6. **A conclusão é derivável?**: recalcule a frase final por código a partir
+   da tabela. Se não fechar, a frase está errada — não os números.
 
 Se qualquer resposta for desconfortável, o resultado não está pronto. Se
 todas forem, ele ainda pode estar errado — mas o erro não será por
