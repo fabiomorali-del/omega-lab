@@ -24,12 +24,16 @@ Mapa da documentação. Cada documento registra **aprendizado validado**, com da
 | **18** | [**18-protocolo-omega.md**](18-protocolo-omega.md) | **As seis regras para não se enganar ao descobrir uma lei** |
 | 19 | [19-superposicao-espaco-tangente.md](19-superposicao-espaco-tangente.md) | H29: superposição no espaço tangente — **hipótese principal derrubada pela medição** |
 | **20** | [**20-espectro-do-colapso.md**](20-espectro-do-colapso.md) | **RESULTADO PRÓPRIO. O resíduo é uma matriz, não um escalar: modo dominante = (D−⟨D⟩)[log g], |cos|=1,00000; assinatura de qual expoente errou** |
+| **22** | [**22-espectro-instrumento.md**](22-espectro-instrumento.md) | **RESULTADO PRÓPRIO. O espectro vira INSTRUMENTO: mede β por curva. Dᵢⱼ é linear em βᵢ·lnTᵢ; 1 inclinação vs 2 separa duas leis por 4 ordens de grandeza (1,7× vs 24.287×); detecta minoria de 1 curva em 10 com 0 falsos positivos** |
+| 21 | [21-auditoria-ab-inviavel.md](21-auditoria-ab-inviavel.md) | Auditoria do placar H20/H21 — o A/B é **inviável**; H21 é inócuo fora da família `power` |
+| 19 | [19-superposicao-espaco-tangente.md](19-superposicao-espaco-tangente.md) | H29: superposição no espaço tangente — **derrubada pela medição** |
 
 ## Resultados próprios
 
 | # | Resultado | Evidência | O que é |
 |---|---|---|---|
 | 17 | **Lei do calibre** | `results/identifiability_law.json` — A_med/A_prev = 1,0000, CV 0,0%, n=36 | Forma fechada da curvatura do perfil de colapso, sem constante de ajuste; simetria α→α+s como razão da inobservabilidade de α; fórmula de projeto experimental |
+| 22 | **Espectro = instrumento** | `results/shape_diagnosis.json` — sanidade resíduo 9,1e-5; P5 2,2×; P6 19.733×; P7 24.287×; P8 4/4 exatos fp=0; P9 1,7× | β por curva via deslocamento em log u; gauge de z (só diferenças observáveis); detector de 2 leis com separação de 4 ordens |
 | 20 | **Espectro do colapso** | `results/collapse_spectrum.json` — P1 \|cos\|=1,00000; P2 0,99977; P3 expoente 1,958; P4 σ₂/σ₁=3,6e-4 | Decomposição do resíduo em modos; lei analítica do modo via operador de dilatação; diagnóstico de qual parâmetro errou (α→nada, β→um modo) |
 | 19 | **Superposição (derrubada)** | `results/tangent_space.json` | Hipótese testada e refutada; sobra a decomposição observável/nula — registrada como falha |
 | 17 | **α é convenção, β é físico** | Planck 1% ruído: razão max/min 1,0000 (livre) vs 5979× (fixo); β com 84835× | Corolário do anterior; vale para qualquer lei de escala |

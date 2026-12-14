@@ -81,6 +81,26 @@ histórico, dos quais 47 de 56 eram `tanh`/`atan` — famílias que hoje **estã
 na biblioteca. O número estava medindo a evolução da biblioteca, não o gate.
 Registrado em `docs/21`.
 
+### R9 — Compare partições, não rótulos
+
+Rotular grupos como 0/1 é arbitrário, e um empate (5-5) não tem minoria.
+Comparar `labels == [0]*5+[1]*5` dá **falso negativo** mesmo quando a partição
+está exatamente certa. Compare a partição: existe bijeção entre os rótulos
+estimados e os verdadeiros?
+
+Preço pago: P6 apareceu como "NAO confirmada" com a partição correta, só
+porque o estimador rotulou o grupo oposto como 0.
+
+### R10 — Elemento invariante ao parâmetro testado sai da classificação
+
+Se $\ln T_i = 0$, então $z_i = \beta_i \ln T_i = c$: a curva é **invariante**
+ao valor de $\beta_i$ e não pode ser classificada. Atribuí-la ao "grupo mais
+próximo" infla o placar: medi um falso positivo disfarçado de acerto em P8
+porque a curva $T=1$ caía sempre no grupo das diferentes.
+
+Marque tais casos como indecidíveis (`-1`) e exclua-os do numerador **e** do
+denominador.
+
 ## O teste de aceitação em seis perguntas
 
 Antes de escrever "descobrimos":

@@ -135,8 +135,14 @@ curva média, o objeto está medindo a tendência comum, não a discordância.
 * P2 mediu $\lvert\cos\rvert = 0,99977$, não 1,00000 — há um resíduo de 2e-4
   que provavelmente é o termo $O(\delta\beta^2)$; não isolei.
 * O "dicionário" foi demonstrado com $\alpha$ e $\beta$; **não** foi
-  demonstrado para erro de *forma* (o caso que importa para `polynomial_gauss`
-  vs `square_exp` no projeto). É o próximo teste e é o que dá valor prático.
+  demonstrado para erro de *forma*.
+
+  **CORREÇÃO (registro honesto):** eu tinha escrito aqui `polynomial_gauss` e
+  `square_exp` como famílias "do projeto". **Nenhuma das duas existia** — eu as
+  inventei. As famílias reais (`omega_false_discovery.py::_in_library`) são
+  `power, poly_gauss, inv_poly, cosh, log_shift, tanh, atan`. O `poly_gauss` é
+  real e foi usado no `docs/22`; `square_exp` não existe em lugar nenhum.
+  A continuação prática está em `docs/22`.
 * Nada disto é superposição quântica. É análise espectral de primeira ordem.
 
 ## §5 — Busca de novidade (e o vizinho mais próximo, que existe)
