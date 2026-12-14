@@ -156,6 +156,31 @@ lo = max_T(L_min) ... hi = min_T(L_max)   # faixa comum de x
 se hi <= lo: a janela não permite colapso — alargue dT ou reduza L_max
 ```
 
+### R15 — Nunca teste um detector com dados sintéticos sem ruído
+
+Medido: com $\Deltaeta = 0$ (uma lei só) e ruído **zero**, o detector de duas
+leis reporta duas leis em **100%** dos casos (forma `exp`). Com um fio de ruído
+($10^{-4}$) o falso positivo cai a **0%**.
+
+Mecanismo: sem ruído, o modelo de um grupo deixa resíduo de discretização e o
+de dois grupos tem liberdade para zerar esse resíduo repartindo as curvas.
+Dois grupos sempre podem reproduzir melhor qualquer conjunto finito. O ruído
+real impõe um piso que nenhuma partição remove, e é esse piso que faz o
+critério discriminar.
+
+Corolário: desempenho medido em dados sem ruído **não prediz** desempenho em
+dados reais — pode ser o oposto.
+
+### R16 — Um par de casos não é uma lei de discriminação
+
+O `docs/22` afirmou "o ganho é o discriminante" a partir de UM par (gradiente
+1,7× vs duas populações $10^4	imes$). Varrendo $\Deltaeta$ e ruído em 288
+execuções, as distribuições **se sobrepõem**: duas leis com ganho 1,09×,
+uma lei com ganho até 2,13×.
+
+Antes de chamar um número de discriminante, varra a família inteira de casos
+e mostre as duas distribuições lado a lado.
+
 ## O teste de aceitação em seis perguntas
 
 Antes de escrever "descobrimos":

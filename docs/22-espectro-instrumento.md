@@ -74,6 +74,25 @@ $\beta$ com 4 casas certas, para três formas de $g$ (`exp`, `poly_gauss`,
 heterogeneidade real dá $>10^4\times$. A separação é de quase **quatro ordens
 de grandeza**, e por isso o teste decide sem limiar arbitrário.
 
+> **CORREÇÃO POSTERIOR (`docs/24`) — esta afirmação está ERRADA como
+> generalização.** Medi 288 execuções varrendo a separação $\Delta\beta$ de 0
+> a 0,6 e o ruído de 0 a 0,5%:
+>
+> ```
+> uma lei  : ganho máximo = 2,13x   (n=32)
+> duas leis: ganho mínimo = 1,09x   (n=235)
+> ```
+>
+> As distribuições **se sobrepõem**. Existem casos de duas leis genuínas com
+> ganho 1,09×, abaixo do máximo de uma lei só. O 1,7× vs $10^4\times$ acima é
+> um **par específico** que eu escolhi, não uma lei. Não use limiar de ganho
+> como discriminante. O que vale é a partição estável + erro nas inclinações,
+> e o limite de detecção depende de forma e ruído conforme `docs/24` P18.
+>
+> Outro achado do `docs/24`: com **ruído zero** o detector dá **100% de falso
+> positivo** na forma `exp` (uma lei vista como duas). Ruído real baixa o
+> falso positivo a zero. Dados sintéticos sem ruído são o pior banco de teste.
+
 **P8 é o resultado com valor prático:** com uma única curva fora da lei, o
 ganho é $1{,}17\times10^6$ e ela é apontada corretamente.
 
