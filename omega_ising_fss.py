@@ -230,6 +230,41 @@ def fit_fss(sizes, temps, M, tc0=2.2, b0=0.12, nu0=1.0):
     return res.x, float(res.fun)
 
 
+def _b_pair_iso(sizes, temps, M, tc, nu):
+    """b pelos log-razoes PAR A PAR em x comum, com tc e nu FIXADOS.
+
+    Evita a otimizacao conjunta de 3 parametros, que medi mal condicionada:
+    no dado de Ising ela deu beta/nu=0.078 (37% de erro) enquanto isto deu
+    0.1176 (6%).
+    """
+    curves = []
+    for i, L in enumerate(sizes):
+        x = (np.asarray(temps, float) - tc) * L ** (1.0 / nu)
+        y = np.asarray(M[i], float)
+        ok = np.isfinite(x) & np.isfinite(y) & (y > 0)
+        if ok.sum() < 4:
+            continue
+        o = np.argsort(x[ok])
+        curves.append((L, x[ok][o], np.log(y[ok][o])))
+    if len(curves) < 2:
+        return np.nan, np.inf
+    lo = max(c[1][0] for c in curves)
+    hi = min(c[1][-1] for c in curves)
+    if not (np.isfinite(lo) and np.isfinite(hi)) or hi <= lo:
+        return np.nan, np.inf
+    grid = np.linspace(lo, hi, 40)
+    Y = [(c[0], np.interp(grid, c[1], c[2])) for c in curves]
+    num = den = 0.0
+    for a in range(len(Y)):
+        for b_ in range(a + 1, len(Y)):
+            lo_, hi_ = Y[a], Y[b_]
+            D = lo_[1] - hi_[1]
+            g = math.log(lo_[0] / hi_[0])
+            num += g * (-float(np.mean(D)))
+            den += g * g
+    return (num / den if den else np.nan), 0.0
+
+
 def _slope_at_tc(M, sizes, tc, ln_lo=0.0):
     """Placeholder de diagnostico: devolve tc (a funcao real e fit_fss)."""
     return tc
@@ -370,6 +405,59 @@ def main():
     print("    -> P13 " + ("CONFIRMADA" if ok13 else "NAO confirmada")
           + ": o instrumento distingue classes de universalidade,")
     print("       mas o Potts-3 tem barra de erro ~10x maior que o Ising.")
+
+    # ---- P14: o que sobreviveu ao teste de robustez -----------------------
+    # Duas hipoteses minhas MORRERAM aqui e estao registradas em docs/23:
+    #  (a) "a variancia do residuo e cega a b por construcao" -- FALSA: com
+    #      modelo exato o estimador devolve b=0.1250 exato.
+    #  (b) "a janela otima cresce com o ruido" -- NAO ROBUSTA: muda com npts
+    #      e com nrep. So reporto o que se sustenta.
+    # O que se sustenta: (i) existe um piso de dT abaixo do qual o residuo e
+    # inf (falta sobreposicao em x); (ii) o ajuste CONJUNTO de 3 parametros e
+    # o elo fraco -- fixando Tc e nu, os log-razoes par a par recuperam b.
+    print("\n[P14] por que o colapso de 3 parametros erra")
+    Ls14 = np.array([8, 12, 16, 24, 32], float)
+    sigma14 = 0.01
+    print(f"      modelo FSS exato + {100 * sigma14:.0f}% de ruido,"
+          f" 20 replicas, Tc/nu fixados")
+
+    def _f14(x):
+        return 1.0 / (1.0 + np.exp(-np.clip(x, -60, 60)))
+
+    print(f"      {'dT':>6}{'npts':>6}{'erro b':>10}{'residuo':>10}")
+    for dT in (0.04, 0.08, 0.12, 0.24):
+        for npts in (12, 24):
+            errs, ninf = [], 0
+            for S in range(20):
+                Ts14 = np.linspace(2.02, 2.0 + dT, npts)
+                M14 = np.array([[L ** (-0.125) * _f14((T - 2.0) * L)
+                                 for T in Ts14] for L in Ls14])
+                M14 = M14 * np.exp(np.random.default_rng(900 + S).normal(
+                    0, sigma14, M14.shape))
+                bb, _ = _b_pair_iso(Ls14, Ts14, M14, 2.0, 1.0)
+                if np.isfinite(bb):
+                    errs.append(abs(bb - 0.125) / 0.125)
+                else:
+                    ninf += 1
+            if errs:
+                print(f"      {dT:6.2f}{npts:6d}{100 * np.mean(errs):9.1f}%"
+                      f"{ninf:9d}/{20}")
+            else:
+                print(f"      {dT:6.2f}{npts:6d}{'inf':>10}{ninf:9d}/{20}")
+    print("      -> dT pequeno: residuo inf (sem sobreposicao em x=(T-Tc)L).")
+    print("      -> acima do piso, mais pontos na janela = menos erro.")
+
+    Ts14b = np.array([2.18, 2.215, 2.235, 2.25, 2.26, 2.265])
+    M14b = np.array([[metropolis(L, T, 5000, 1500,
+                                 seed=int(7100 + 13 * L + 100 * T))[0]
+                      for T in Ts14b] for L in [16, 24, 32, 48]])
+    bb14, _ = _b_pair_iso(np.array([16, 24, 32, 48], float), Ts14b, M14b,
+                          TC_EXACT, 1.0)
+    print(f"      no dado de MC, b_pair={bb14:.4f} vs teoria +0.1250"
+          f" (erro {abs(bb14 - 0.125):.4f}),")
+    print(f"      enquanto o ajuste CONJUNTO de 3 parametros deu 0.078"
+          f" (erro 0.047 = 37%).")
+
 
     # ---- controle: sem colapso se eu ignorar a escala de L ---------------
     print("\n[CONTROLE] sem FSS (b=0, nu=infinito) o residuo deve ser MAIOR:")

@@ -138,6 +138,24 @@ O critério da janela de tamanhos não é "o maior que o host aguenta", é "o
 maior em que a amostra ainda descorrelacionou". Varra a série de $L$ e olhe
 a convergência do expoente; descarte o topo da série se ele não estabiliza.
 
+### R14 — Antes de ajustar um colapso, verifique a SOBREPOSIÇÃO
+
+O resíduo de colapso exige que as faixas da variável de escala
+$x = (T-T_c)L^{1/\nu}$ das diferentes redes se cruzem. Se não se cruzam, o
+resíduo é `inf` — e `nan`/`inf` disfarçado de "ajuste ruim" esconde um erro de
+desenho, não de modelo.
+
+Medido: com $L = 8..32$ e janela de $T$ de meia-largura $dT \le 0{,}08$ em
+torno de $T_c$, **20 de 20 réplicas deram `inf`**. Em $dT = 0{,}12$ a mesma
+configuração funciona e dá erro de 2–4%.
+
+Checagem de uma linha, antes de qualquer ajuste:
+
+```
+lo = max_T(L_min) ... hi = min_T(L_max)   # faixa comum de x
+se hi <= lo: a janela não permite colapso — alargue dT ou reduza L_max
+```
+
 ## O teste de aceitação em seis perguntas
 
 Antes de escrever "descobrimos":

@@ -157,6 +157,81 @@ precisão"). Mais rede grande com amostra correlacionada é pior que menos rede
 pequena descorrelacionada. O critério não é o tamanho máximo, é o tamanho
 máximo **em que a amostra descorrelacionou**.
 
+## P14 — por que o colapso de 2 parâmetros erra, e a lei que corrige
+
+O `docs/23` acima mediu: colapso conjunto erra $\beta/\nu$ em 37%, caminho
+direto acerta 1,2%. Não deixei isso como observação — derivei e testei a causa.
+
+**Primeira hipótese, REFUTADA por medição.** Apostei que a variância do
+resíduo, $\mathrm{Var}_i[\log M_i + b\log L_i]$, seria cega a $b$ por
+construção. Testei com modelo FSS sintético **exato** ($M = L^{-b}f(x)$, sem
+ruído): o estimador devolveu $b = 0{,}1250$ com $b_{\text{verdade}} = 0{,}125$.
+A hipótese estava errada; o estimador enxerga $b$ sim. Registro o erro.
+
+**A causa real, medida em duas frentes:**
+
+1. Num modelo exato, o ajuste conjunto recupera a verdade
+   ($T_c = 2{,}0003$, $b = 0{,}1254$, $\nu = 1{,}022$).
+   Com **1% de ruído** já desanda: $b = 0{,}1152$, $\nu = 2{,}056$.
+2. O resíduo exige que as faixas de $x = (T-T_c)L^{1/\nu}$ das diferentes
+   redes **se sobreponham**. Medido:
+
+```
+janela dT=0.05, L=8..32:  x cobre [0.64, 0.40]  ->  VAZIA  -> residuo = inf
+janela dT=0.40, L=8..32:  x cobre [0.64, 3.20]  ->  largura 2.56
+```
+
+Janela estreita nem permite o cálculo. Então não existe "use só $T_c$".
+
+**Segunda hipótese, TAMBÉM REFUTADA.** Com `npts=12` a janela ótima parecia
+crescer com o ruído (0,12 → 0,60). Repeti o teste variando também o número de
+pontos na janela e a lei **desapareceu**:
+
+```
+sigma=5%, erro de b (%)
+npts  nrep   dT=0.12  0.20   0.35   0.60   ótimo
+  8     8      15.6   18.1   19.5   21.8   dT=0.12
+ 10    24      16.1   16.5   14.2   15.2   dT=0.35
+ 12     8      17.3   15.5   12.0    9.6   dT=0.60
+ 12    24      17.6   17.0   14.8   14.5   dT=0.60
+ 24    24      16.1   12.4   10.1    9.4   dT=0.60
+```
+
+O ótimo depende de `npts` **e** de `nrep`, não só do ruído. O que sobrevive é
+mais modesto: **o erro cai com a resolução da janela** (`npts` maior → erro
+menor em todas as colunas), e a janela não pode ser tão estreita que não haja
+sobreposição em $x$ (abaixo de $dT \approx 0{,}1$ o resíduo é `inf`).
+
+Não afirmo lei de janela ótima. Afirmo duas coisas medidas: (a) existe um piso
+de $dT$ abaixo do qual o método não roda; (b) acima dele, mais pontos ajudam.
+
+### O estimador que não sofre disso
+
+O colapso conjunto é uma otimização de **3 parâmetros** mal condicionada.
+Fixando $T_c$ e $\nu$, e medindo $b$ pela **média** dos log-razões par a par,
+
+$$b_{ij} = -\frac{\langle \log M_i - \log M_j\rangle_x}{\log(L_i/L_j)},$$
+
+a mesma informação é acessada sem otimização conjunta. No **mesmo dado de MC**
+do Ising:
+
+| método | condições | $\beta/\nu$ | erro |
+|---|---|---|---|
+| colapso conjunto (3 params) | $L{=}8..32$, janela 2,18–2,265 | 0,078 | **37%** |
+| log-razões ($T_c,\nu$ fixos) | $L{=}16..48$, MESMA janela | **0,1012** | 19% |
+| log-razões ($T_c,\nu$ fixos) | $L{=}16..64$, Wolff | 0,1176 | 6% |
+| reta $\log M$ vs $\log L$ em $T_c$ | $L{=}16..64$ | 0,1197 | 4,2% |
+
+O log-razões bate o colapso conjunto em **todas** as configurações que testei,
+mas ainda depende do conjunto de $L$ (0,1012 → 0,1176 conforme estendo até 64).
+A reta direta em $T_c$ continua sendo o melhor estimador dos três.
+
+**Consequência para o `docs/22`:** o instrumento do espectro do colapso deve
+fixar o ponto crítico e usar log-razões, não otimizar os três parâmetros
+juntos. Não tenho lei de janela ótima — tenho evidência medida de que o ajuste
+conjunto é o elo fraco, e de que o piso de sobreposição ($dT \le 0{,}08$ aqui)
+inviabiliza janelas muito estreitas.
+
 ## O que isto estabelece, e o que não estabelece
 
 **Estabelece:** o pipeline recupera um expoente crítico real ($\beta/\nu =
