@@ -101,6 +101,43 @@ porque a curva $T=1$ caía sempre no grupo das diferentes.
 Marque tais casos como indecidíveis (`-1`) e exclua-os do numerador **e** do
 denominador.
 
+### R11 — Antes de medir um expoente, verifique a descorrelação
+
+Monte Carlo em ponto crítico tem tempo de autocorrelação $	au \sim L^{z}$ com
+$z pprox 2{,}17$. Para $L=64$ isso dá $	au pprox 7000$ sweeps. Rodar
+8000 sweeps **no total** (equilíbrio incluso) e chamar de amostra é medir o
+estado inicial repetido.
+
+Sintoma que denunciou, medido: $M = 0{,}6498$ ($L{=}32$), $0{,}6462$
+($L{=}48$), $0{,}6448$ ($L{=}64$) — quase constante, quando devia cair como
+$L^{-1/8}$. O expoente saiu 31% errado. Com Wolff: $-0{,}1265$ contra
+$-0{,}1250$ teórico (1,2%).
+
+Regra: se o observável quase não muda entre os maiores tamanhos, suspeite de
+amostragem correlacionada antes de suspeitar da física.
+
+### R12 — Um controle só vale se for FORTE
+
+Resíduo pequeno não é evidência se o controle também é pequeno. Medi resíduo
+$9{,}2	imes10^{-6}$ com controle $6{,}9	imes10^{-5}$: fator 7,5×, e o ajuste
+estava **errado** ($T_c=2{,}10$, $
+u=3{,}35$).
+
+O controle tem de vir de um modelo que **não pode** explicar os dados. Se ele
+explica quase tão bem quanto o modelo testado, o teste não separa nada — e o
+número absoluto do resíduo é irrelevante.
+
+### R13 — Mais rede grande pode PIORAR a medida
+
+Incluir $L = 48, 64$ no Potts-3 levou a inclinação de $-0{,}1295$ (erro
+0,0039) para $-0{,}169$ (erro 0,035) — 9× pior. Motivo: em $T_c$ a
+autocorrelação cresce com $L$ e os tamanhos grandes ficam com amostra
+correlacionada, enquanto os pequenos descorrelacionam.
+
+O critério da janela de tamanhos não é "o maior que o host aguenta", é "o
+maior em que a amostra ainda descorrelacionou". Varra a série de $L$ e olhe
+a convergência do expoente; descarte o topo da série se ele não estabiliza.
+
 ## O teste de aceitação em seis perguntas
 
 Antes de escrever "descobrimos":

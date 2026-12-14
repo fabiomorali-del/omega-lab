@@ -26,6 +26,7 @@ Mapa da documentação. Cada documento registra **aprendizado validado**, com da
 | **20** | [**20-espectro-do-colapso.md**](20-espectro-do-colapso.md) | **RESULTADO PRÓPRIO. O resíduo é uma matriz, não um escalar: modo dominante = (D−⟨D⟩)[log g], |cos|=1,00000; assinatura de qual expoente errou** |
 | **22** | [**22-espectro-instrumento.md**](22-espectro-instrumento.md) | **RESULTADO PRÓPRIO. O espectro vira INSTRUMENTO: mede β por curva. Dᵢⱼ é linear em βᵢ·lnTᵢ; 1 inclinação vs 2 separa duas leis por 4 ordens de grandeza (1,7× vs 24.287×); detecta minoria de 1 curva em 10 com 0 falsos positivos** |
 | 21 | [21-auditoria-ab-inviavel.md](21-auditoria-ab-inviavel.md) | Auditoria do placar H20/H21 — o A/B é **inviável**; H21 é inócuo fora da família `power` |
+| **23** | [**23-ising-teste-real.md**](23-ising-teste-real.md) | **TESTE EM FÍSICA REAL. Ising 2D por Monte Carlo: β/ν = −0,1197 vs −0,1250 (erro 0,0053), e numa série maior −0,1265 (erro 0,0015 = 1,2%). Metropolis preso em Tc (τ~L^2,17) → Wolff. Colapso FSS erra β/ν em 37%: o caminho direto é melhor** |
 | 19 | [19-superposicao-espaco-tangente.md](19-superposicao-espaco-tangente.md) | H29: superposição no espaço tangente — **derrubada pela medição** |
 
 ## Resultados próprios
