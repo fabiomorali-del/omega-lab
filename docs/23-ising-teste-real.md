@@ -226,6 +226,29 @@ O log-razões bate o colapso conjunto em **todas** as configurações que testei
 mas ainda depende do conjunto de $L$ (0,1012 → 0,1176 conforme estendo até 64).
 A reta direta em $T_c$ continua sendo o melhor estimador dos três.
 
+### Varredura de janela nos dados REAIS de MC
+
+O teste P14 acima é sintético. Rodei a mesma varredura no dado de MC do Ising
+($L = 16..64$, Wolff, $T_c$ e $
+u$ fixados):
+
+| janela $dT$ | $b_{\text{pair}}$ | erro | faixa comum de $x$ |
+|---|---|---|---|
+| 0,09 | 0,1073 | 14% | $[-1{,}4,\,-0{,}3]$ |
+| 0,20 | 0,1126 | 10% | $[-3{,}2,\,-0{,}3]$ |
+| 0,35 | **0,1162** | **7%** | $[-5{,}6,\,-0{,}3]$ |
+| 0,60 | 0,1138 | 9% | $[-9{,}6,\,-0{,}3]$ |
+
+Nos dados reais o erro **cai** com a janela até $dT \approx 0{,}35$ e depois
+estabiliza — não explode. E todos os quatro valores batem o colapso conjunto
+(0,078, 37% de erro). Isso é consistente com o sintético (piso em
+$dT \approx 0{,}1$; acima dele, mais informação é melhor) e contradiz a
+intuição de "use só a vizinhança imediata de $T_c$".
+
+Note também que a faixa comum de $x$ cresce monotonicamente ($1{,}1 \to 9{,}3$)
+enquanto o erro para de cair: passado $dT \approx 0{,}35$ a janela já cobre a
+curva mestra inteira e o limitante deixa de ser sobreposição.
+
 **Consequência para o `docs/22`:** o instrumento do espectro do colapso deve
 fixar o ponto crítico e usar log-razões, não otimizar os três parâmetros
 juntos. Não tenho lei de janela ótima — tenho evidência medida de que o ajuste
