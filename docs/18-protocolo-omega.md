@@ -4,7 +4,7 @@ Esta é a parte que sobrevive a qualquer resultado específico. É a resposta
 operacional à pergunta "como saber se o que eu achei é real?". Foi montada
 errando, nesta sessão, e cada regra tem o preço anotado.
 
-## As cinco regras
+## As 16 regras (R1–R16; o número de regras cresce com o que se mede)
 
 ### R1 — Todo resultado tem um CONTROLE NEGATIVO ou não é resultado
 
@@ -68,6 +68,26 @@ imprime.
 
 Regra operacional: toda afirmação numérica no fim de um script vem de
 `print()` calculado sobre as variáveis, nunca de string literal.
+
+### R7 — Num SVD, centre por COLUNA antes de chamar o resultado de "modo de erro"
+
+A curva mestra $g(u)$ e **comum a todas as curvas**. Se você remove só a média
+de cada linha (amplitude livre por curva), o SVD ainda vê a forma de $g(u)$ e a
+reporta como se fosse o modo de erro.
+
+Medido, três vezes: $\sigma_1 = 191$ com $\deltaeta = 0$ — um modo gigante
+que não vinha de erro nenhum. O escalar $r = \mathrm{Var}_i(M[:,j])$ já era
+imune (variância entre curvas não vê constante por coluna); o **espectro não
+era**.
+
+Correção: remover a média de cada coluna depois de remover a de cada linha.
+
+```python
+M = M - M.mean(axis=1, keepdims=True)   # amplitude livre por curva
+M = M - M.mean(axis=0, keepdims=True)   # curva mestra comum  <-- faltava
+```
+
+Sintoma de que faltou: modo dominante com amplitude grande e $\delta = 0$.
 
 ### R8 — Avalie um gate só com casos E biblioteca congelados
 

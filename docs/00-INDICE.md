@@ -24,12 +24,10 @@ Mapa da documentação. Cada documento registra **aprendizado validado**, com da
 | **18** | [**18-protocolo-omega.md**](18-protocolo-omega.md) | **As seis regras para não se enganar ao descobrir uma lei** |
 | 19 | [19-superposicao-espaco-tangente.md](19-superposicao-espaco-tangente.md) | H29: superposição no espaço tangente — **hipótese principal derrubada pela medição** |
 | **20** | [**20-espectro-do-colapso.md**](20-espectro-do-colapso.md) | **RESULTADO PRÓPRIO. O resíduo é uma matriz, não um escalar: modo dominante = (D−⟨D⟩)[log g], |cos|=1,00000; assinatura de qual expoente errou** |
-| **22** | [**22-espectro-instrumento.md**](22-espectro-instrumento.md) | **RESULTADO PRÓPRIO. O espectro vira INSTRUMENTO: mede β por curva. Dᵢⱼ é linear em βᵢ·lnTᵢ; 1 inclinação vs 2 separa duas leis por 4 ordens de grandeza (1,7× vs 24.287×); detecta minoria de 1 curva em 10 com 0 falsos positivos** |
 | 21 | [21-auditoria-ab-inviavel.md](21-auditoria-ab-inviavel.md) | Auditoria do placar H20/H21 — o A/B é **inviável**; H21 é inócuo fora da família `power` |
+| **22** | [**22-espectro-instrumento.md**](22-espectro-instrumento.md) | **RESULTADO PRÓPRIO. O espectro vira INSTRUMENTO: mede β por curva. Dᵢⱼ é linear em βᵢ·lnTᵢ; 1 inclinação vs 2 separa duas leis por 4 ordens de grandeza (1,7× vs 24.287×); detecta minoria de 1 curva em 10 com 0 falsos positivos** |
 | **23** | [**23-ising-teste-real.md**](23-ising-teste-real.md) | **TESTE EM FÍSICA REAL. Ising 2D por Monte Carlo: β/ν = −0,1197 vs −0,1250 (erro 0,0053), e numa série maior −0,1265 (erro 0,0015 = 1,2%). Metropolis preso em Tc (τ~L^2,17) → Wolff. Colapso FSS erra β/ν em 37%: o caminho direto é melhor** |
 | **24** | [**24-curva-de-operacao.md**](24-curva-de-operacao.md) | **CURVA DE OPERAÇÃO do detector: Δβ=0,02 detectado com 100% a ruído 0,1%; 0,30 a ruído 0,5%. Contraintuitivo: RUÍDO ZERO dá 100% de falso positivo (sobreajuste) — e o "ganho" do docs/22 NÃO é discriminante (1,09× duas leis vs 2,13× uma lei, distribuições sobrepostas)** |
-| 19 | [19-superposicao-espaco-tangente.md](19-superposicao-espaco-tangente.md) | H29: superposição no espaço tangente — **derrubada pela medição** |
-
 ## Resultados próprios
 
 | # | Resultado | Evidência | O que é |
@@ -40,7 +38,9 @@ Mapa da documentação. Cada documento registra **aprendizado validado**, com da
 | 19 | **Superposição (derrubada)** | `results/tangent_space.json` | Hipótese testada e refutada; sobra a decomposição observável/nula — registrada como falha |
 | 17 | **α é convenção, β é físico** | Planck 1% ruído: razão max/min 1,0000 (livre) vs 5979× (fixo); β com 84835× | Corolário do anterior; vale para qualquer lei de escala |
 | 15 | **Colapso sem forma conhecida** | `results/scaling_blind_test.json` — 12/12, erro máx 0,0011 | **Não é nosso** (Bhattacharjee-Seno 2001). Instrumento validado |
-| — | **Protocolo OMEGA** | docs/18 | Metodologia: controle negativo, modelo verdadeiro, calibre, identificabilidade, literatura |
+| **23** | **Ising: teste em física real** | `results/ising_fss.json` — β/ν = −0,1197 (erro 0,0053); Wolff: −0,1265 (erro 0,0015); Potts-3 −0,1295 ± 0,0081 vs −0,1333 | Validação do instrumento contra verdade EXTERNA (Onsager/Baxter), não contra dados que eu gerei. Colapso de 3 params erra β/ν em 37% |
+| **24** | **Curva de operação do detector** | `results/shape_roc.json` — 288 execuções, Δβ 0→0,6 × ruído 0→0,5% | Onde o detector acerta e onde quebra. Δβ=0,02 a ruído 0,1%; 0,30 a 0,5%. **Refuta** o "ganho como discriminante" do docs/22 e mostra ruído zero = 100% falso positivo |
+| — | **Protocolo OMEGA** | docs/18 — 16 regras (R1–R16) | Metodologia: controle negativo, modelo verdadeiro, calibre, identificabilidade, literatura, descorrelação, sobreposição, ruído zero | Metodologia: controle negativo, modelo verdadeiro, calibre, identificabilidade, literatura |
 
 ## Convenções
 
