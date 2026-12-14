@@ -74,7 +74,18 @@ Registradas porque o valor está em saber onde o instrumento não confia em si:
    **100%** dos casos (`exp`). Um fio de ruído baixa o falso positivo a 0%.
    Dois grupos sempre reproduzem melhor qualquer conjunto finito.
 
-Protocolo com **16 regras** em [`docs/18`](docs/18-protocolo-omega.md).
+### Um resultado negativo, registrado como negativo
+
+[`docs/25`](docs/25-xy-bkt-falha.md): o modelo XY 2D (BKT) tem expoente que
+varia **continuamente** com $T$ — o teste que Ising e Potts-3 não fazem.
+O instrumento **falhou** ali: $\eta$ saiu 2,1× errado. A causa medida foi
+distribuição **bimodal** entre réplicas ($0{,}12$ a $0{,}90$), modo lento de
+Goldstone que o Metropolis local não descorrelaciona. Mais sweeps não resolve;
+precisa de cluster $O(2)$, que não existe pronto. O controle em $T=3$ passou
+($-0{,}9456$ vs $-1$), então é limitação de amostragem em $T_{\text{BKT}}$, não
+de código.
+
+Protocolo com **17 regras** em [`docs/18`](docs/18-protocolo-omega.md).
 
 ```bash
 python omega_collapse_spectrum.py   # H30: o espectro do colapso

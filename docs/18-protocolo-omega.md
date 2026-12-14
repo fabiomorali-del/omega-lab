@@ -201,6 +201,25 @@ uma lei com ganho até 2,13×.
 Antes de chamar um número de discriminante, varra a família inteira de casos
 e mostre as duas distribuições lado a lado.
 
+### R17 — Monotonicidade violada é detector de amostragem, antes de ser física
+
+Se um observável que **tem** de ser monôtono num parâmetro (M decresce com L
+sem magnetização espontânea; M decresce com T) não é, a hipótese de trabalho é
+**amostragem**, não descoberta.
+
+Medido no XY 2D (`docs/25`): $M(48) = 0{,}8959 > M(32) = 0{,}8456$ em
+$T = 0{,}30$, o que Mermin–Wagner proíbe. A causa era distribuição **bimodal**
+entre réplicas (8 sementes: $0{,}1157$ a $0{,}8987$), não ruído.
+
+Três coisas que este caso ensinou:
+
+* **Antes de reportar o ajuste, imprima as réplicas.** Um desvio entre
+  sementes da ordem do próprio sinal significa que a média não é uma medida.
+* **"Mais sweeps" não cura modo lento.** 900 e 3000 sweeps deram o mesmo
+  padrão bimodal. O remédio é mudar o algoritmo (cluster), não o orçamento.
+* **Uma correção que não muda os números não era a correção.** Troquei o passo
+  de proposta convencido de ter achado a causa; os valores saíram idênticos.
+
 ## O teste de aceitação em seis perguntas
 
 Antes de escrever "descobrimos":

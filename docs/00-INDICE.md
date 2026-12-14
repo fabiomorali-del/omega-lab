@@ -28,6 +28,7 @@ Mapa da documentação. Cada documento registra **aprendizado validado**, com da
 | **22** | [**22-espectro-instrumento.md**](22-espectro-instrumento.md) | **RESULTADO PRÓPRIO. O espectro vira INSTRUMENTO: mede β por curva. Dᵢⱼ é linear em βᵢ·lnTᵢ; 1 inclinação vs 2 separa duas leis por 4 ordens de grandeza (1,7× vs 24.287×); detecta minoria de 1 curva em 10 com 0 falsos positivos** |
 | **23** | [**23-ising-teste-real.md**](23-ising-teste-real.md) | **TESTE EM FÍSICA REAL. Ising 2D por Monte Carlo: β/ν = −0,1197 vs −0,1250 (erro 0,0053), e numa série maior −0,1265 (erro 0,0015 = 1,2%). Metropolis preso em Tc (τ~L^2,17) → Wolff. Colapso FSS erra β/ν em 37%: o caminho direto é melhor** |
 | **24** | [**24-curva-de-operacao.md**](24-curva-de-operacao.md) | **CURVA DE OPERAÇÃO do detector: Δβ=0,02 detectado com 100% a ruído 0,1%; 0,30 a ruído 0,5%. Contraintuitivo: RUÍDO ZERO dá 100% de falso positivo (sobreajuste) — e o "ganho" do docs/22 NÃO é discriminante (1,09× duas leis vs 2,13× uma lei, distribuições sobrepostas)** |
+| **25** | [**25-xy-bkt-falha.md**](25-xy-bkt-falha.md) | **RESULTADO NEGATIVO. XY 2D (BKT), onde o expoente VARIA continuamente: o instrumento NÃO mede η. M viola monotonicidade em L; causa é distribuição BIMODAL entre réplicas (0,12 a 0,90), não ruído. Trocar δ não mudou nada; mais sweeps também não. Modo lento de Goldstone → precisa cluster O(2)** |
 ## Resultados próprios
 
 | # | Resultado | Evidência | O que é |
@@ -40,7 +41,8 @@ Mapa da documentação. Cada documento registra **aprendizado validado**, com da
 | 15 | **Colapso sem forma conhecida** | `results/scaling_blind_test.json` — 12/12, erro máx 0,0011 | **Não é nosso** (Bhattacharjee-Seno 2001). Instrumento validado |
 | **23** | **Ising: teste em física real** | `results/ising_fss.json` — β/ν = −0,1197 (erro 0,0053); Wolff: −0,1265 (erro 0,0015); Potts-3 −0,1295 ± 0,0081 vs −0,1333 | Validação do instrumento contra verdade EXTERNA (Onsager/Baxter), não contra dados que eu gerei. Colapso de 3 params erra β/ν em 37% |
 | **24** | **Curva de operação do detector** | `results/shape_roc.json` — 288 execuções, Δβ 0→0,6 × ruído 0→0,5% | Onde o detector acerta e onde quebra. Δβ=0,02 a ruído 0,1%; 0,30 a 0,5%. **Refuta** o "ganho como discriminante" do docs/22 e mostra ruído zero = 100% falso positivo |
-| — | **Protocolo OMEGA** | docs/18 — 16 regras (R1–R16) | Metodologia: controle negativo, modelo verdadeiro, calibre, identificabilidade, literatura, descorrelação, sobreposição, ruído zero | Metodologia: controle negativo, modelo verdadeiro, calibre, identificabilidade, literatura |
+| **25** | **XY/BKT: falha medida** | `results/xy_bkt.json` — controle T=3 OK (slope −0,9456 vs −1); η recuperado 2,1× errado perto de T_BKT | Resultado **negativo**. O instrumento não foi calibrado para famílias contínuas de expoente. Pré-requisito descoberto: descorrelação, que Wolff dá em Ising/Potts mas não existe pronto em O(2) |
+| — | **Protocolo OMEGA** | docs/18 — 17 regras (R1–R17) | Metodologia: controle negativo, modelo verdadeiro, calibre, identificabilidade, literatura, descorrelação, sobreposição, ruído zero | Metodologia: controle negativo, modelo verdadeiro, calibre, identificabilidade, literatura |
 
 ## Convenções
 

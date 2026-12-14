@@ -89,6 +89,14 @@ de grandeza**, e por isso o teste decide sem limiar arbitrário.
 > como discriminante. O que vale é a partição estável + erro nas inclinações,
 > e o limite de detecção depende de forma e ruído conforme `docs/24` P18.
 >
+> **LIMITE DE VALIDAÇÃO (`docs/25`).** Este instrumento foi calibrado em
+> sistemas cujo expoente é uma CONSTANTE (Ising 1/8, Potts-3 2/15). Testado no
+> modelo XY 2D, onde o expoente varia continuamente com $T$, ele **falhou**
+> ($\eta$ 2,1× errado) — não por defeito do detector, mas porque a amostragem
+> de Monte Carlo do XY perto de $T_{\text{BKT}}$ é bimodal. Trate os resultados
+> aqui como válidos para **classes discretas** até que o teste com família
+> contínua seja refeito com amostragem adequada.
+>
 > Outro achado do `docs/24`: com **ruído zero** o detector dá **100% de falso
 > positivo** na forma `exp` (uma lei vista como duas). Ruído real baixa o
 > falso positivo a zero. Dados sintéticos sem ruído são o pior banco de teste.
