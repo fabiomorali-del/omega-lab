@@ -35,6 +35,54 @@ Todo resultado é reprodutível, rastreável e versionado. Nenhuma equação é 
 
 Ver [`docs/00-INDICE.md`](docs/00-INDICE.md) para o mapa completo da documentação.
 
+## Estado atual (2026-12-14) — eixo de leis de escala
+
+Fase nova, independente da Fase 1: **colapso de dados e o espectro do colapso**.
+Doze documentos novos (13–24) e um resultado que sobreviveu a três tentativas
+de derrubada.
+
+**Resultado central — o resíduo do colapso é uma MATRIZ, não um escalar.**
+O $r$ escalar da literatura é só um funcional dela. O espectro de $M$ diz
+*qual* parâmetro falhou ([`docs/20`](docs/20-espectro-do-colapso.md)):
+
+| predição | medido | status |
+|---|---|---|
+| modo dominante = $(D-\langle D\rangle)[\log g]$, $D=u\,d/du$ | $\lvert\cos\rvert = 1{,}00000$ (12 casos) | exato |
+
+**O espectro virou instrumento** ([`docs/22`](docs/22-espectro-instrumento.md)):
+mede $\beta$ **por curva** e detecta duas leis numa amostra.
+A amplitude do modo não é identificável (carrega $\lVert\log g\rVert^2$);
+a medida certa é o **deslocamento** $\ln v_i(s) = \log g(s - \delta_i\ln T_i)$.
+
+**Calibração do instrumento** ([`docs/24`](docs/24-curva-de-operacao.md)):
+com 10 curvas e ruído 0,1%, separa $\Delta\beta = 0{,}02$.
+Com ruído 0,5% e forma `poly_gauss`, precisa de $\Delta\beta \ge 0{,}30$.
+
+**Validação contra verdade externa** ([`docs/23`](docs/23-ising-teste-real.md)):
+Ising 2D por Monte Carlo. $\beta/\nu = -0{,}1265$ vs $-0{,}1250$ de Onsager
+(erro 1,2%); Potts-3 $-0{,}1295 \pm 0{,}0081$ vs $-0{,}1333$ de Baxter.
+
+### Três coisas que este projeto mediu e que derrubaram afirmações minhas
+
+Registradas porque o valor está em saber onde o instrumento não confia em si:
+
+1. **Metropolis preso em $T_c$** — $\tau \sim L^{2{,}17}$; 8000 sweeps para
+   $L=64$ mediam o estado inicial repetido. Expoente 31% errado. → Wolff.
+2. **"O ganho é o discriminante"** (docs/22) — refutado em 288 execuções:
+   duas leis com ganho 1,09×, uma lei até 2,13×. Distribuições **sobrepostas**.
+3. **Ruído ZERO é o pior banco de teste** — uma lei só é vista como duas em
+   **100%** dos casos (`exp`). Um fio de ruído baixa o falso positivo a 0%.
+   Dois grupos sempre reproduzem melhor qualquer conjunto finito.
+
+Protocolo com **16 regras** em [`docs/18`](docs/18-protocolo-omega.md).
+
+```bash
+python omega_collapse_spectrum.py   # H30: o espectro do colapso
+python omega_shape_diagnosis.py     # H31: beta por curva, detecta 2 leis
+python omega_ising_fss.py           # H32: validacao em Ising/Potts-3 (MC)
+python omega_shape_roc.py           # H33: curva de operacao do detector
+```
+
 ## Instalação
 
 ```bash

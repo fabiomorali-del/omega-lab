@@ -7,3 +7,6 @@ outputs/
 # Mathlib: ~2 GB, reproduzível por scripts/setup_lean.sh
 lean/.lake/
 lean/.git/
+
+# artefatos de busca temporarios (nao sao documentacao)
+docs/_*.json
